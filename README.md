@@ -2,7 +2,15 @@
 
 [![Offline tests](https://github.com/maoxuwu/prediction-market-execution-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/maoxuwu/prediction-market-execution-lab/actions/workflows/tests.yml)
 
-**Would a higher spending cap have helped?** First check which quotes were visible when the order was sized. Then check which prices remained at arrival. This lab tests both questions with archived testnet books and small, fully specified counterexamples.
+In the **2026 Susquehanna (SIG) Predictions Cup**, I set the strategy and risk limits for a Python system that traded simulated election markets.
+
+Why had I bought so few shares in one race on election night? I suspected latency or a thin book. In the last snapshot I received before submission, the best ask showed several times the quantity I bought. My own spending cap for that race set the order size.
+
+[Competition retrospective](docs/retrospective.md) · [Two-leg trades](docs/experiments.md#when-two-nos-are-a-hedge) · [Order recovery](docs/experiments.md#when-the-reply-goes-missing) · [My role and use of AI](#where-the-questions-came-from)
+
+## Post-competition research
+
+**Would a higher spending cap have helped?** I reconstructed the [budget decision](docs/decision-replay.md) with synthetic inputs. I then used independent order book archives to test which quotes were visible at the decision and how much was still on offer three seconds later.
 
 Run from the repository root with Python 3.10+ and the standard library. No account or network is needed for the examples below.
 
