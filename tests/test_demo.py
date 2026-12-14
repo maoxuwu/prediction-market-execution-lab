@@ -1,10 +1,20 @@
 import unittest
-from decimal import Decimal as D
+from decimal import Decimal as D, Inexact, localcontext
 
 from marketlab.demo import run
 
 
 class DemoTests(unittest.TestCase):
+    def test_fee_and_cash_arithmetic_use_private_precision(self):
+        baseline = run(2)
+        with localcontext() as caller:
+            caller.prec = 2
+            caller.traps[Inexact] = True
+            caller.clear_flags()
+            self.assertEqual(run(2), baseline)
+            self.assertEqual(caller.prec, 2)
+            self.assertFalse(caller.flags[Inexact])
+
     def test_partial_second_leg(self):
         r = run(2)
         self.assertEqual(r["planned pairs"], 5)

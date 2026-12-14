@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232"
+     role="img" aria-labelledby="heading detail">
+  <title id="heading">A future quote changes the request from 46 to 51 shares</title>
+  <desc id="detail">Lucyd testnet, slot 3, outcome A. A 10-unit cap buys at most 46 shares
+    at the limit based on the quote received 358 ms before the decision. Rounding down
+    admits a quote 954 ms later than the decision and increases the request to 51.
+    Adapted from Lucyd data, CC BY 4.0, https://lucyd.trade/data.</desc>
+  <style>
+    svg { color: #202c36; font: 23px -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums }
+    text { fill: currentColor }
+    .ink { stroke: currentColor; fill: none }
+    .paper { fill: #ffffff }
+    .before { fill: #006f62 }
+    .after { fill: #ad4215 }
+    .strong { font-size: 32px; font-weight: 600 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #e0e6ec }
+      .paper { fill: #0d1117 }
+      .before { fill: #5bdbbc }
+      .after { fill: #ffad7c }
+    }
+  </style>
+  <rect width="640" height="232" class="paper"/>
+  <rect x="213" y="46" width="360" height="53" class="after" opacity=".10"/>
+  <g class="ink" stroke-width="1.5">
+    <path d="M16 73H624m-10 -6 10 6-10 6"/>
+    <path d="M213 39V107"/>
+    <path d="M573 46V99" opacity=".6" stroke-dasharray="4 4"/>
+    <path d="M84.12 80V103M556.44 80V103" opacity=".55"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="84.12" y="31">−358 ms</text>
+    <text x="213" y="31">Decision</text>
+    <text x="556.44" y="31">+954 ms</text>
+    <text x="382" y="63">Same second</text>
+  </g>
+  <circle cx="84.12" cy="73" r="8" class="before"/>
+  <path class="after" d="M556.44 63l10 10-10 10-10-10z"/>
+  <g transform="translate(16 128)">
+    <text class="before">Last available</text>
+    <text y="32">Limit 0.2150</text>
+    <text y="77" class="strong">46 shares</text>
+  </g>
+  <g transform="translate(624 128)" text-anchor="end">
+    <text class="after">Future quote</text>
+    <text y="32">Limit 0.1925</text>
+    <text y="77" class="strong">51 shares</text>
+  </g>
+</svg>

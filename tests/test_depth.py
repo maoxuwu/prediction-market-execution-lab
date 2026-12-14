@@ -2,7 +2,7 @@ import unittest
 from decimal import Decimal, localcontext
 from itertools import product
 
-from marketlab.depth import Level, plan_pair, settlement, sweep
+from marketlab.depth import Fill, Level, PairPlan, plan_pair, settlement, sweep
 
 
 D = Decimal
@@ -62,6 +62,17 @@ class SweepTests(unittest.TestCase):
 
 
 class PairTests(unittest.TestCase):
+    def test_fill_snapshot_and_plan_invariants_also_hold_for_direct_callers(self):
+        levels = [Level(D(".25"), 2)]
+        yes = Fill(iter(levels), D(".01"))
+        no = Fill(levels, D(".01"))
+        levels.clear()
+        self.assertEqual(PairPlan(yes, no).debit, D("1.04"))
+        with self.assertRaisesRegex(ValueError, "equal quantities"):
+            PairPlan(yes, Fill((), D(0)))
+        # Unlike a plan, a settlement can contain two unequal actual legs.
+        self.assertEqual(settlement(yes, Fill((), D(0))).yes_unmatched, 2)
+
     def setUp(self):
         self.yes = [Level(D(".22"), 3), Level(D(".38"), 3)]
         self.no = [Level(D(".56"), 2), Level(D(".58"), 5)]
@@ -93,6 +104,18 @@ class PairTests(unittest.TestCase):
         self.assertEqual(result.matched_quantity, 2)
         self.assertEqual((result.yes_unmatched, result.no_unmatched), (3, 0))
         self.assertEqual((result.pnl_if_yes, result.pnl_if_no), (D("2.35"), D("-.65")))
+
+    def test_displayed_cost_does_not_guarantee_the_whole_limit_reserve(self):
+        yes = [Level(D(".36"), 5)]
+        no = [Level(D(".51"), 4), Level(D(".54"), 7)]
+        cash = D("4.48")
+        planned = plan_pair(yes, no, 5, cash, self.fee)
+        self.assertEqual((planned.quantity, planned.debit), (5, cash))
+        remaining = cash - planned.yes.debit
+        fresh = sweep([Level(D(".54"), 5)], 5, remaining, self.fee, limit_price=D(".54"))
+        self.assertEqual((remaining, fresh.quantity), (D("2.63"), 4))
+        risk = settlement(planned.yes, fresh)
+        self.assertEqual((risk.pnl_if_yes, risk.pnl_if_no), (D(".95"), D("-.05")))
 
     def test_empty_side_has_no_pair_even_if_other_side_is_free(self):
         plan = plan_pair([Level(D("0"), 2)], [], 2, D("0"))

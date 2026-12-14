@@ -5,6 +5,13 @@ from marketlab.evidence import Report, report_as_of
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_latest_publication_beats_later_download_of_old_news(self):
+        new = Report("measure passes", 30, 0, 31, D(".62"))
+        conflict = Report("measure passes", 25, 0, 41, D(".80"))
+        # Conflicts are checked within the selected publication and revision.
+        for stream in ((new, self.first, conflict), (conflict, new, self.first)):
+            self.assertEqual(report_as_of(stream, "measure passes", 41, 30), new)
+
     def setUp(self):
         self.first = Report("measure passes", 25, 0, 28, D(".56"))
         self.revision = Report("measure passes", 25, 1, 44, D(".40"))

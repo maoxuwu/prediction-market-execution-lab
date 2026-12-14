@@ -1,10 +1,64 @@
 import unittest
 from fractions import Fraction
+from random import Random
 
-from marketlab.cohorts import ExitAllocation, Flow, analyse
+from marketlab.cohorts import Capital, ExitAllocation, Flow, analyse
 
 
 class CohortTests(unittest.TestCase):
+    def test_equal_unit_turnover_can_release_different_cost(self):
+        for cheap, dear in [(1, 99), (99, 1)]:
+            flows = [Flow(0, "A", "entry", 1, cheap), Flow(0, "A", "entry", 1, dear),
+                     Flow(5, "A", "normal", 1)]
+            report = analyse(flows, as_of=10, horizon=10)
+            self.assertEqual(report.normal_exit_fraction, Fraction(1, 2))
+            c = report.capital
+            self.assertEqual(c, Capital(100, dear, 500 + 5 * dear, 10))
+            self.assertEqual(c.average_locked_fraction, Fraction(100 + dear, 200))
+
+    def test_missing_cost_is_not_free_and_young_lots_do_not_change_mature_cost(self):
+        entry = Flow(0, "A", "entry", 2, 10)
+        unknown = Flow(0, "B", "entry", 1)
+        self.assertIsNone(analyse([entry, unknown], as_of=10, horizon=10).capital)
+        self.assertIsNone(analyse([entry], as_of=1, horizon=10).capital)
+        events = [entry, Flow(4, "A", "repair", 1), Flow(9, "B", "entry", 1),
+                  Flow(10, "A", "normal", 1)]
+        c = analyse(events, as_of=10, horizon=10).capital
+        self.assertEqual(c, Capital(20, 0, 140, 10))
+        for cost, horizon in [(0, 10), (100, 0)]:
+            event = Flow(0, "A", "entry", 2, cost)
+            c = analyse([event], as_of=10, horizon=horizon).capital
+            self.assertIsNone(c.average_locked_fraction)
+        for kind, cost in [("entry", -1), ("entry", True), ("normal", 1), ("repair", 0)]:
+            with self.assertRaises(ValueError):
+                Flow(0, "A", kind, 1, cost)
+
+    def test_cost_time_matches_one_share_at_a_time_on_a_calendar_clock(self):
+        rng = Random(501)
+        for _ in range(80):
+            events, units, queue = [], [], []
+            for t in range(24):
+                if not queue or rng.randrange(2):
+                    n, cost = rng.randint(1, 4), rng.randrange(101)
+                    events.append(Flow(t, "A", "entry", n, cost))
+                    for _ in range(n):
+                        unit = [t, cost, 100]
+                        units.append(unit)
+                        queue.append(unit)
+                else:
+                    n = rng.randint(1, len(queue))
+                    events.append(Flow(t, "A", rng.choice(["normal", "repair"]), n))
+                    for _ in range(n):
+                        queue.pop(0)[2] = t
+            horizon = rng.randint(0, 12)
+            c = analyse(events, as_of=20, horizon=horizon).capital
+            mature = [(t, cost, exit_at) for t, cost, exit_at in units if t + horizon <= 20]
+            self.assertEqual(c.initial_cents, sum(cost for _, cost, _ in mature))
+            self.assertEqual(c.outstanding_cents, sum(cost for t, cost, end in mature
+                                                      if end > t + horizon))
+            self.assertEqual(c.cent_seconds, sum(cost for t, cost, end in mature
+                                                 for s in range(t, t + horizon) if s < end))
+
     def test_partial_exit_spans_two_cohorts_with_different_deadlines(self):
         events = [
             Flow(0, "A", "entry", 6), Flow(4, "A", "entry", 4),

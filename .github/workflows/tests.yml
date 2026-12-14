@@ -20,3 +20,11 @@ jobs:
       - run: python -m marketlab.demo
       - run: python -m marketlab.replay
       - run: python -m marketlab.recovery_demo
+      - run: python -m marketlab.paired
+      - run: python -m marketlab.cohorts
+      - run: python -m marketlab.bounds
+      - run: python -m research.clock
+      - run: python -m research.clock --day 2026-12-08
+      - name: Check both finite arrival models
+        if: matrix.python == '3.14'
+        run: python -m unittest discover -s tests -p 'audit_recording.py' -v

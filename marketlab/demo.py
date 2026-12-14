@@ -4,7 +4,7 @@ import argparse
 from decimal import Decimal
 from typing import Iterable
 
-from .depth import Level, plan_pair, settlement, sweep
+from .depth import Level, _exact_calculation, plan_pair, settlement, sweep
 from .ledger import Fill, Ledger
 
 
@@ -12,6 +12,7 @@ def ask(price: str, quantity: int) -> Level:
     return Level(Decimal(price), quantity)
 
 
+@_exact_calculation
 def run(second_leg_depth: int) -> dict[str, Decimal | int]:
     if type(second_leg_depth) is not int or second_leg_depth < 0:
         raise ValueError("second-leg depth must be a non-negative integer")

@@ -156,6 +156,56 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(journal.recover("local", replace(self.history, orders=(record,))),
                              "MATCHED_ORDER")
 
+    def test_two_terminal_zero_fill_candidates_are_ambiguous_even_with_exact_cash(self):
+        self.send()
+        first = replace(self.order, filled=0)
+        second = replace(first, order_id="venue-9")
+        with IntentJournal(self.path) as journal:
+            evidence = replace(self.history, orders=(first, second))
+            self.assertEqual(journal.recover("local", evidence), "POSSIBLY_SENT")
+            self.assertIn("local", journal.unresolved())
+
+    def test_only_the_duplicate_id_or_late_time_makes_this_proof_invalid(self):
+        self.send()
+        one = replace(self.fill, quantity=1, fee_cents=1)
+        two = replace(self.fill, fill_id="fill-2", at=90, quantity=2, fee_cents=1)
+        with IntentJournal(self.path) as journal:
+            for bad in (replace(two, fill_id=one.fill_id), replace(two, at=91)):
+                proof = replace(self.matched, trades=(one, bad))
+                self.assertEqual(journal.recover("local", proof), "POSSIBLY_SENT")
+            valid = replace(self.matched, trades=(one, two))
+            self.assertEqual(journal.recover("local", valid), "MATCHED_ORDER")
+
+    def test_sqlite_text_affinity_must_not_alias_nontext_ids(self):
+        with IntentJournal(self.path) as journal:
+            journal.prepare("1", self.buy, self.opening)
+            for invalid in (1, True, None, " "):
+                with self.subTest(key=invalid):
+                    with self.assertRaises(ValueError):
+                        journal.status(invalid)
+                    with self.assertRaises(ValueError):
+                        journal.mark_maybe_sent(invalid, 30)
+            self.assertTrue(journal.mark_maybe_sent("1", 30))
+            for invalid in (1, True, None, " "):
+                with self.subTest(key=invalid), self.assertRaises(ValueError):
+                    journal.recover(invalid, self.matched)
+            self.assertEqual(journal.status("1"), "POSSIBLY_SENT")
+
+    def test_stale_baseline_cannot_be_used_once_wallet_has_moved(self):
+        with IntentJournal(self.path) as journal:
+            journal.prepare("first", self.buy, self.opening)
+            later = replace(self.buy, market="other", expires_at=150)
+            journal.prepare("stale", later, replace(self.opening, shares=0))
+            self.assertTrue(journal.mark_maybe_sent("first", 30))
+            self.assertEqual(journal.recover("first", self.matched), "MATCHED_ORDER")
+        with IntentJournal(self.path) as journal:
+            self.assertFalse(journal.mark_maybe_sent("stale", 100))
+            self.assertEqual(journal.status("stale"), "PREPARED")
+            journal.prepare("tie", later, Balance(91, 670, 0))
+            self.assertFalse(journal.mark_maybe_sent("tie", 100))
+            journal.prepare("fresh", later, Balance(92, 670, 0))
+            self.assertTrue(journal.mark_maybe_sent("fresh", 100))
+
     def test_one_wallet_cannot_start_two_attempts_concurrently(self):
         with IntentJournal(self.path) as journal:
             for intent in ("a", "b"):

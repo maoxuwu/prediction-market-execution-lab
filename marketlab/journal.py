@@ -94,6 +94,15 @@ class History:
     trades: tuple[Trade, ...]
 
 
+def _read_history(proof: str) -> History:
+    data = json.loads(proof)
+    data["closing"] = Balance(**data["closing"])
+    data["orders"] = tuple(OrderRecord(**{**row, "request": Buy(**row["request"])})
+                           for row in data["orders"])
+    data["trades"] = tuple(Trade(**row) for row in data["trades"])
+    return History(**data)
+
+
 def _outcome(request, opening, sent_at, history):
     if (history.wallet, history.market, history.side) != (request.wallet, request.market, request.side):
         return None
@@ -238,6 +247,7 @@ class IntentJournal:
 
     def mark_maybe_sent(self, intent_id: str, at: int) -> bool:
         """Only the caller receiving True can attempt the hypothetical send."""
+        _require_text(intent_id)
         if not _natural(at):
             raise ValueError("expected an integer send time")
         with self._db:
@@ -249,7 +259,8 @@ class IntentJournal:
             if not row or row[2] is not None:
                 return False
             request = Buy(**json.loads(row[0]))
-            if not json.loads(row[1])["at"] <= at < request.expires_at:
+            opening_at = json.loads(row[1])["at"]
+            if not opening_at <= at < request.expires_at:
                 return False
             # Only one structured buy may be in flight in this wallet. An older
             # opaque claim has no identifiable wallet and must be reconciled first.
@@ -260,10 +271,19 @@ class IntentJournal:
             """, (request.wallet,)).fetchone()
             if prior:
                 return False
+            # A second PREPARED buy can predate the first buy's resolution.
+            # Its history would overlap that proof. Require a later snapshot,
+            # including after a zero-fill resolution. Keep stale intents intact.
+            proofs = self._db.execute("""
+                SELECT proof FROM recovery WHERE wallet = ? AND outcome IS NOT NULL
+            """, (request.wallet,))
+            if any(opening_at <= json.loads(proof)["closing"]["at"] for proof, in proofs):
+                return False
             self._db.execute("UPDATE recovery SET sent_at = ? WHERE intent_id = ?", (at, intent_id))
             return True
 
     def status(self, intent_id: str) -> str:
+        _require_text(intent_id)
         row = self._db.execute("""
             SELECT terminal_receipt, opening, sent_at, outcome
             FROM intents LEFT JOIN recovery USING(intent_id) WHERE intent_id = ?
@@ -277,8 +297,44 @@ class IntentJournal:
             return outcome
         return "PREPARED" if sent_at is None else "POSSIBLY_SENT"
 
+    def resolved_buys(self, wallet: str) -> tuple[tuple[Balance, History], ...]:
+        """Return a consistent, rechecked history for an offline ledger rebuild.
+
+        Ignore preparations that never acquired permission. An opaque intent
+        has no wallet or verifiable fill history, even after confirmation.
+        """
+        _require_text(wallet)
+        rows = self._db.execute("""
+            SELECT payload, opening, sent_at, outcome, order_id, proof, terminal_receipt
+            FROM intents LEFT JOIN recovery USING(intent_id)
+            WHERE opening IS NULL OR (wallet = ? AND sent_at IS NOT NULL)
+            ORDER BY sent_at
+        """, (wallet,))
+        results = []
+        prior_close = -1
+        for payload, opening, sent, outcome, order_id, proof, receipt in rows:
+            if opening is None:
+                raise ValueError("cannot project opaque intents")
+            if outcome is None or proof is None:
+                raise ValueError("wallet has an unresolved send")
+            request = Buy(**json.loads(payload))
+            start = Balance(**json.loads(opening))
+            history = _read_history(proof)
+            if (request.wallet != wallet or history.receipt != receipt
+                    or not prior_close < start.at <= sent < request.expires_at
+                    or _outcome(request, start, sent, history) != (outcome, order_id)):
+                raise ValueError("stored proof is inconsistent")
+            results.append((start, history))
+            prior_close = history.closing.at
+        if not results:
+            raise ValueError("no sent buys for this wallet")
+        return tuple(results)
+
     def recover(self, intent_id: str, history: History) -> str:
         """Resolve a structured buy under a single write transaction. Never sends."""
+        _require_text(intent_id)
+        if not isinstance(history, History):
+            raise ValueError("expected an account history")
         _require_text(history.receipt)
         with self._db:
             self._db.execute("BEGIN IMMEDIATE")
