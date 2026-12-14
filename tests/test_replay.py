@@ -1,15 +1,70 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import replace
-from decimal import Decimal, localcontext
+from decimal import Decimal, Inexact, localcontext
 
 from marketlab.depth import Level
-from marketlab.replay import CASH_BUFFER, WALLET, WINDOWS, Window, replay
+from marketlab.replay import CAPS, CASH_BUFFER, WALLET, WINDOWS, Window, main, replay
 
 
 D = Decimal
 
 
 class ReplayTests(unittest.TestCase):
+    def test_truncating_the_tape_or_changing_future_books_cannot_rewrite_the_past(self):
+        for caps in CAPS:
+            path = replay(*caps)
+            for n in range(1, len(WINDOWS) + 1):
+                with self.subTest(caps=caps, length=n):
+                    prefix = WINDOWS[:n]
+                    future = tuple(replace(w, decision_asks=(), arrival_asks=())
+                                   for w in WINDOWS[n:])
+                    self.assertEqual(replay(*caps, prefix), path[:n])
+                    self.assertEqual(replay(*caps, prefix + future)[:n], path[:n])
+                    # The current arrival can affect this fill and later
+                    # budgets, but the current request has already been made.
+                    last = replace(prefix[-1], arrival_asks=(Level(D(".01"), 40),))
+                    altered = replay(*caps, (*prefix[:-1], last))
+                    self.assertEqual(altered[-1].requested, path[n-1].requested)
+
+    def test_reported_debits_and_net_survive_hostile_decimal_contexts(self):
+        for precision in (2, 28, 96):
+            for trap in (True, False):
+                with self.subTest(precision=precision, trap=trap), localcontext() as ctx:
+                    ctx.prec = precision
+                    ctx.traps[Inexact] = trap
+                    ctx.clear_flags()
+                    with redirect_stdout(io.StringIO()) as output:
+                        main()
+                    rows = [s.split() for s in output.getvalue().splitlines()[2:6]]
+                    self.assertEqual([row[-2:] for row in rows], [
+                        ["10.74", "3.26"], ["11.61", "3.39"],
+                        ["10.42", "3.58"], ["25.95", "7.05"],
+                    ])
+                    self.assertEqual(ctx.prec, precision)
+                    self.assertFalse(ctx.flags[Inexact])
+
+    def test_allowance_larger_than_all_spendable_cash_is_nonbinding(self):
+        huge = 10**100
+        for a, b in ((huge, 6), (11, huge), (huge, huge)):
+            self.assertEqual(replay(a, b), replay(min(a, 27), min(b, 27)))
+
+    def test_fee_in_reservation_even_when_displayed_price_is_much_lower(self):
+        cheap = (Level(D(".50"), 20),)
+        first = Window("Bell", 1, 2, 3, cheap, cheap)
+        step, = replay(8, 8, (first,))
+        self.assertEqual(step.requested, 8)  # 9 * .88 fits, 9 * .90 does not.
+        self.assertEqual(step.simulated_fill.debit, D("4.16"))
+
+    def test_greedy_purchases_can_displace_more_valuable_later_fills(self):
+        for cap, sizes, net in ((17, [0, 18, 4, 1], "5.07"), (18, [0, 20, 2, 0], "4.86")):
+            with self.subTest(cap=cap):
+                steps = replay(18, cap)
+                self.assertEqual([s.simulated_fill.quantity for s in steps], sizes)
+                self.assertEqual(sum(sizes) - sum(s.simulated_fill.debit for s in steps),
+                                 D(net))
+
     def test_fixed_arrival_order_across_the_four_policies(self):
         cases = (
             (11, 6, [0, 6, 6, 2], "10.74", "3.26"),

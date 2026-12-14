@@ -63,6 +63,11 @@ class Fill:
 
     def __post_init__(self) -> None:
         _amount(self.fee_per_share, "fee_per_share")
+        # Snapshot one-shot inputs once. Subsequent reads must see the same lots.
+        levels = tuple(self.levels)
+        if any(not isinstance(level, Level) for level in levels):
+            raise ValueError("expected price levels")
+        object.__setattr__(self, "levels", levels)
         _shares(self.quantity)
 
     @property
@@ -125,6 +130,12 @@ def sweep(
 class PairPlan:
     yes: Fill
     no: Fill
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.yes, Fill) or not isinstance(self.no, Fill):
+            raise ValueError("a plan needs two hypothetical fills")
+        if self.yes.quantity != self.no.quantity:
+            raise ValueError("a pair plan requires equal quantities")
 
     @property
     def quantity(self) -> int:

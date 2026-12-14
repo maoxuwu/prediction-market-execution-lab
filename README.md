@@ -2,24 +2,52 @@
 
 [![Offline tests](https://github.com/maoxuwu/prediction-market-execution-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/maoxuwu/prediction-market-execution-lab/actions/workflows/tests.yml)
 
-When a trading rule buys very little, did the order arrive late, did the book run out, or did the rule itself stop buying? In the **2026 Susquehanna Predictions Cup**, I initially suspected timing and liquidity. Replaying a result-following trade showed that the best price still had ample size in the last book observed before submission. My limit on spending in one race had set the quantity.
+**Would a higher spending cap have helped?** First check which quotes were visible when the order was sized. Then check which prices remained at arrival. This lab tests both questions with archived testnet books and small, fully specified counterexamples.
 
-I entered the simulated competition as an individual. I set the strategy objectives and risk limits, used AI coding agents to implement and monitor the system, and reviewed the resulting trades. I put together this offline lab after the competition so readers can run selected experiments with independently invented inputs. [Project retrospective](docs/retrospective.md) · [Official competition](https://predictionscup.com/rules/)
+Run from the repository root with Python 3.10+ and the standard library. No account or network is needed for the examples below.
 
-**Start with the [budget replay](docs/decision-replay.md).** Run `python3 -m marketlab.replay` to vary the spending limits on a fixed sequence of books. One example also lets you see what happens when the offer disappears before the order arrives.
+```sh
+python3 -m research.clock
+```
 
-For the engineering case, run `python3 -m marketlab.recovery_demo`. It reopens a temporary SQLite journal after a simulated lost acknowledgement and shows which evidence can [resolve the original order](docs/experiments.md#when-the-reply-goes-missing).
+## Can a timestamp change an order?
 
-| Competition phase | Question I investigated | Explore in the lab |
-| --- | --- | --- |
-| Passive quoting | How could I tell whether my resting order filled? | [A trade at my price](docs/retrospective.md#a-print-at-my-price) |
-| Paired orders | What happens if the second order fills only partly? | [Change the second book](#run-the-experiment) |
-| Inventory study | How much capital was still tied up at a fixed horizon? | [Choose the exit-rate denominator](docs/experiments.md#the-denominator-in-an-exit-rate) |
-| Result-following orders | Which constraint determined the size I could buy? | [Replay the same books under four budget rules](docs/decision-replay.md) |
+![At a fixed budget of 10 the last available quote gives a request for 46 shares. An observation from 954 milliseconds later gives 51.](docs/clock.svg)
+
+In this BTC round the best ask was 0.1950. Reserving the limit price, two cents above that ask, allowed 46 shares. A later quote lowered the ask to 0.1725. **Rounding receipt times down to seconds** and using the last quote labelled with the decision second brings that later quote into the past.
+
+On 1 December 2026 this deliberately flawed replay selected a future quote in **64 of 96** scheduled decisions. For outcome A, at least one request size changed in **37 of 85** rounds with usable decisions on both clocks. These are archived [Lucyd testnet](https://lucyd.trade/data) observations. The orders are hypothetical.
+
+With the clock fixed, 73 rounds allowed a larger request. Three seconds later, 59 of those rounds had a recent enough book. Only **41 of 59** still showed the entire increment within the original limit.
+
+One week later, the same timing error changed sizes in **43 of 77** comparable decisions. Run `python3 -m research.clock --day 2026-12-08` to inspect the replication.
+
+[Check the timestamps and the 3-second depth test](docs/clock.md) · [Derived panel and CC BY 4.0 attribution](research/data/README.md) · [Repeat the depth test on a separate Polymarket archive](docs/archive.md)
+
+## Can two arrival books reverse the result?
+
+Even a perfectly timed log can leave the answer ambiguous. Two fictional markets produce identical original orders, fills and total available sizes, yet give opposite answers to raising the spending cap.
+
+```sh
+python3 -m marketlab.bounds
+```
+
+Four fictional museum trials share an 11-credit budget. The original rule spends at most 6 per trial. On the second trial, Otter, it buys six shares at 0.68. Ten shares were available. How much would the other four have cost?
+
+| Otter asks at arrival | Original net | Fills with a 14-credit trial cap | New net | Change |
+| --- | ---: | --- | ---: | ---: |
+| 6 at 0.68 and 4 at 0.82 | 3.19 | 0 / 10 / 3 / 1 | 3.17 | −0.02 |
+| 9 at 0.68 and 1 at 0.82 | 3.19 | 0 / 10 / 4 / 0 | 3.66 | +0.47 |
+
+Both rows have the same eligible sizes, **0 / 10 / 5 / 3**, and the same original fills, **0 / 6 / 5 / 3**. The extra cost in the first row leaves too little cash to request a fourth share in the next trial. Net assumes every purchase pays one credit, with 0.02 in fees per share. All inputs are invented.
+
+[Work through the arithmetic and test what to record](docs/identification.md) · [See the original four budget rules](docs/decision-replay.md)
+
+For a different execution problem, run `python3 -m marketlab.paired`. A second order for two shares fills completely. A separate scenario asks for eight and fills only two. Both leave six shares exposed. Follow the [lost reply, ledger rebuild and four possible settlements](docs/experiments.md#when-two-nos-are-a-hedge).
 
 ## Run the experiment
 
-Five complementary pairs meet the all-in cost limit of 1 per pair, for a total planned cost of **4.48**. The sixth pair would cost 1.04 including fees. The first order fills, then the second book changes. Run the example with Python 3.10 or later and its standard library.
+The original example isolates the second leg on **one binary contract**. The wallet starts with 12. Five YES/NO pairs meet the marginal cost limit of 1, for a planned debit of **4.48** including fees of 0.01 per share. The sixth pair would cost 1.04. After buying five YES at 0.36, vary how many NO shares remain at 0.51.
 
 ```sh
 python3 -m marketlab.demo
@@ -28,24 +56,31 @@ python3 -m marketlab.demo --second-leg-depth 5
 python3 -m unittest discover -s tests -v
 ```
 
-The wallet starts with 12 units, each winning share pays 1, and each purchase costs an additional 0.01 per share. Both sides of **one** binary proposition are available. The first order buys five YES shares at 0.36. Change the available size at 0.51 before the NO order arrives to see where the return comes from.
-
 | Second-leg depth | Residual holding | Realised P&L after offsets | Total P&L if YES wins | Total P&L if NO wins |
 | ---: | --- | ---: | ---: | ---: |
 | 0 | 5 YES | 0.00 | +3.15 | −1.85 |
 | 2 | 3 YES | +0.22 | +2.11 | −0.89 |
 | 5 | Flat | +0.55 | +0.55 | +0.55 |
 
-At depth two, two pairs redeem for 2. Their acquisition cost, including fees, was 1.78. Three YES shares still have a FIFO cost of 1.11. This is why the 2 credited to the wallet produces only 0.22 of realised profit. The five-share case improves on the original plan because all five NO shares become available at 0.51.
+At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22. The remaining three YES shares have FIFO cost 1.11. At depth five, all NO shares become available at 0.51, improving on the initial plan.
 
 ## Questions you can reproduce
 
-| Question | Competition system | Public example and its assumptions |
+| Question | Run from the repository root | Inspect |
 | --- | --- | --- |
-| How much fits inside one wallet? | Two NO orders on separate contracts required compatible payout rules. The system could attempt a repair within a loss limit. | [Second-leg demo](marketlab/demo.py) buys YES and NO on one proposition. A partial fill leaves the remaining shares open. |
-| What could the strategy know at decision time? | Each external report had a version, a receipt time and a contract to match. | [Point-in-time query](marketlab/evidence.py) uses a single stream with a shared clock. |
-| How does an order survive a lost reply? | Recovery matched the original request to order history or checked for any account effect after expiry. | [Lost-reply exercise](marketlab/recovery_demo.py) follows one isolated buy. It checks order history, fills and the wallet, and leaves ambiguous evidence pending. |
-| Which part of an offset is income? | The ledger reconciled actual quantities, costs and fees to the account. | [FIFO ledger](marketlab/ledger.py) takes verified fills as input and assumes unit redemption on a same-contract offset. |
-| How often did inventory exit within a deadline? | The study followed each entry cohort, including unsold units, over a fixed window. | [Cohort analysis](marketlab/cohorts.py) distinguishes normal sales, repairs and units too young for the comparison. |
+| Did the replay see a future quote? | `python3 -m research.clock --json` | [Both token labels and five delays](docs/clock.md) |
+| Which spending limit constrained each request? | `python3 -m marketlab.replay` | [Cash, reservation and arrival](docs/decision-replay.md) |
+| Could the same log support opposite rankings? | `python3 -m marketlab.bounds` | [Worked examples](docs/identification.md) |
+| Which extra observations resolve the ambiguity? | `python3 -m marketlab.recording` | [Full enumeration, slower](docs/identification.md#what-to-record) |
+| Which report version was visible? | `python3 -m unittest discover -s tests -p test_evidence.py` | [Point-in-time query](marketlab/evidence.py) |
+| How much acquisition cost stayed tied up? | `python3 -m marketlab.cohorts` | [FIFO and the denominator](docs/experiments.md#the-denominator-in-an-exit-rate) |
+| Can a missing reply be resolved without a retry? | `python3 -m marketlab.recovery_demo` | [SQLite journal](docs/experiments.md#when-the-reply-goes-missing) |
+| What if the two NO contracts settle differently? | `python3 -m marketlab.paired` | [Rebuild and repair](marketlab/paired.py) |
 
-The journal and fill ledger are separate teaching components. The caller provides verified fills in execution order. The examples assume immediate unit redemption for opposite sides of the same contract. Cross-contract trades require their own outcome-by-outcome payout analysis. [Model assumptions and research examples](docs/experiments.md)
+All commands run offline. Journal examples use temporary databases. The [longer check](tests/audit_recording.py) compares both policies against independent integer-cent arithmetic and checks the published study tables. Run it separately with `python3 -m unittest discover -s tests -p audit_recording.py -v`.
+
+## Where the questions came from
+
+I entered the **2026 Susquehanna Predictions Cup** as an individual. I chose the strategy objectives and risk boundaries and reviewed the outcomes. AI coding agents contributed substantially to implementation, testing, analysis, monitoring and operation of the simulated system. I used them again to build and check this post-competition lab.
+
+The [project retrospective](docs/retrospective.md) explains how passive quoting, paired orders and event-driven entries led to these questions. The external book studies were designed after the competition. They do not measure competition performance. The repository contains no competition records or trading connection. [Official competition](https://predictionscup.com/rules/)
