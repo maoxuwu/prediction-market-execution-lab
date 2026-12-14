@@ -44,29 +44,53 @@ class IncomingFlow(unittest.TestCase):
         # A resting sale of NO supplies equivalent YES pressure, but is not a YES purchase.
         # The second summary is a BUY YES. Its passive match is a BUY NO.
         matches = [
-            (7, "tx", 2, 3, 0, False, False, UNIT, 990_000),
-            (7, "tx", 2, 5, 1, False, True, UNIT, 10_000),
-            (7, "tx", 2, 7, 0, True, False, UNIT, 10_000),
-            (7, "tx", 2, 8, 1, True, True, UNIT, 990_000),
+            (7, "tx", 2, 3, 0, False, False, UNIT, 990_000, 60),
+            (7, "tx", 2, 5, 1, False, True, UNIT, 10_000, 60),
+            (7, "tx", 2, 7, 0, True, False, UNIT, 10_000, 60),
+            (7, "tx", 2, 8, 1, True, True, UNIT, 990_000, 60),
         ]
         tokens = [(7, 0), (7, 1)]
         totals = aggregate(matches, tokens)
-        self.assertEqual(totals[7, 1], [0, 0, 0, UNIT, UNIT, UNIT])
-        self.assertEqual(totals[7, 0], [1, UNIT, 0, UNIT, 1_010_204, 1_010_204])
+        self.assertEqual(totals[7, 1], [0, 0, 0, UNIT, UNIT, UNIT, 0])
+        self.assertEqual(totals[7, 0], [1, UNIT, 0, UNIT, 1_010_204, 1_010_204, 0])
         for broken in (
             matches[:-1],
             matches[1:],
             matches[:2] * 2,
-            [matches[0], (*matches[1][:-1], 10_002)],
+            [matches[0], (*matches[1][:-2], 10_002, 60)],
             [matches[0], (*matches[1][:4], 0, *matches[1][5:])],
         ):
             with self.assertRaises(ValueError):
                 aggregate(broken, tokens)
 
+    def test_first_print_cannot_fill_a_later_bid(self):
+        # Touching 2c is not a trigger. All quantities are one share.
+        def match(block, sec, cash, token=1):
+            return [
+                (7, str(block), block, i, token, not summary, summary, UNIT, cash, sec)
+                for i, summary in enumerate((False, True))
+            ]
+
+        tape = (
+            match(1, 0, 20_000)
+            + match(2, 11, 10_000)
+            + match(3, 40, 10_000)
+            + match(4, 41, 10_000)
+            + match(5, 42, 10_000, 0)
+        )
+        tokens = [(7, 0), (7, 1)]
+        counts = aggregate(tape, tokens)
+        self.assertEqual(counts[7, 1][4:], [3 * UNIT, 4 * UNIT, UNIT])
+        self.assertEqual(counts[7, 0][-1], 0)
+        with self.assertRaises(ValueError):
+            aggregate(tape + match(6, 12, 10_000), tokens)
+        with self.assertRaises(ValueError):
+            aggregate(tape + match(5, 80, 10_000), tokens)
+
 
 class CandidateOrders(unittest.TestCase):
     def test_budget_is_per_token_and_idle_cash_stays_idle(self):
-        t = Token(FIRST, "toy", 1, 1, 1, 1, 0, 0, 0, 0, 60 * UNIT, 70 * UNIT)
+        t = Token(FIRST, "toy", 1, 1, 1, 1, 0, 0, 0, 0, 60 * UNIT, 70 * UNIT, 0)
         loss = replace(t, yes=0, pays=0, back2=3 * UNIT)
         idle = replace(t, contract=2, back2=0)
         unknown = replace(t, event="other", yes=0, pays=0, eligible=-1)
@@ -94,6 +118,7 @@ class CandidateOrders(unittest.TestCase):
                     rows + [t],
                     [replace(t, pays=rows[1].pays), *rows[1:]],
                     [replace(t, front2=-1), *rows[1:]],
+                    [replace(t, after30=t.back2 + 1), *rows[1:]],
                     [replace(t, legs=1, bought=t.front1 + UNIT), *rows[1:]],
                     [replace(t, eligible=-1), *rows[1:]],
                 ]
@@ -111,11 +136,19 @@ class CandidateOrders(unittest.TestCase):
         later = [t for t in panel if t.day != FIRST]
         self.assertEqual((len(first), len(later)), (388, 136))
         self.assertEqual(sum(t.legs for t in first), 830)
+        delayed = replay(first, 2, front=False, screen=True, wait_30s=True)
+        self.assertEqual(delayed, Replay(178, 27, 0, 1350 * UNIT, 0, -2700 * UNIT))
+        with self.assertRaises(ValueError):
+            replay(first, 2, front=True, screen=True, wait_30s=True)
         self.assertEqual(sum(t.bought for t in first), 2_787_653_870_600)
         self.assertEqual(
             sorted(t.bought for t in first if t.pays and t.bought), [42_267_900, 9_413_160_000]
         )
         self.assertEqual(sum(t.pays for t in later if t.eligible == 1), 67)
+        self.assertEqual(
+            replay(later, 2, front=False, screen=True, wait_30s=True),
+            Replay(92, 21, 0, 1_001_020_407, 0, -2_002_040_814),
+        )
         self.assertEqual(sum(t.bought for t in later if t.pays), 0)
         self.assertEqual(
             replay(later, 2, front=False, screen=True),

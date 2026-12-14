@@ -27,6 +27,8 @@ Across 97 election events on 5 and 6 November 2024 UTC, **2 of 81** tokens with 
 
 Nevada accounted for 99.55% of the paying shares. The other 42.2679 came from a [Maryland Senate match](https://polygonscan.com/tx/0x4a02f12f6f55ebf8ffdd25039f184612b58fe4035a6ca80f09ae44ed7c6308d2). Marking all purchases to settlement gives **−\$18,421.11**. Removing the national presidential event alone changes it to **+\$3,402.82**. These totals price one side of the trades in isolation. The buyers could have hedged or sold.
 
+**Could I have waited for the result?** Both purchases preceded the Associated Press calls. The Nevada trade was about 59 hours before the [Rosen call](https://www.kolotv.com/2024/11/09/why-ap-called-nevada-senate-race-jacky-rosen/). Maryland's trade at 21:33:42 UTC on 5 November was about five hours before the [Alsobrooks call](https://www.news4jax.com/news/politics/2024/11/06/why-ap-called-the-maryland-senate-race-for-angela-alsobrooks/). A rule that waited for those calls could not have captured these two trades. The earlier information available to the buyers is unknown.
+
 ## Would bidding one cent higher help?
 
 In the replay I reserved a dollar per token and compared **1¢ and 2¢** bids, buying at most 100 or 50 shares respectively. I only activated bids where the preceding day's volume-weighted price was at least 20¢. The idea was to avoid buying outcomes that already looked nearly worthless. An inactive or untouched bid earns zero. No cash is reused.
@@ -45,6 +47,14 @@ The 2024 comparison suggested trying 2¢ at the back. Even there, excluding both
 Before calculating the three later results, I set a test. A 2¢ bid at the back had to beat both holding cash and bidding 1¢ at the back on at least two dates, in aggregate and after dropping any one event. **It failed on all three dates.** It lost \$20.32 against \$20.00 at 1¢, with \$136 reserved across separate sessions.
 
 Conditioning on execution changes the picture. Of 92 tokens that passed the screen, 67 paid. **Of the 22 that reached the simulated 2¢ bid, zero paid.** Giving the bid first place at 2¢ added one token, also a loser. The previous day’s price may have been informative when I set the bid and obsolete by the time it traded. The tape alone cannot distinguish an urgent trade from a response to news.
+
+## Could I wait for the first low trade?
+
+After seeing those results I tried a narrower check. Keep the same 2¢ bid at the back, but wait until 30 seconds after the first trade implying a price strictly below 2¢ for that token. The triggering trade cannot fill the new bid.
+
+In 2024 the model bought 32 tokens with standing bids, three of which paid. **None of those three had another qualifying trade after the delay.** Of the 29 losing tokens, 27 still traded through the bid. Buying them cost \$27. On the three later dates the count fell from 22 to 21, still with no payout.
+
+That is the trade-off I would take back to the competition. Waiting for evidence that someone will trade that far down can miss a single sweep and still leave a bid exposed to repeated selling. This exploratory comparison uses block times. It cannot tell me how fast an order reached a matching engine.
 
 ## Reproduce the comparison
 

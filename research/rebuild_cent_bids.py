@@ -132,8 +132,8 @@ def allocate(parts, paid_in_cash, price, front):
 def read_matches(db, selected):
     db.execute("create table active(k bigint primary key)")
     db.executemany("insert into active values(?)", [(k,) for k, y in selected if y])
-    cur = db.execute("""select k,tx,b,i,yn,buy,summary,q,u
-            from admitted join active using(k) where sec>=0 order by k,tx,i""")
+    cur = db.execute("""select k,tx,b,i,yn,buy,summary,q,u,sec
+            from admitted join active using(k) where sec>=0 order by k,b,tx,i""")
     while chunk := cur.fetchmany(20_000):
         yield from chunk
 
@@ -142,15 +142,20 @@ def aggregate(matches, selected):
     """Count maker purchases once, then measure flow separately for each queue scenario."""
     # V1 emits the incoming summary after its individual matches. There may be
     # more than one bundle in a transaction. Each row enters exactly one bundle.
-    totals = {key: [0] * 6 for key in selected}
+    totals = {key: [0] * 7 for key in selected}
+    first_through = {}
     previous = None
     bundle = []
-    for k, tx, b, i, y, buy, summary, q, u in matches:
+    for k, tx, b, i, y, buy, summary, q, u, sec in matches:
+        if previous is not None and k == previous[0]:
+            require(b >= previous[2] and sec >= previous[4], "Out-of-order block")
+            if b == previous[2]:
+                require(sec == previous[4], "Block timestamp changed")
         if previous is not None and (k, tx) == previous[:2]:
             require(b == previous[2] and i > previous[3], "Inconsistent or duplicate log")
         else:
             require(not bundle, "Missing incoming summary")
-        previous = (k, tx, b, i)
+        previous = (k, tx, b, i, sec)
         if not summary:
             require(0 < u < q, "Bad maker amount")
             if buy and abs(u * 100 - q) * 10_000 <= q:
@@ -167,7 +172,12 @@ def aggregate(matches, selected):
         cash = sum(x - a if buy else a for x, a in parts)
         require(abs(cash - u) <= 1, "Summary cash mismatch")
         for j, (cents, front) in enumerate(((1, False), (1, True), (2, False), (2, True)), 2):
-            totals[k, token][j] += allocate(parts, buy, cents, front)
+            amount = allocate(parts, buy, cents, front)
+            totals[k, token][j] += amount
+            if cents == 2 and not front and amount:
+                start = first_through.setdefault((k, token), sec)
+                if sec >= start + 30:
+                    totals[k, token][6] += amount
         bundle = []
     require(not bundle, "Incomplete bundle")
     return totals

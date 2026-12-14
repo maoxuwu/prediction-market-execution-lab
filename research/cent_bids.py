@@ -24,6 +24,7 @@ class Token:
     front1: int
     back2: int
     front2: int
+    after30: int  # 2c back, only pressure at least 30s after the first trade through
 
     def capacity(self, cents: int, front: bool) -> int:
         if cents == 1:
@@ -54,6 +55,8 @@ def load(path: Path = PANEL) -> list[Token]:
             raise ValueError("Invalid matched quantity")
         if not 0 <= t.back1 <= t.front1 <= t.back2 <= t.front2:
             raise ValueError("Inconsistent flow capacities")
+        if not 0 <= t.after30 <= t.back2:
+            raise ValueError("Delayed quantity exceeds original flow")
         if t.front1 < t.bought:
             raise ValueError("Front allocation omits observed one-cent buys")
         pair[key] = t
@@ -74,7 +77,7 @@ def load(path: Path = PANEL) -> list[Token]:
 
 @dataclass(frozen=True)
 class Replay:
-    posted: int
+    candidates: int
     reached: int
     paying: int
     units: int
@@ -83,26 +86,34 @@ class Replay:
 
 
 def replay(
-    rows: list[Token], cents: int, *, front: bool, screen: bool, budget_cents: int = 100
+    rows: list[Token],
+    cents: int,
+    *,
+    front: bool,
+    screen: bool,
+    budget_cents: int = 100,
+    wait_30s: bool = False,
 ) -> Replay:
     """One independent budget per token, no top-ups or reuse of settlement payouts."""
     if type(cents) is not int or cents not in (1, 2):
         raise ValueError("Expected one or two cents")
     if type(budget_cents) is not int or budget_cents < 0:
         raise ValueError("Budget must be non-negative whole cents")
+    if wait_30s and (front or cents != 2):
+        raise ValueError("The delayed comparison is for 2c at the back only")
     cap = budget_cents * UNIT // cents
-    posted = reached = paying = units = won = 0
+    candidates = reached = paying = units = won = 0
     for t in rows:
         if not cap or (screen and t.eligible != 1):
             continue
-        posted += 1
-        quantity = min(cap, t.capacity(cents, front))
+        candidates += 1
+        quantity = min(cap, t.after30 if wait_30s else t.capacity(cents, front))
         if quantity:
             reached += 1
             paying += t.pays
             units += quantity
             won += t.pays * quantity
-    return Replay(posted, reached, paying, units, won, 100 * won - cents * units)
+    return Replay(candidates, reached, paying, units, won, 100 * won - cents * units)
 
 
 def main() -> None:
@@ -135,11 +146,19 @@ def main() -> None:
     later = [t for t in panel if t.day != FIRST and t.eligible == 1]
     model = replay(later, 2, front=False, screen=True)
     print(
-        f"\nLater dates, 2c back | {sum(t.pays for t in later)}/{model.posted} screened tokens paid"
+        f"\nLater dates, 2c back | {sum(t.pays for t in later)}/{model.candidates} screened tokens paid"
         f" | {model.paying}/{model.reached} reached tokens paid"
         f" | gross {model.net / (100 * UNIT):.2f} USD"
     )
-    print("No queue positions are observed. The two allocations are scenarios.")
+    print("\nScreened 2c back | paying tokens / reached tokens | gross USD")
+    for label, sample in (("2024", base), ("Later", later)):
+        for wait in (False, True):
+            result = replay(sample, 2, front=False, screen=True, wait_30s=wait)
+            timing = "30s after first trade through" if wait else "resting from start"
+            print(
+                f"{label:5} {timing:30} {result.paying}/{result.reached}  {result.net / (100 * UNIT):.2f}"
+            )
+    print("Queue positions are unobserved. The 30-second delay uses block timestamps.")
 
 
 if __name__ == "__main__":

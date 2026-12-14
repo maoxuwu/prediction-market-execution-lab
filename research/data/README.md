@@ -50,6 +50,7 @@ One row is one outcome token. Each event has two candidate contracts and each co
 - `day` gives the decision at 00:00 UTC. For `eligible`, use the preceding 24 hours ending 30 seconds before the decision, start inclusive and end exclusive. Convert each trade to the token's equivalent price and weight by shares. Set −1 for fewer than 100 shares or fewer than two distinct blocks. With sufficient history, use 0 for a mean below 20¢ and 1 otherwise. This is a historical trade filter. The timestamps are Polygon block times.
 - `legs` and `bought` count passive purchase matches at 1¢ and their total microshares. One share is 1,000,000 microshares. The check admits a tolerance of one microdollar per share and verifies exact one-cent pricing on this sample.
 - `back1`, `front1`, `back2` and `front2` measure scenario quantities in microshares before imposing a dollar limit. Zero means no qualifying flow under that rule. Both measurements use the 48 hours from the decision, excluding the upper endpoint and stopping before the first observed settlement block for each contract.
+- `after30` keeps only 2¢ back quantities in blocks timestamped at least 30 seconds after the first strict trade through 2¢ on that same token. A touch at 2¢ cannot trigger the clock. The first qualifying block is always excluded, even if it contains several orders. The dollar cap is applied to later flow alone. This check was added after inspecting both samples.
 
 ### Sample and allocation
 

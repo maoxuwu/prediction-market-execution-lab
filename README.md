@@ -12,7 +12,7 @@ Why had I bought so few shares in one race on election night? I suspected latenc
 
 **Would a higher spending cap have helped?** I reconstructed the [budget decision](docs/decision-replay.md) with synthetic inputs. I then used independent order book archives to test which quotes were visible at the decision and how much was still on offer three seconds later.
 
-**What if I had bid much lower?** I [reconstructed a sale that reached 1¢](docs/cent-bids.md) on Polymarket and tested simulated 2¢ bids on three later election dates.
+**What if I had bid much lower?** I [reconstructed a sale that reached 1¢](docs/cent-bids.md) on Polymarket and compared a resting 2¢ bid with one placed after the first low trade.
 
 Run from the repository root with Python 3.10+ and the standard library. No account or network is needed for the examples below.
 
