@@ -1,0 +1,73 @@
+{
+  "source": "https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades",
+  "compilation": "Polyflux Research (2026), Polymarket on-chain trades, 2022-2026. https://doi.org/10.57967/hf/11293, CC BY 4.0",
+  "revision": "fe905c1dc9b62a4ac9a7e22929940beb2114a2b1",
+  "events": {
+    "2025-11-04": [
+      "albuquerque-mayoral-election",
+      "atlanta-mayoral-election",
+      "boston-mayoral-election",
+      "charlotte-mayoral-election",
+      "cleveland-mayoral-election",
+      "cleveland-mayoral-election-966",
+      "detroit-mayoral-election",
+      "jersey-city-mayoral-election",
+      "miami-mayoral-election-568",
+      "minneapolis-mayoral-election-665",
+      "new-jersey-governor-election-winner-2025",
+      "new-york-city-mayoral-election",
+      "seattle-mayoral-election",
+      "texas-house-special-election-winner",
+      "virginia-attorney-general-election-winner-2025",
+      "virginia-governor-election-winner-2025"
+    ],
+    "2026-03-03": [
+      "arkansas-democratic-senate-primary-winner",
+      "arkansas-governor-democratic-primary-winner",
+      "nc-01-republican-primary-winner",
+      "nc-04-democratic-primary-winner",
+      "north-carolina-democratic-senate-primary-winner",
+      "north-carolina-republican-senate-primary-winner",
+      "texas-democratic-senate-primary-winner",
+      "texas-governor-democratic-primary-winner",
+      "texas-governor-republican-primary-winner",
+      "tx-02-republican-primary-winner",
+      "tx-08-republican-primary-winner",
+      "tx-10-republican-primary-winner",
+      "tx-21-republican-primary-winner",
+      "tx-23-republican-primary-winner-562",
+      "tx-28-democratic-primary-winner",
+      "tx-31-republican-primary-winner"
+    ],
+    "2026-03-17": [
+      "il-02-democratic-primary-winner-851",
+      "il-06-democratic-primary-winner",
+      "il-07-democratic-primary-winner-529",
+      "il-08-democratic-primary-winner",
+      "il-09-democratic-primary-winner",
+      "illinois-democratic-senate-primary-winner",
+      "illinois-governor-republican-primary-winner",
+      "illinois-republican-senate-primary-winner"
+    ]
+  },
+  "files": {
+    "assets.parquet": [828118191, "72842faad5d4afbd940b26f9754b75f01e38e1d3163f50fd85238d02fea2e8a6"],
+    "data/year=2024/day_2024-11-03.parquet": [31339917, "00ddd2d8531d4d8b3728904669bdc057bac586b2d633475a71ffc8c66f26eff2"],
+    "data/year=2024/day_2024-11-04.parquet": [41174568, "f9560288d569a7172c89164f2bf238a601db658567fc3dabf1f0e5ff7a2a42a4"],
+    "data/year=2024/day_2024-11-05.parquet": [48294591, "a650b970fa3fb850073bab24ccdd98411fa8b45825afaaff075f3b86d48c8cfa"],
+    "data/year=2024/day_2024-11-06.parquet": [39602901, "80c61f00d4c7c43fac5cf4dcb45c078d233150a3517b9f3915d0eda23982ae54"],
+    "data/year=2025/day_2025-11-02.parquet": [86418148, "b3335578114dbbbe053448516036917080d4b2f0991f095e592318c0dd544ff7"],
+    "data/year=2025/day_2025-11-03.parquet": [95341770, "2fe666b88ba746898d5f570dcbe09fa5c5b051765548dfce1708aba99185688c"],
+    "data/year=2025/day_2025-11-04.parquet": [110898123, "8d5521935c012368d5f19ca6f274ced40b3e38379e45fc29f750eeb2387835c9"],
+    "data/year=2025/day_2025-11-05.parquet": [101939759, "5a45245c35aad7bfcbc47e5c95f060b633eda9eadc0d736b7a11c87592f117d8"],
+    "data/year=2026/day_2026-03-01.parquet": [767466980, "f0a8b7f84df96024daf6c98a57531b7d9fb3dcf97f37a6725588afd9dde01445"],
+    "data/year=2026/day_2026-03-02.parquet": [753416216, "0f22b60d8be6e7910419643b4d6f2339da9e559df78730ad84a425b17e05ad57"],
+    "data/year=2026/day_2026-03-03.parquet": [811892254, "1ef55a46061dff606d718aa06747f434c87870fc5e04b6dbee1caf924a9a523e"],
+    "data/year=2026/day_2026-03-04.parquet": [817531696, "2056b5add52890bab61a431ea6610fd26dd85f7290e333efb727d614aeadb3b1"],
+    "data/year=2026/day_2026-03-15.parquet": [715813488, "4a9cec72388760736a5a10819407bdc6ea66d0f82caa88ee3a47d8abf139aa7e"],
+    "data/year=2026/day_2026-03-16.parquet": [803367198, "30eeadcb817aaea60d0e2e99bdaafb22ec72de570fcdbe5c715fa68162b06090"],
+    "data/year=2026/day_2026-03-17.parquet": [802136269, "3a6b5a863dfbfb17ce2d4734ead3021c0cb7cbb73f20b1fe71f74f2f86e9b1b7"],
+    "data/year=2026/day_2026-03-18.parquet": [881533779, "a05bd78e3ad03d2768921fc493e0a66f4d2f98badb2faf7084f5933b6ee5bf26"],
+    "markets_full.parquet": [525438325, "1a5e24e40d7f710a7e4a5e31fc8f1883d0b5e6f6c7db16552929e80c9d6f4a13"]
+  }
+}

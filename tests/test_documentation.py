@@ -7,6 +7,7 @@ import unittest
 from marketlab.bounds import BASE, RAISED, net, tier_example
 from marketlab.demo import run
 from marketlab.replay import CAPS, FEE, LIMIT, WALLET, CASH_BUFFER, WINDOWS, replay
+from research import cent_bids
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,31 @@ class PublishedTables(unittest.TestCase):
             self.assertEqual(row[0], f"{cheap} at 0.68 and {10-cheap} at 0.82")
             self.assertEqual(numbers(row[2].split("/")), [s.simulated_fill.quantity for s in new])
             self.assertEqual(numbers([row[1], *row[3:]]), [net(old), net(new), net(new) - net(old)])
+
+    def test_one_sale_through_five_prices(self):
+        rows = table("docs/cent-bids.md", "Effective YES price")
+        levels, total = rows[:-1], rows[-1]
+        quantity = proceeds = Decimal(0)
+        for price, size, cash in levels:
+            cents, q, value = numbers([price.rstrip("¢"), size, cash])
+            self.assertEqual(cents * q, value * 100)
+            quantity += q
+            proceeds += value
+        self.assertEqual(numbers([v.strip("*") for v in total[1:]]), [quantity, proceeds])
+        self.assertEqual([quantity, proceeds], numbers(["11533.16", "151.1316"]))
+
+    def test_cent_bids_against_the_panel(self):
+        rows = table("docs/cent-bids.md", "Start (UTC)")
+        tokens = cent_bids.load()
+        self.assertEqual([row[0] for row in rows], sorted({t.day for t in tokens}))
+        for day, events, active, *published in rows:
+            group = [t for t in tokens if t.day == day]
+            self.assertEqual(int(events), len({t.event for t in group}))
+            self.assertEqual(int(active), sum(t.eligible == 1 for t in group))
+            results = [cent_bids.replay(group, b, front=f, screen=True)
+                       for b in (1, 2) for f in (False, True)]
+            dollars = [Decimal(r.net) / (100 * cent_bids.UNIT) for r in results]
+            self.assertEqual(numbers(published), [round(x, 2) for x in dollars])
 
     def test_original_second_leg_outcomes(self):
         rows = table("README.md", "Second-leg depth")

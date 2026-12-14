@@ -24,6 +24,8 @@ In the last row I pay \$72.90 and collect \$60. My forecast gets the overall fre
 
 I would compare a bid at the best price, a deeper bid and sitting out at the same decision times, with the same cash limit. I would keep unfilled orders in the comparison and measure both the value at settlement and how much could be sold sooner. A trade below my proposed bid is evidence of selling pressure. To estimate my own fill I would also need to know when my order arrived, how much was ahead of it and whether it was still resting.
 
+After the competition I [followed a single election trade through five prices](cent-bids.md) on Polymarket. I could see which bids it reached. To ask how a new bid might have fared, I compared two assumptions about queue position and checked the result on later elections.
+
 ## Buying the other side
 
 Paired trades made the cost of an incomplete hedge visible. It matters whether the contracts cover every allowed outcome, whether both legs fit in one wallet and whether the second book still exists after the first fill. Two party-labelled election contracts can have different settlement criteria. A smaller request on the second leg can leave exposure even if both orders fill completely. Compare the [single-contract example](../README.md#run-the-experiment) with [two separate NO contracts](experiments.md#when-two-nos-are-a-hedge).
