@@ -74,3 +74,54 @@ cmp /tmp/rebuilt-cent-bids.csv research/data/cent_bids.csv
 ```
 
 The builder checks size and SHA-256 before reading each local partition. No account, API or network connection is used by the builder. The two linked Polygon transactions in the article document order limits for the examples. Those limits are absent from the panel and play no role in the selection rule.
+
+## Bid withdrawals
+
+[Read the result](../../docs/withdrawals.md) · [Replay](../withdrawals.py) · [Optional builder](../rebuild_withdrawals.py)
+
+The two additional CSVs adapt [Polyflux Research (2026), Polymarket on-chain trades, 2022–2026](https://doi.org/10.57967/hf/11293) and [Time Seventeen, Polymarket v2, OrderFilled layer](https://huggingface.co/datasets/xfox25/Polymarket-v2/tree/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled), accessed 16 December 2026. Both source compilations and the adapted tables are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [original manifest](cent_sources.json) and [extension](withdrawal_sources.json) pin both revisions and SHA-256 digests. The adaptations select contracts, reconcile order groups, discard account and transaction identifiers, aggregate prices and quantities and compute hypothetical capacities. No exchange descriptions or resolution text are reproduced. No endorsement or warranty is implied.
+
+### Selection and labels
+
+Keep the four windows and prior screen above. Add May 19 and June 2 for development. Hold back the four subsequent Tuesdays in June 2026. The [FEC primary calendar](https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf) anchors the dates. The sample includes state races. The extended catalogue uses the UTC end date, start before that date, Yes/No outcomes and an event slug ending in `-primary-winner` with an optional numeric suffix. These are retrospective metadata. The catalogue can miss events or assign dates that a trader could not have known.
+
+The six additional dates contain 106 candidate events. The prior activity screen leaves 63 with two qualifying contracts. Rank and select as above. Keep every eligible bid even when no trade reaches it. The 434 bids span 174 event windows with eligible orders. Eight bids lack a peer with sufficient history. Opposite sides of two different contracts need not pay alike. No pooled trade count is treated as an independent sample size.
+
+All 776 selected token labels, including directions that fail the price screen, have a binary `assets.resolved_payout`. These are metadata labels. In-window settlement records corroborate 462, with no contradictions. Only the stopping rule uses the first settlement block. The label file is read after constructing the paths. The broad catalogue includes assets absent from that file, so the builder checks coverage on the selected set. The recorded minimum order and tick sizes are compatible with 50 shares at 2¢, subject to the limitations of retrospective metadata.
+
+### Sparse paths and timing
+
+[bids.csv](bids.csv) has one row per eligible bid. Join [bid_paths.csv](bid_paths.csv) by integer `id`. Contract numbers are local to an event. The extended sample uses prior rank. `yes` is 1 for YES, `pays` is the final payment per share, `prior_cents` is the prior price rounded down and `paired` indicates an active comparison contract. A bid can have no path rows.
+
+At review second `t = 0, 300, …`, use the last populated block second in `[t − 930, t − 30)`. Compute its share-weighted YES price from passive matches, converting NO at one minus its price. Orient to the chosen side **before** rounding down. A peer uses the opposite side of the other selected contract even if that side was too cheap to bid on. There are no new observations from a contract after its recorded settlement. A withdrawal is irreversible.
+
+- `end` is the effective cancellation second, `t + 5`. A flow bucket spans `[max(0, end − 300), end)`, clipped to the replay window. Flow exactly at cancellation is excluded. The final bucket can end at 172805 but carries no new signal.
+- `own_low` and `peer_low` are new running lows of observed whole cents at scheduled checks. 100 means no new low. The first low below any integer threshold reproduces the original first alarm. These fields cannot recover full prices, price rebounds or a different clock.
+- `strict` and `inclusive` are **uncapped** microshares at 2¢ under the price bands and allocation above. `direct` retains only an incoming sale against an actual buy. `buys` and `bought` count passive buy legs and microshares at exactly 2¢. The latter two describe observed quantities, independent of the hypothetical cap.
+- An omitted interval adds zero pressure and no new low. Use only the low columns to decide. Flow in the same row includes up to five subsequent seconds, so it must never be a feature.
+
+### Source boundary and fees
+
+[Polyflux](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/blob/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1/README.md) stopped retaining aggregate incoming rows on June 25. For June 30 and July 1, identify the missing summaries with the [exchange addresses](https://docs.polymarket.com/resources/contracts) in the second archive. Require the same block and log index, contract, side, direction, timestamp, shares and principal on each of 7,229 post-start passive matches before the cutoff. Restore 4,654 summaries across the catalogue. Check order totals as above. Summaries supply the direction of incoming flow and never enter the volume twice.
+
+The [V2 implementation](https://github.com/Polymarket/ctf-exchange-v2/blob/ccc0596074f4dfd62c944fbca4de252893b82b4b/src/exchange/mixins/Trading.sol#L211-L252) has separate fee and fill fields. The two releases represent fees differently. Four of the eligible exact-price buy legs in the final window have positive fee fields in the secondary source, totalling 0.00205 in its reported dollar units. The replay compares principal and payouts only. It cannot infer historical net fees on an invented order.
+
+### Bounds and controls
+
+Let `S0, F0` be strict and inclusive quantities before the earlier withdrawal and `S1, F1` the quantities between withdrawals. With cap `C = 50`, the avoided quantity lies between `min(S1, max(0, C − F0))` and `min(F1, max(0, C − S0))`. This preserves the shared fill history. Multiply by 0.02 minus the payout and reorder the endpoints for each token before summing. To allow even strict flow to bypass the order, set both strict lower quantities to zero. These are conditional accounting bounds. They do not constrain changes to the incoming orders themselves.
+
+The peer timing check enumerates each possible donor time, including no signal, within the same date, YES/NO side and prior price band of 20–49, 50–79 or 80–99 whole cents. It holds the own alarm fixed and reports the exact mean under uniform permutation. Different times can imply identical quantities. The exercise supplies no significance test.
+
+### Rebuild the two tables
+
+Obtain the 42 Polyflux files and two Time Seventeen files listed across the manifests, about 18.87 GB including the original study. Preserve relative paths in two separate roots. With DuckDB 1.4.4 installed separately, run from the repository root using a new output directory.
+
+```sh
+python3 -m research.rebuild_withdrawals /path/to/polyflux /path/to/seventeen /tmp/withdrawals
+cmp /tmp/withdrawals/bids.csv research/data/bids.csv
+cmp /tmp/withdrawals/bid_paths.csv research/data/bid_paths.csv
+```
+
+The builder reads local files only. The default replay needs only the bundled CSVs, their manifest and Python 3.10+.
+
+For the release check, two independent aggregation paths produced byte-identical CSVs. The builder was exercised with 13 original files and the necessary columns from 31 previously verified daily partitions. Those columns used local transaction group keys in place of hashes. The commands above check all 44 original files directly.

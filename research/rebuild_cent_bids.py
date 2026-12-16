@@ -20,8 +20,8 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify(path, name):
-    size, expected = MANIFEST["files"][name]
+def verify(path, name, manifest=MANIFEST):
+    size, expected = manifest["files"][name]
     digest = hashlib.sha256()
     require(path.stat().st_size == size, f"Unexpected size for {name}")
     with path.open("rb") as stream:
@@ -138,12 +138,9 @@ def read_matches(db, selected):
         yield from chunk
 
 
-def aggregate(matches, selected):
-    """Count maker purchases once, then measure flow separately for each queue scenario."""
-    # V1 emits the incoming summary after its individual matches. There may be
-    # more than one bundle in a transaction. Each row enters exactly one bundle.
-    totals = {key: [0] * 7 for key in selected}
-    first_through = {}
+def orders(matches):
+    """Yield one incoming order after reconciling its individual matches."""
+    # A transaction can contain several orders. The summary ends one group.
     previous = None
     bundle = []
     for k, tx, b, i, y, buy, summary, q, u, sec in matches:
@@ -158,19 +155,31 @@ def aggregate(matches, selected):
         previous = (k, tx, b, i, sec)
         if not summary:
             require(0 < u < q, "Bad maker amount")
-            if buy and abs(u * 100 - q) * 10_000 <= q:
-                require(q == 100 * u, "One-cent approximation changed")
-                totals[k, y][0] += 1
-                totals[k, y][1] += q
-            # Express a resting sale as capacity on the complementary token.
-            bundle.append((y if buy else 1 - y, q, u if buy else q - u))
+            # A sale supplies equivalent demand on the other token. Keep the
+            # original direction to distinguish observed buys from this conversion.
+            bundle.append((y if buy else 1 - y, q, u if buy else q - u, buy))
             continue
         token = 1 - y if buy else y
-        require(bundle and all(z == token for z, _, _ in bundle), "Inconsistent directions")
-        parts = [(size, cash) for _, size, cash in bundle]
-        require(sum(x for x, _ in parts) == q, "Summary quantity mismatch")
-        cash = sum(x - a if buy else a for x, a in parts)
+        require(bundle and all(z == token for z, *_ in bundle), "Inconsistent directions")
+        require(sum(x for _, x, _, _ in bundle) == q, "Summary quantity mismatch")
+        cash = sum(x - a if buy else a for _, x, a, _ in bundle)
         require(abs(cash - u) <= 1, "Summary cash mismatch")
+        yield k, token, sec, buy, [(x, a, bid) for _, x, a, bid in bundle]
+        bundle = []
+    require(not bundle, "Incomplete bundle")
+
+
+def aggregate(matches, selected):
+    """Count maker purchases once, then measure flow separately for each queue scenario."""
+    totals = {key: [0] * 7 for key in selected}
+    first_through = {}
+    for k, token, sec, buy, legs in orders(matches):
+        parts = [(q, u) for q, u, _ in legs]
+        for q, u, bid in legs:
+            if bid and abs(u * 100 - q) * 10_000 <= q:
+                require(q == 100 * u, "One-cent approximation changed")
+                totals[k, token][0] += 1
+                totals[k, token][1] += q
         for j, (cents, front) in enumerate(((1, False), (1, True), (2, False), (2, True)), 2):
             amount = allocate(parts, buy, cents, front)
             totals[k, token][j] += amount
@@ -178,8 +187,6 @@ def aggregate(matches, selected):
                 start = first_through.setdefault((k, token), sec)
                 if sec >= start + 30:
                     totals[k, token][6] += amount
-        bundle = []
-    require(not bundle, "Incomplete bundle")
     return totals
 
 

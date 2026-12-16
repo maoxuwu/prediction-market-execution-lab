@@ -66,3 +66,5 @@ python3 -m unittest discover -s tests -p 'test_cent_bids.py'
 The [offline panel](../research/data/cent_bids.csv) also supports removing the price screen or changing the dollar cap in [the replay](../research/cent_bids.py). The [data notes](../research/data/README.md#polymarket-election-trades) give the source, licence, exact sample, allocation rules and optional rebuild from the original files.
 
 This is a post-competition reconstruction on a different venue. The 2024 case informed the design. The later dates use a different mix of elections and a retrospective event catalogue. A chain timestamp cannot establish when a trader saw the news. The tape lacks cancellations, order arrival times and continuous depth. Adding a bid could change behaviour, priority and subsequent trades. Neither column bounds attainable profit.
+
+[Next experiment](withdrawals.md) · What happens if I cancel the 2¢ bid when its own price or a related contract falls?
