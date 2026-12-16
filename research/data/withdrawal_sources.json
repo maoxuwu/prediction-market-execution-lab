@@ -1,0 +1,122 @@
+{
+  "extension_of": "cent_sources.json",
+  "development": [
+    "2026-05-19",
+    "2026-06-02"
+  ],
+  "validation": [
+    "2026-06-09",
+    "2026-06-16",
+    "2026-06-23",
+    "2026-06-30"
+  ],
+  "order_source": "https://huggingface.co/datasets/xfox25/Polymarket-v2",
+  "order_revision": "7f4ab659efce4e5a25affa91b063a16db952d53e",
+  "order_attribution": "Time Seventeen, Polymarket V2, OrderFilled, CC BY 4.0",
+  "files": {
+    "data/year=2026/day_2026-05-17.parquet": [
+      440649679,
+      "a9c221a52e3e8f4227cc934874d69237a3fd2ff7999c9a3b07d975d41c232246"
+    ],
+    "data/year=2026/day_2026-05-18.parquet": [
+      431198604,
+      "cebded0026154160c59fa8d3be656acf771c770483d5454361952909631dbcfb"
+    ],
+    "data/year=2026/day_2026-05-19.parquet": [
+      436455703,
+      "fdb18bafec128096573dc65e9fd326d0b3651e60e3443b247354c16867a44fdd"
+    ],
+    "data/year=2026/day_2026-05-20.parquet": [
+      437812774,
+      "0de18d8a2a3ed4f6e924c1d28dd9fa37c6d502c5b90392fe24be3058058ff2cc"
+    ],
+    "data/year=2026/day_2026-05-31.parquet": [
+      387983165,
+      "ff6c2947e2f4f83e84aad59af1309a8d6146035653409a83c4ff44eaf189a1c1"
+    ],
+    "data/year=2026/day_2026-06-01.parquet": [
+      409848089,
+      "fc0d95e74963eaaa086cbbfbe5189d0c42c28e7a45a3885df566c7dc8a48c90f"
+    ],
+    "data/year=2026/day_2026-06-02.parquet": [
+      433923431,
+      "cccc16773f3484ef4b5fc5f87002d82660d0a32bd4c891c0cbc5bac1e0ba1874"
+    ],
+    "data/year=2026/day_2026-06-03.parquet": [
+      402137640,
+      "04d1d752f077a2994a4ffd9b02e691c8a6cee213fce0dab5eaca7177017dee28"
+    ],
+    "data/year=2026/day_2026-06-07.parquet": [
+      408296519,
+      "9c57a3ceca8f4614d8c80b2930bfdd8807512882764479254feaebfaba4379b7"
+    ],
+    "data/year=2026/day_2026-06-08.parquet": [
+      410255480,
+      "ed1f19ebf934f587131ea4d1e11c9a768c9037ce1057da20529437e90eedc75f"
+    ],
+    "data/year=2026/day_2026-06-09.parquet": [
+      435018227,
+      "7035bbb78225edeb4ef8a32f53f16dd6492938dc3743b4489d5f9566aee117fb"
+    ],
+    "data/year=2026/day_2026-06-10.parquet": [
+      403662132,
+      "6944dbcfcb958c6b62d4d66ae32abc2f214ba479502999d4fdd296d9b20fa572"
+    ],
+    "data/year=2026/day_2026-06-14.parquet": [
+      468388128,
+      "a6a5614ab4b5acebe1e703c5c776afb039af4410ed5db60e367da5ef9c58edb8"
+    ],
+    "data/year=2026/day_2026-06-15.parquet": [
+      467122584,
+      "31683110a97ba7154bef8b29701ea9933597f78d7a573e799054cbc77f885723"
+    ],
+    "data/year=2026/day_2026-06-16.parquet": [
+      449129034,
+      "169a70b2ae06e9f78e0e7f1db9f4903a01b46f0eaffd83960982849f9f17bfc4"
+    ],
+    "data/year=2026/day_2026-06-17.parquet": [
+      480017043,
+      "4d388895ea172ad013a0c6fcebb23a25b7ca4c10f9d5c87849b5250acd5d84da"
+    ],
+    "data/year=2026/day_2026-06-21.parquet": [
+      406085306,
+      "82aff4ebbcf4ac63393780614fbfe7716d6ebff663473ece0a85f9f99f6ce3e6"
+    ],
+    "data/year=2026/day_2026-06-22.parquet": [
+      406341743,
+      "8c582c8ee244b8c13e693d7ccf17ec735756ac7fbf80f366efcc6ea15c80b619"
+    ],
+    "data/year=2026/day_2026-06-23.parquet": [
+      461793927,
+      "1bba4f8c0df48dff191135c1e09efa08c272048a3074c33436f4d47e4e998193"
+    ],
+    "data/year=2026/day_2026-06-24.parquet": [
+      462993063,
+      "e3a07c37bc9aec18652c1535aa7a5bcde900dcebcaba28698f5c2337cb8ac388"
+    ],
+    "data/year=2026/day_2026-06-28.parquet": [
+      288425871,
+      "0ffc6718011797a8ee4b80f974017f10acf6df14d846b19adc1daa356d13f16e"
+    ],
+    "data/year=2026/day_2026-06-29.parquet": [
+      329268452,
+      "6c6143e11e3e79f6fde83751f1162689fcbd5bff049283eb76c65c62fbb9cf95"
+    ],
+    "data/year=2026/day_2026-06-30.parquet": [
+      339918022,
+      "93763ef4b5746eec12ebb302d265ecbc780c87f5fd932ff32893e92b21adea82"
+    ],
+    "data/year=2026/day_2026-07-01.parquet": [
+      336624888,
+      "02a92155c809ef50fb0531988d90f7721c6dc52073fa6a2fcd6252bf4bdd1a95"
+    ],
+    "OrderFilled/2026_06_30.parquet": [
+      338379979,
+      "30f8627f56c2186d518f85acb0bdd3e2e89fe1eedf0acd5df480322f30bba1e8"
+    ],
+    "OrderFilled/2026_07_01.parquet": [
+      338972401,
+      "838321ea8267abdd47797259f8b80e8e11e1e4a194b78468fb646c2b811abb09"
+    ]
+  }
+}
