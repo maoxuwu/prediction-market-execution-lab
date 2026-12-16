@@ -125,3 +125,28 @@ cmp /tmp/withdrawals/bid_paths.csv research/data/bid_paths.csv
 The builder reads local files only. The default replay needs only the bundled CSVs, their manifest and Python 3.10+.
 
 For the release check, two independent aggregation paths produced byte-identical CSVs. The builder was exercised with 13 original files and the necessary columns from 31 previously verified daily partitions. Those columns used local transaction group keys in place of hashes. The commands above check all 44 original files directly.
+
+## One-cent offers
+
+[Could I buy at the price of that trade?](../../docs/offers.md) uses [pmxt's Polymarket archive](https://archive.pmxt.dev/Polymarket/v2) as normalized by [Joseph3222](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook). Both sources and these adaptations use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [roster and stops](offer_sources.json) adapt the [bid sample](#bid-withdrawals) above, with the same credits to Polyflux and Time Seventeen. No endorsement or warranty is implied. The pinned revision and original file sizes and SHA-256 digests are in the manifest.
+
+Use the next UTC date for each June start above, from 00:00 up to 05:00, stopping before the first settlement second. June 17 is absent from the pinned order-book release. Its 15 directions are missing. The first qualifying price change on June 24 arrives 3,599.906 seconds into the window. Coverage within a date can be intermittent. Fourteen of 65 windows end early. The resulting 1,915,910 price updates and separate trade reports produce two small tables.
+
+- [Windows](offer_windows.csv) links each covered bid id to the exclusive stop, count of price changes, raw minimum ask and first triggers. The first same-token SELL report at 1¢ or below starts the sale clock. No inversion of a BUY on the other token. If simultaneous prices differ, take the lowest sale tick. The offer clock starts at the first unique mirrored top with ask at or below 1¢, even if bid or depth evidence is missing.
+- [Paths](offer_paths.csv) keeps the states from each trigger through 35 seconds later plus the preceding state if present. Times are integer milliseconds from UTC midnight, prices are thousandths of a dollar and size is in hundredths of a share. −1 marks missing times or prices. A bid of zero or ask of 1,000 marks an absent side. Size zero with time −1 means unavailable.
+
+Read the [stream definitions](https://docs.polymarket.com/market-data/realtime-data) for the distinction between price changes, books and trade reports. Group by the source millisecond. Each token must imply the same top after complementing the other side. A split or crossed top clears the state. A book snapshot resets carried size. Use only the top fields supplied with price changes. Require matching sets of new sizes at the offer and at the complementary bid. Take the smallest tied size, clear it on zero and never add the mirrored quantity. An unchanged ask can carry forward its last explicit size with its **original timestamp**.
+
+The replay reads the last state at or before each deadline. A fresh ask above the cap is `higher`, and a fresh missing ask is `empty`. To return `shown` it needs both sides, a fresh ask within the cap and fresh size meeting the target. `short` means the conservative best-level size falls short. More might be available further up the book. Other cases are `unknown` or `censored` at the exclusive stop. The saved paths support the documented clocks only. A later confirmation can refer to a new order. Source times do not reveal receipt latency or ordering within a millisecond.
+
+### Optional offer rebuild
+
+Use DuckDB 1.4.4, the same Polyflux `markets_full.parquet` as above, the bundled bid roster and the three raw partitions in the offer manifest (26.97 GB total for the books). Preserve `orderbook/date=.../data_0.parquet` under the supplied root. The default replay is standard-library only.
+
+```sh
+python3 -m research.rebuild_offers /path/to/markets_full.parquet /path/to/archive /tmp/new-offers
+cmp /tmp/new-offers/offer_windows.csv research/data/offer_windows.csv
+cmp /tmp/new-offers/offer_paths.csv research/data/offer_paths.csv
+```
+
+The rebuild command checks the complete files locally. For the release check I used selected Parquet row groups and columns from the pinned revision, with byte-range checks and local digests. That check did not hash the complete remote partitions. A separate two-stream reconstruction agreed on 3,900 combinations of trigger, delay, quantity and age in the selected windows.

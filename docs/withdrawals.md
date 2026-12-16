@@ -68,3 +68,5 @@ python3 -m research.withdrawals --level 10
 ```
 
 A 10¢ warning changes the June comparison to **+\$3.60**. The bid is still 2¢. That sensitivity is a reason to require another independent sample before adopting a threshold. For the original competition question, measure which purchases a warning could actually prevent, then price the winners it could remove.
+
+[Next question](offers.md) · Could I buy 50 shares after seeing a sale at 1¢?
