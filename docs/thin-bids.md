@@ -44,6 +44,8 @@ Returning to what was visible at the start, 83 of the 178 thin observations with
 - Only 36 of 160 races have E on both sides somewhere in the race. The conditional gap shrinks from 13.56 points pooled to 7.93 points weighting those races equally. Dropping August leaves 27 such races and a 2.95-point gap. August alone even reverses which side trades more often (67 thin, 58 thick).
 - This is exploratory. Related candidates share news, a market can appear repeatedly, and the comparison was chosen after looking at activity. It cannot identify informed traders, fill probabilities for a new order or profit after costs.
 
+For a separate check on timing, [why did all 566 replacement intervals contain a trade?](quiet.md) Searching the same ten dates for a recent quiet period can bias a comparison even when all the data precede the decision.
+
 ## Reconstruction
 
 1. The [ten dates](../research/data/thin_sources.json) are the US primary dates in the study calendar with next-day minute files in the pinned archive. June 17 UTC is missing. The retrospective directory supplies binary Yes/No questions created before the election date, ending on it, with event slugs ending in `-primary-winner` and an optional numeric suffix. In August an earlier tape selection restricts 557 candidates to the 170 also present in a second directory. No later price or payout is required.
