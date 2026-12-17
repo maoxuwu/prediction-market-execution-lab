@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="380" viewBox="0 0 740 380" role="img" aria-labelledby="title info">
+  <title id="title">Cumulative purchases by one two-cent Missouri YES order</title>
+  <desc id="info">At the incoming order times, 1,306.18 shares came by 00:18:01 and 6,642.10 later.
+    The last match added 3,011.30. Creation fields may precede execution.
+    Adapted from Polyflux Research, https://doi.org/10.57967/hf/11293, and public Polygon data,
+    CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</desc>
+  <style>
+    .paper {fill:#fff}
+    svg {font:18px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#203043}
+    text {fill:currentColor} .heading {font-weight:650;font-size:21px}
+    .grid {stroke:#cdd6de} .series {color:#1165a3} .cut {color:#a14413}
+    path {fill:none} .leader {stroke:currentColor;stroke-width:1.4}
+    @media(prefers-color-scheme:dark) {
+      .paper {fill:#0d1117} svg {color:#dde6ed} .grid {stroke:#445262} .series {color:#73c5ff} .cut {color:#ffae79}
+    }
+  </style>
+  <rect width="740" height="380" class="paper"/>
+  <text x="25" y="32" class="heading">One Missouri bid bought 7,948 shares in 35 matches</text>
+  <g>
+    <path class="grid" d="M80 302 H680"/><text x="68" y="308" text-anchor="end">0</text>
+    <path class="grid" d="M80 246 H680"/><text x="68" y="252" text-anchor="end">2,000</text>
+    <path class="grid" d="M80 190 H680"/><text x="68" y="196" text-anchor="end">4,000</text>
+    <path class="grid" d="M80 134 H680"/><text x="68" y="140" text-anchor="end">6,000</text>
+    <path class="grid" d="M80 78 H680"/><text x="68" y="84" text-anchor="end">8,000</text>
+    <text x="80" y="331" text-anchor="middle">00:16</text>
+    <text x="200" y="331" text-anchor="middle">00:20</text>
+    <text x="320" y="331" text-anchor="middle">00:24</text>
+    <text x="440" y="331" text-anchor="middle">00:28</text>
+    <text x="560" y="331" text-anchor="middle">00:32</text>
+    <text x="680" y="331" text-anchor="middle">00:36</text>
+  </g>
+  <path class="series" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M80 302 H119.121 V298.086 H119.132 V297.684 H119.192 V297.076 H119.239 V269.076 H120.174 V267.103 H120.320 V266.494 H123.838 V266.345 H123.880 V266.224 H124.088 V265.832 H134.094 V265.828 H134.156 V265.587 H134.168 V265.549 H135.110 V265.427 H148.146 V249.548 H149.601 V240.472 H184.325 V239.092 H186.930 V239.034 H187.206 V237.541 H189.692 V237.496 H200.709 V226.296 H315.970 V217.896 H474.271 V213.466 H474.283 V212.297 H474.310 V203.606 H474.312 V203.466 H474.341 V192.203 H474.358 V190.803 H474.448 V190.213 H474.457 V182.609 H474.584 V179.277 H474.584 V178.997 H492.264 V164.717 H536.845 V163.765 H675.357 V79.448 H680"/>
+  <g class="cut">
+    <path class="leader" stroke-dasharray="5 4" d="M140.5 76 V302"/>
+    <path class="leader" d="M140.5 102 H167"/>
+    <text x="175" y="98">First block + 40 s</text>
+    <text x="175" y="121">1,306 shares by then</text>
+    <circle fill="currentColor" cx="140.5" cy="265.427" r="5"/>
+  </g>
+  <g class="series">
+    <text x="624" y="113" text-anchor="end">Last match</text>
+    <text x="624" y="157" text-anchor="end">+3,011 shares</text>
+    <path class="leader" d="M635 145 H675"/>
+  </g>
+  <text x="380" y="366" text-anchor="middle">Incoming order creation time · 5 August 2026 UTC</text>
+</svg>

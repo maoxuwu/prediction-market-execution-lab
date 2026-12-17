@@ -1,6 +1,6 @@
 # How deep was the winning 2¢ bid?
 
-[Recorded buys and hypothetical fills](withdrawals.md#can-one-winner-in-fifteen-lose-money-at-2) · [Data and audit trail](../research/data/README.md#order-creation-clocks)
+[Recorded buys and hypothetical fills](withdrawals.md#can-one-winner-in-fifteen-lose-money-at-2) · [A Missouri bid with 35 matches](resting-bids.md) · [Data and audit trail](../research/data/README.md#order-creation-clocks)
 
 A bid at 2¢ sounds far from the market. For the one paying direction in the June sample of recorded 2¢ purchases, **the last visible bid before the buyer's order timestamp was only 0.3¢**. A 2¢ bid would have improved it.
 

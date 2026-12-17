@@ -12,7 +12,7 @@ Why had I bought so few shares in one race on election night? I suspected latenc
 
 **Would a higher spending cap have helped?** I reconstructed the [budget decision](docs/decision-replay.md) with synthetic inputs. I then used independent order book archives to test which quotes were visible at the decision and how much was still on offer three seconds later.
 
-**What if I had bid much lower?** I [reconstructed a sale that reached 1¢](docs/cent-bids.md) on Polymarket and compared a resting 2¢ bid with one placed after the first low trade.
+**What if I had bid much lower?** I [reconstructed a sale that reached 1¢](docs/cent-bids.md) on Polymarket and compared a resting 2¢ bid with one placed after the first low trade. A [2¢ order in Missouri](docs/resting-bids.md) traded 35 times. How much risk remained after the first fill?
 
 **When should I pull that bid?** In [four more election windows](docs/withdrawals.md), a withdrawal rule avoided 14 of 16 losing bids. Two missed winners in the same Colorado primary cost more than all 14 losses combined.
 
