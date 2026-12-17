@@ -45,3 +45,5 @@ What if the alarm just selects larger orders? Match the quantity removed within 
 After a partial fill, first reconcile the executed quantity and check how much of the order is still open. A quick repeat gives a reason to prioritise that check. Deciding whether to cancel also requires a fresh valuation of the remaining risk.
 
 The figures pool historical orders across traders and assume the later shares are held to their terminal value. The calculation erases purchases while holding other flows fixed. An actual cancellation could change the queue, the trades that follow and the price. [Polymarket matches orders offchain](https://docs.polymarket.com/concepts/order-lifecycle). A block timestamp alone cannot establish when a match could still be stopped. These records also cannot tell us what the other trader knew.
+
+For inventory already on hand, [whose price recovered?](price-recovery.md) compares the next five minutes of buying and selling on these same election dates.
