@@ -69,6 +69,8 @@ The middle row caps the total for each direction **after** summing its matches. 
 
 The cap alone changes the sign in development. The same three paying directions out of 50 account for 0.87% of recorded shares and 5.00% after capping. This is a retrospective sensitivity check. Neither reweighting nor redirecting flow establishes a place in the queue. The gross marks assume holding to settlement and say nothing about the original buyers' hedges or exits.
 
+[How deep was that winning 2¢ bid?](order-clocks.md) The last observed bid before the order timestamp was 0.3¢. Compare creation times with the available quotes across all 64 purchases.
+
 ## Reproduce or challenge the conclusion
 
 ```sh
