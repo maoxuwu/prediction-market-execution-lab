@@ -212,6 +212,42 @@ def timing_control(paths, level=20):
     return movable, affected, float(mean / DOLLAR)
 
 
+def volume_breakdown(paths: list[PathData], route: str = "strict") -> dict:
+    """Separate observed buys, their reweighting and redirected flow. No alarms."""
+    rows = {k: defaultdict(int) for k in ("observed", "capped", "standing")}
+    for path in paths:
+        observed = sum(s.bought for s in path.steps)
+        for name, q in (
+            ("observed", observed),
+            ("capped", min(CAP, observed)),  # Once per direction, across all matches.
+            ("standing", path.filled(NEVER, route)),
+        ):
+            row = rows[name]
+            row["active"] += q > 0
+            row["paying"] += q > 0 and path.bid.pays == 1
+            row["shares"] += q
+            row["paid"] += q if path.bid.pays == 1 else 0
+            row["unknown"] += q if path.bid.pays == -1 else 0
+            low, high = saving(path.bid, q, q)
+            row["gross_min"] -= high
+            row["gross_max"] -= low
+    return rows
+
+
+def show_weights(paths, route):
+    print(f"  No withdrawals. Observed buys at 2 cents vs {route} standing replay.")
+    for label, r in volume_breakdown(paths, route).items():
+        if not r["shares"]:
+            print(f"    {label:8} no volume")
+            continue
+        rate = f"{r['paid'] / r['shares']:.2%}" if not r["unknown"] else "unresolved"
+        print(
+            f"    {label:8} {r['paying']}/{r['active']} directions known to pay,"
+            f" {r['paid'] / UNIT:.6f} of {r['shares'] / UNIT:.6f} shares known to pay"
+            f" ({rate}), {money(r, 'gross')} USD"
+        )
+
+
 def show_event(paths, event, level, route):
     rows = [p for p in paths if p.bid.event == event]
     if not rows:
@@ -236,13 +272,19 @@ def main():
     parser.add_argument("--level", type=int, default=20, help="alarm in cents, bid stays at 2")
     parser.add_argument("--route", choices=["strict", "inclusive", "direct"], default="strict")
     parser.add_argument("--event", help="show eligible bids for one event slug")
+    parser.add_argument(
+        "--weights", action="store_true", help="compare recorded buys, a 50-share cap and standing"
+    )
     args = parser.parse_args()
     if not 1 <= args.level <= 100:
         parser.error("level must be between 1 and 100")
     paths = load()
     print(f"Alarm < {args.level} cents. {args.route.title()} pressure. Gross change vs cash in USD.")
     if args.event:
-        return show_event(paths, args.event, args.level, args.route)
+        show_event(paths, args.event, args.level, args.route)
+        if args.weights:
+            show_weights([p for p in paths if p.bid.event == args.event], args.route)
+        return
     print("UTC start     bids   standing        own     either    peer first   size changed")
     for day in sorted({p.bid.day for p in paths}):
         daily = [p for p in paths if p.bid.day == day]
@@ -282,6 +324,8 @@ def main():
                 f"    {k} own cutoff  {r[k + '_legs']} legs, {r[k + '_qty'] / UNIT:.2f} shares,"
                 f" {money(r, k)} USD at settlement"
             )
+        if args.weights:
+            show_weights(subset, args.route)
 
 
 if __name__ == "__main__":

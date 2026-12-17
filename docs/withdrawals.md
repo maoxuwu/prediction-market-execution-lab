@@ -55,12 +55,25 @@ The [01:45 block](https://polygonscan.com/block/89443550) explains why the route
 
 Allowing uncertain priority at 2¢, while requiring cheaper flow to reach the bid, puts the own rule's June change between **−\$41.56 and −\$40.93**. The same calculation in development ranges from **−\$101.28 to +\$62.76**. If even cheaper trades might bypass the hypothetical bid, the June range widens to **−\$61.52 to +\$16.00**. The tape alone cannot establish an executable edge.
 
-As a separate check, the June sample contains 64 **actual passive buy matches at exactly 2¢**. Marking those purchases to settlement gives −\$46.43. This counts uncapped historical quantities at a single price. The replay redirects cheaper trades, caps purchases and includes complementary routes. The two measurements answer different questions. The archive cannot establish the buyers' hedges, exits or motives.
+## Can one winner in fifteen lose money at 2¢?
+
+Yes. The 64 recorded passive buy matches at exactly 2¢ span 15 directions in June. One direction paid, or 6.67%. It accounted for just 10.20405 of the 2,831.52435 shares. For a bid at 2¢, each 100 shares cost two dollars. Two of those shares must pay just to break even before fees.
+
+| June, no withdrawals | Paying directions with volume | Shares | Paying shares | Paying share fraction | Gross USD |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Recorded buys at 2¢ | 1/15 | 2,831.52435 | 10.20405 | 0.36% | −46.43 |
+| Same buys, capped at 50 shares per direction | 1/15 | 572.22695 | 10.20405 | 1.78% | −1.24 |
+| Standing bid, strict pressure, same cap | 3/19 | 906.05102 | 106.05102 | 11.70% | +87.93 |
+
+The middle row caps the total for each direction **after** summing its matches. It changes the weights without adding a single winner. The last row asks a different question. If a new bid had priority over worse prices, the model would redirect flow to it, including complementary matches. It can buy on directions where nobody in the tape bought at exactly 2¢.
+
+The cap alone changes the sign in development. The same three paying directions out of 50 account for 0.87% of recorded shares and 5.00% after capping. This is a retrospective sensitivity check. Neither reweighting nor redirecting flow establishes a place in the queue. The gross marks assume holding to settlement and say nothing about the original buyers' hedges or exits.
 
 ## Reproduce or challenge the conclusion
 
 ```sh
 python3 -m research.withdrawals
+python3 -m research.withdrawals --weights
 python3 -m research.withdrawals --event colorado-governor-republican-primary-winner
 python3 -m research.withdrawals --route direct
 python3 -m research.withdrawals --route inclusive

@@ -19,6 +19,7 @@ from research.withdrawals import (
     report,
     saving,
     timing_control,
+    volume_breakdown,
 )
 
 BID = Bid("2026-06-09", "example", 1, 1, 0, 52, 1)
@@ -102,6 +103,27 @@ class SharedQueue(unittest.TestCase):
         self.assertEqual(report(pair, route="inclusive")["own_change_min"], -48 * DOLLAR)
         r = report(pair)
         self.assertEqual((r["own_queue_min"], r["own_queue_max"]), (-49 * DOLLAR, DOLLAR))
+
+
+class VolumeWeights(unittest.TestCase):
+    def test_cap_is_shared_across_matches_and_intervals(self):
+        first = Step(5, inclusive=40 * UNIT, buys=2, bought=40 * UNIT)
+        later = Step(305, inclusive=40 * UNIT, buys=1, bought=40 * UNIT)
+        winner = PathData(BID._replace(pays=1), (first, later))
+        loser = PathData(BID._replace(yes=0), (first,))
+        r = volume_breakdown([winner, loser, PathData(BID._replace(contract=2), ())])
+        self.assertEqual(r["observed"]["shares"], 120 * UNIT)
+        self.assertEqual(r["capped"]["shares"], 90 * UNIT)
+        self.assertEqual(r["capped"]["paid"], 50 * UNIT)
+        self.assertEqual(r["capped"]["active"], 2)
+        self.assertEqual(r["standing"]["shares"], 0)
+
+    def test_unresolved_volume_stays_in_the_denominator(self):
+        step = Step(5, inclusive=UNIT, buys=1, bought=UNIT)
+        p = PathData(BID._replace(pays=-1), (step,))
+        r = volume_breakdown([p])["observed"]
+        self.assertEqual((r["shares"], r["paid"], r["unknown"]), (UNIT, 0, UNIT))
+        self.assertEqual((r["gross_min"], r["gross_max"]), (-2 * UNIT, 98 * UNIT))
 
 
 class CompressedPaths(unittest.TestCase):
@@ -189,6 +211,30 @@ class PublishedReplay(unittest.TestCase):
         self.assertEqual(sum(p.filled(NEVER, "direct") for p in (a, b)), 0)
         with self.assertRaises(ValueError):
             a.filled(92_704)
+
+    def test_direction_and_share_counts_have_different_break_even_signs(self):
+        r = volume_breakdown(self.june)
+        observed = r["observed"]
+        self.assertEqual((observed["paying"], observed["active"]), (1, 15))
+        self.assertEqual((observed["paid"], observed["shares"]), (10_204_050, 2_831_524_350))
+        self.assertGreater(50 * observed["paying"], observed["active"])
+        self.assertLess(50 * observed["paid"], observed["shares"])
+        self.assertEqual((r["capped"]["paid"], r["capped"]["shares"]), (10_204_050, 572_226_950))
+        self.assertEqual(r["capped"]["gross_min"], -124_048_900)
+        for route in ("strict", "inclusive", "direct"):
+            alt = volume_breakdown(self.june, route)
+            self.assertEqual(alt["observed"], observed)
+            self.assertEqual(alt["capped"], r["capped"])
+            self.assertEqual(
+                alt["standing"]["gross_min"], report(self.june, route=route)["standing_min"]
+            )
+
+    def test_reweighting_the_development_buys_changes_the_sign(self):
+        r = volume_breakdown([p for p in self.paths if p.bid.day not in VALIDATION])
+        for name in ("observed", "capped"):
+            self.assertEqual((r[name]["paying"], r[name]["active"]), (3, 50))
+        self.assertLess(r["observed"]["gross_max"], 0)
+        self.assertGreater(r["capped"]["gross_min"], 0)
 
     def test_real_matches_remain_separate_from_replay(self):
         r = report(self.june)
