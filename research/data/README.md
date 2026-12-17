@@ -179,3 +179,20 @@ cmp /tmp/new-pairs/pair_quotes.csv research/data/pair_quotes.csv
 ```
 
 The command checks the full files. Release validation used the catalogue, selected columns and rows including verified byte ranges, and numeric projections of the historical matches. I did not run the full 93.64 GB download. A second reconstruction using explicit expiration clocks agreed on the six durations in each race, all 334 saved states and 40,040 single-leg checks across 5 quantities and 1,001 delays.
+
+## Selling or covering an existing NO
+
+[Sell the NO I hold or buy the other NO?](../../docs/exits.md) uses [the same 56 races, clocks and sources](#two-no-windows). The [exit observations](exits.csv) adapt [Polyflux Research](https://doi.org/10.57967/hf/11293) and [pmxt](https://archive.pmxt.dev/Polymarket/v2) as normalized by [Joseph3222](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I selected the first qualifying quote per holding and reconstructed the relevant price levels at four instants. See the [pinned inputs](pair_sources.json). No endorsement or warranty is implied.
+
+- Each event has two hypothetical holdings. `held` identifies A or B. A single row with `start` and `delay_ms` equal to −1 and both books empty marks no detection. Otherwise, `start` is milliseconds after UTC midnight on the day following the catalogue date. Add `delay_ms` to obtain the observation clock. All four checks precede the exclusive stop for each observed trigger.
+- The trigger uses the [top quote stream](../rebuild_offers.py). A held NO bid is the complement of the corresponding YES ask. Process all updates in a millisecond before comparing both books. Require two-sided prices and a matched explicit top size of at least 50 shares on each relevant side within 1,000 ms. Carry size only while that top price stays unchanged. Select the first net improvement of at least one mill per share under the fee assumption in the article.
+- The recheck uses [recent price levels](../rebuild_exits.py). Each of `sale` and `cover` stores `[quote_ms, bid, ask, [[price, size, update_ms], ...]]`. Prices are mills and sizes are hundredths of a share. A missing book is `[-1,-1,-1,[]]`. Keep only bids for sale and asks for cover, best first, using the last 2,000 ms inclusive. Each level retains its own clock, even if it returns to the top. The `--top-only` flag restricts consumption to one level while preserving this same history.
+- Treat updates as absolute sizes. Mirror the complementary display once. For each price, require identical sets of sizes on both displays in that millisecond and take the smallest positive observation only if all are positive. Remove conflicting, zero or displaced levels that would contradict the new best price. Clear old levels at a book reset and invalidate ambiguous or inconsistent tops. Full snapshots provide reset markers only.
+- The [replay](../exits.py) requires a current top and an explicit size at that top. It skips stale deeper levels. Both the quote and each counted level must pass the age limit. Incomplete size within either original limit leaves that route unconfirmed. No trade or account records are inferred.
+
+With the same local inputs and verification limits as the [pair rebuild](#optional-pair-rebuild), use a new output path.
+
+```sh
+python3 -m research.rebuild_pairs /path/to/polyflux /path/to/books /tmp/new-exits --exits
+cmp /tmp/new-exits/exits.csv research/data/exits.csv
+```

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .pair_windows import AGE, CAP, DATA, LOT, Quote, Window, check
 from .rebuild_cent_bids import verify
-from .rebuild_offers import create_tape, states
+from .rebuild_offers import create_tape, states, ticks
 
 MANIFEST = json.loads((DATA / "pair_sources.json").read_text())
 
@@ -146,12 +146,7 @@ def measure(day, event, stop, a, b):
 
 
 def quotes(db, k, stop):
-    events = db.execute(
-        """select ms,yn,kind,side,p,sz,b,a from tape
-          where k=? and ms<? and kind in ('price_change','book') order by ms""",
-        [k, stop],
-    ).fetchall()
-    return list(states(events, 0))
+    return list(states(ticks(db, k, stop), 0))
 
 
 def partition(db, path, day, pairs):
@@ -183,7 +178,15 @@ def main():
     parser.add_argument("polyflux_root", type=Path)
     parser.add_argument("orderbook_root", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--exits", action="store_true", help="Rebuild the held-position study"
+    )
     args = parser.parse_args()
+    run, save = partition, write
+    if args.exits:
+        from . import rebuild_exits
+
+        run, save = rebuild_exits.partition, rebuild_exits.write
     inputs = {}
     for name in MANIFEST["files"]:
         root = (
@@ -200,8 +203,8 @@ def main():
         for d in MANIFEST["events"]:
             day = date.fromisoformat(d) + timedelta(days=1)
             path = inputs[f"orderbook/date={day}/data_0.parquet"]
-            rows.extend(partition(db, path, d, pairs))
-        write(rows, args.output)
+            rows.extend(run(db, path, d, pairs))
+        save(rows, args.output)
 
 
 if __name__ == "__main__":
