@@ -365,3 +365,18 @@ python3 -m research.rebuild_match_fees /path/to/files rebuilt-fees.csv
 cmp rebuilt-fees.csv research/data/match_fees.csv
 python3 -m unittest discover -s tests -p audit_recovery.py
 ```
+
+## Historical buy volume
+
+[The Tennessee example](../../docs/price-recovery.md#can-both-prices-fall-during-a-rebound) uses an additional aggregation of the same [Time Seventeen archive and Polymarket Data Contributors directory](#price-recovery), with the same attributions and notices. The derived [past_sides.csv](past_sides.csv) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Join one row to each move on `market` and `start`. For each history (`slow`, `fast`), `buy_q` and `buy_u` give the incoming buys in the falling token, in millionths of a share and of a dollar. Subtract from the corresponding move totals to recover incoming sales. The minimum in `--mix` applies to each side of the fast minute in whole shares. A side with no volume has no price even at a minimum of zero.
+
+To rebuild all three tables from the [six inputs](#repeat-purchases) use a new directory.
+
+```sh
+python3 -m research.rebuild_recovery /path/to/files rebuilt-history --with-sides
+cmp rebuilt-history/moves.csv research/data/moves.csv
+cmp rebuilt-history/paired_seconds.csv research/data/paired_seconds.csv
+cmp rebuilt-history/past_sides.csv research/data/past_sides.csv
+```

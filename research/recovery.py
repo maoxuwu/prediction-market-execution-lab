@@ -1,5 +1,6 @@
 """Whose price recovered? Offline analysis of Polymarket election trades."""
 
+import argparse
 import csv
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -32,6 +33,15 @@ class Decision(NamedTuple):
     @property
     def line(self):
         return (Fraction(self.slow_u, self.slow_q) + Fraction(self.fast_u, self.fast_q)) / 2
+
+
+class History(NamedTuple):
+    market: int
+    start: int
+    slow_buy_q: int
+    slow_buy_u: int
+    fast_buy_q: int
+    fast_buy_u: int
 
 
 class Second(NamedTuple):
@@ -145,8 +155,105 @@ def report(rows):
     return counts
 
 
-def main():
+def with_history(rows, folder=DATA):
+    """A one-to-one join. The other side is the residual from the observed total."""
+    lookup = {}
+    for h in read(folder / "past_sides.csv", History):
+        if h[:2] in lookup:
+            raise ValueError("Duplicate history")
+        lookup[h[:2]] = h
+    found = []
+    for x, shared in rows:
+        h = lookup.pop((x.market, x.start), None)
+        if h is None:
+            raise ValueError("Missing history")
+        for q, u, buy_q, buy_u in ((x.slow_q, x.slow_u, h.slow_buy_q, h.slow_buy_u),
+                                   (x.fast_q, x.fast_u, h.fast_buy_q, h.fast_buy_u)):
+            if not (valid(buy_q, buy_u) and valid(q - buy_q, u - buy_u)):
+                raise ValueError("Past trade totals do not balance")
+        found.append((x, h, bool(shared)))
+    if lookup:
+        raise ValueError("Unmatched history")
+    return found
+
+
+def blend(buy_share, buy, sell):
+    return buy_share * buy + (1 - buy_share) * sell
+
+
+def weight_test(x, h):
+    """Uses only the two historical windows. None means a missing fast side."""
+    if h.fast_buy_q in (0, x.fast_q):
+        return None
+    purchases = Fraction(h.fast_buy_u, h.fast_buy_q)
+    sales = Fraction(x.fast_u - h.fast_buy_u, x.fast_q - h.fast_buy_q)
+    return blend(Fraction(h.slow_buy_q, x.slow_q), purchases, sales) >= x.line
+
+
+def mix_counts(rows, minimum=0):
+    """Hold the fast buy share constant when grading the next five minutes."""
+    out = Counter()
+    for x, h, shared in rows:
+        tag = weight_test(x, h)
+        if tag is None:
+            out["missing_fast_side"] += 1
+            continue
+        if min(h.fast_buy_q, x.fast_q - h.fast_buy_q) < minimum:
+            continue
+        group = "can" if tag else "cannot"
+        out[group, "before"] += 1
+        if not (x.buy_q and x.sell_q):
+            continue
+        out["paired"] += 1
+        out["shared"] += shared
+        buy, sell = prices(x)
+        mixed = Fraction(x.buy_u + x.sell_u, x.buy_q + x.sell_q)
+        fixed = blend(Fraction(h.fast_buy_q, x.fast_q), buy, sell)
+        above, still = mixed >= x.line, fixed >= x.line
+        out[group, "paired"] += 1
+        out[group, "mixed"] += above
+        out[group, "fixed"] += still
+        out["mixed"] += above
+        out["fixed"] += still
+        out["lost"] += above and not still
+        out["added"] += still and not above
+        if (above and buy < Fraction(h.fast_buy_u, h.fast_buy_q)
+                and sell < Fraction(x.fast_u - h.fast_buy_u, x.fast_q - h.fast_buy_q)):
+            out["both_down"] += 1
+    return out
+
+
+def show_mix(rows):
+    data = with_history(rows)
+    r = mix_counts(data)
+    print(f"Missing a side in the fast minute: {r['missing_fast_side']}/{len(data)}")
+    print(f"Both sides in the fast minute and after: {r['paired']}. "
+          f"Mixed {r['mixed']}, fixed {r['fixed']}, lost {r['lost']}, added {r['added']}.")
+    print(f"Mixed recovery while both side prices fell: {r['both_down']}")
+    paired = defaultdict(set)
+    for x, h, _ in data:
+        tag = weight_test(x, h)
+        if tag is not None and x.buy_q and x.sell_q:
+            paired[x.day, x.race].add(tag)
+    nov = mix_counts(row for row in data if row[0].day == "2026-11-03")
+    print(f"Events with both groups: {sum(len(v) == 2 for v in paired.values())}. "
+          f"November paired: {nov['paired']}, including {nov['shared']} with a shared second.")
+    print("Min shares per side   Old mix enough   Before   Paired   Mixed   Fixed")
+    for size in (0, 10, 50):
+        c = mix_counts(data, size * 1_000_000)
+        for tag in ("can", "cannot"):
+            counts = [c[tag, k] for k in ("before", "paired", "mixed", "fixed")]
+            print(f"{size:>19} {tag:>16} " + " ".join(f"{n:>7}" for n in counts))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mix", action="store_true", help="hold the prior buy share fixed")
+    args = parser.parse_args(argv)
     data = load()
+    if args.mix:
+        show_mix(data)
+        return
     print("Election    Slots Moves Both   Buy Mixed Sell   Common  Whole B/S  Matched B/S")
     for day, n in CONTRACTS.items():
         a = report([pair for pair in data if pair[0].day == day])

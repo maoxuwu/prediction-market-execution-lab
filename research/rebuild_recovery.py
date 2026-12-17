@@ -10,14 +10,14 @@ from pathlib import Path
 
 from .rebuild_fill_order import passive
 from .rebuild_repeat_fills import DAYS, SOURCES, catalog, ingest
-from .recovery import Decision, Second, CONTRACTS, SLOTS
+from .recovery import Decision, History, Second, CONTRACTS, SLOTS
 
 
 def totals(legs):
     return sum(x[2] for x in legs), sum(x[3] for x in legs)
 
 
-def measure(tape, day, market, race):
+def measure(tape, day, market, race, *, history=False):
     """Input (second, active YES buy, shares, YES cash), sorted by time."""
     times = [t[0] for t in tape]
     if times != sorted(times):
@@ -26,10 +26,15 @@ def measure(tape, day, market, race):
     def window(left, right):
         return tape[bisect_left(times, left):bisect_left(times, right)]
 
+    def buying(legs, yes):
+        return totals([(t, active, q, u if yes else q - u)
+                       for t, active, q, u in legs if active == yes])
+
     for m in SLOTS:
         cutoff = m - 10
-        q0, u0 = totals(window(cutoff - 600, cutoff - 60))
-        q1, u1 = totals(window(cutoff - 60, cutoff))
+        slow, fast = window(cutoff - 600, cutoff - 60), window(cutoff - 60, cutoff)
+        q0, u0 = totals(slow)
+        q1, u1 = totals(fast)
         if not q0 or not q1:
             continue
         change = Fraction(u1, q1) - Fraction(u0, q0)
@@ -54,10 +59,13 @@ def measure(tape, day, market, race):
             sell = totals([x for x in legs if not x[1]])
             if buy[0] and sell[0]:
                 shared.append(Second(market, t, *buy, *sell))
-        yield decision, shared
+        if history:
+            yield decision, shared, History(market, m, *buying(slow, yes), *buying(fast, yes))
+        else:
+            yield decision, shared
 
 
-def day_rows(db, day):
+def day_rows(db, day, *, history=False):
     """Match passive legs to each incoming summary before counting any volume."""
     assets = {asset: (market, yn) for asset, market, yn in
               db.sql("SELECT asset, market, yn FROM assets").fetchall()}
@@ -80,7 +88,7 @@ def day_rows(db, day):
         value = leg.cash if yes else leg.quantity - leg.cash
         tape[market].append((leg.second, active_buy, leg.quantity, value))
     for market, race in sorted(events.items()):
-        yield from measure(tape[market], day, market, race)
+        yield from measure(tape[market], day, market, race, history=history)
 
 
 def write(rows, main, matched):
@@ -92,23 +100,33 @@ def write(rows, main, matched):
         seconds.writerows(pairs)
 
 
+def write_history(rows, stream):
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(History._fields)
+    writer.writerows(rows)
+
+
 def main():
     import duckdb
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("output", type=Path, help="new directory for the two CSVs")
+    parser.add_argument("output", type=Path, help="new directory for the output CSVs")
+    parser.add_argument("--with-sides", action="store_true", help="also write historical buy totals")
     args = parser.parse_args()
     rows = []
     with duckdb.connect(config={"threads": 1, "autoinstall_known_extensions": False}) as db:
         catalog(db, args.folder / "markets.parquet")
         for day in DAYS:
             ingest(db, day, args.folder / SOURCES["partitions"][day]["file"])
-            rows.extend(day_rows(db, day))
+            rows.extend(day_rows(db, day, history=args.with_sides))
     args.output.mkdir()
     with (args.output / "moves.csv").open("x", newline="", encoding="utf-8") as a, \
             (args.output / "paired_seconds.csv").open("x", newline="", encoding="utf-8") as b:
-        write(rows, a, b)
+        write((row[:2] for row in rows), a, b)
+    if args.with_sides:
+        with (args.output / "past_sides.csv").open("x", newline="", encoding="utf-8") as f:
+            write_history((row[2] for row in rows), f)
 
 
 if __name__ == "__main__":
