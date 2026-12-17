@@ -4,7 +4,7 @@
 
 One 2¢ order bought **7,948.28 shares in 35 matches**. The first block already contained four purchases. Even if the trader took 30 seconds to react to that block, most of the incoming orders by volume still lay ahead on their recorded clocks.
 
-This matters for a low bid. Predicting the first trade and limiting the loss on the rest of the order are separate problems.
+This matters for a low bid. Predicting the first trade and limiting the loss on the rest of the order are separate problems. [Would pulling the order after a quick repeat have helped across 107,264 orders?](repeat-fills.md)
 
 ![Cumulative Missouri purchases by incoming order time. Only 1,306 of 7,948 shares arrived by the first block timestamp plus 40 seconds. The final step alone adds 3,011 shares.](missouri.svg)
 

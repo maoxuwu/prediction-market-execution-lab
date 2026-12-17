@@ -276,3 +276,28 @@ The offline program recomputes the clock bounds and checks the published totals.
 **Missouri.** For order 55, measure milliseconds from its creation field, Unix ms `1785851232179`. From the first equal increase through the last incoming field, group observations by source millisecond. Use the 2¢ bid and its mirrored 98¢ offer, counting agreeing updates once. Include full-book snapshots, treating an absent level in a complete side as zero. Omit conflicting sizes. `snapshot` marks the presence of a snapshot size, `paired` marks support from both displays and `excess` is level size less requested size in microshares. The later-block check counts only volume in blocks whose earliest incoming field is more than five seconds ahead of the observation. It weakens the required minimum as new matches approach. It cannot establish priority, cancel success or continuity across missing observations.
 
 The offline module starts from these three tables. Rebuilding them from the original sources requires the historical catalogue, trade and depth archives and chain data. As a cross-check, the four legs of order 55 at block 91,456,010 use log indices 349, 358, 367 and 611. Two incoming orders later shared a creation millisecond despite appearing in different blocks. The chart groups them together.
+
+## Repeat purchases
+
+[Study](../../docs/repeat-fills.md) · [Aggregate cells](repeat_fills.csv) · [Pinned files, byte lengths and SHA-256](repeat_sources.json)
+
+The CSV is an adaptation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It uses two public archives checked on 17 December 2026. It selects US elections, identifies passive orders, groups matches and converts outcomes, times and units. No account identifiers, order hashes or original transactions are in the CSV. No endorsement or warranty is implied.
+
+- [Time Seventeen, Polymarket v2](https://huggingface.co/datasets/xfox25/Polymarket-v2), [OrderFilled layer at 7f4ab659efce4e5a25affa91b063a16db952d53e](https://huggingface.co/datasets/xfox25/Polymarket-v2/tree/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled), CC BY 4.0. Use the UTC day after each election.
+- [Polymarket Data Contributors, Polymarket_data](https://huggingface.co/datasets/SII-WANGZJ/Polymarket_data), [14 December market directory at 6da535df1882daf4b28efac034e0a44ace8bbf69](https://huggingface.co/datasets/SII-WANGZJ/Polymarket_data/tree/6da535df1882daf4b28efac034e0a44ace8bbf69/2026-12-14), [MIT notice](market_catalog.LICENSE).
+
+**Rebuild.** The standard library command in the study uses the small CSV. For a fresh rebuild, place the six Parquet files in one directory. Use `catalog.url` for `markets.parquet`, then append each `file` to `orders_root` in the manifest. Together they occupy about 2.22 GB. The optional reader checks file digests before use. With DuckDB 1.4.4 installed, run from the repository root. Choose a new output path.
+
+```sh
+python3 -m research.rebuild_repeat_fills /path/to/files rebuilt.csv
+cmp rebuilt.csv research/data/repeat_fills.csv
+python3 -m unittest discover -s tests -p audit_repeat_fills.py
+```
+
+**Selection.** The [reader](../rebuild_repeat_fills.py) uses the directory's end dates and event names for primaries, then House, Senate and governor races ending on November 3 or 4. It requires two distinct YES and NO tokens and a creation date before the election day. The retrospective directory gives 1,511 contracts. Only orders with observed passive purchases enter the sample. A closed market with outcome prices exactly [1, 0] or [0, 1] gives a binary payout proxy for scoring. The directory cannot recover a complete contemporary listing, a trader's exits or redemptions.
+
+**Event accounting.** In the [V2 exchange](https://github.com/Polymarket/ctf-exchange-v2), incoming summaries can coexist with the maker fills they aggregate. Exclude records whose taker is either [public V2 exchange contract](https://docs.polymarket.com/resources/contracts). That leaves 195,032 passive legs out of 300,977 logs during the five 00:00–05:15 observation windows. Count an order by its hash within a date. Sum every passive purchase in the first block second before computing its entry price. For the market comparison, use all passive legs in the contract, including sales. Convert the opposite token's principal to shares less principal, then divide the total by shares. Never sum both sides of the same match. A decline on an individual leg need not be a decline in the whole second's average.
+
+**Fields.** Each row groups orders by election day, November Texas indicator, first-second price cent rounded down, repeat flag and decline flag. Both flags use only seconds 1 through 24. No new second means both flags are zero. The flags can overlap. `orders` counts orders and `later` counts those with any passive purchase in seconds 41–900 inclusive. All following columns refer to those later purchases, in millionths. `shares` is the quantity. `principal`, `payout` and `fees` are dollar amounts. `remaining50` is later quantity counting only each order's first 50 observed shares, including the initial and intervening purchases in the cap.
+
+**Benchmark.** Within a date and cent, let p be the fraction of orders flagged, v the fraction of later quantity flagged (zero if none), L the cost less payout of all later purchases and A that amount for flagged orders alone. Equal-count random selection has expected avoided loss pL. The difference A − pL splits exactly into (v − p)L for quantity and A − vL for the remainder at equal quantity. Sum these amounts across cells. The second term also reflects the mix of elections and prices within a cent. Both benchmarks use realised quantities or flag counts. Neither is a deployable policy.

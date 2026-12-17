@@ -1,0 +1,35 @@
+{
+  "catalog": {
+    "url": "https://huggingface.co/datasets/SII-WANGZJ/Polymarket_data/resolve/6da535df1882daf4b28efac034e0a44ace8bbf69/2026-12-14/markets.parquet",
+    "bytes": 840278409,
+    "sha256": "735af2b01f7de50a46f27651b65fc4f023ec1a8e645d5caaf41f7810b3e5accc"
+  },
+  "orders_root": "https://huggingface.co/datasets/xfox25/Polymarket-v2/resolve/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled/",
+  "partitions": {
+    "2026-08-04": {
+      "file": "2026_08_05.parquet",
+      "bytes": 236752268,
+      "sha256": "4867ad6fdafa6224a2fd37554066bd050e2118e91396cc3415c30e8c886925b1"
+    },
+    "2026-08-11": {
+      "file": "2026_08_12.parquet",
+      "bytes": 288182557,
+      "sha256": "10f0c94332c3f67ee57e7ec915dce97ca118e6b2fe2469c70479853fb1d42fe7"
+    },
+    "2026-08-18": {
+      "file": "2026_08_19.parquet",
+      "bytes": 298773731,
+      "sha256": "309ebe9d5db791ebb333f145a50ec401db065bf933208bbc687ad64fa4dbbf1a"
+    },
+    "2026-09-08": {
+      "file": "2026_09_09.parquet",
+      "bytes": 270725272,
+      "sha256": "3181adee69a21278d8714babebe5662e565486c29f3bfd86e9654a520c5e01f4"
+    },
+    "2026-11-03": {
+      "file": "2026_11_04.parquet",
+      "bytes": 285975015,
+      "sha256": "1b04fee0ce0b9f98108c4155d8cda720f652e5f6ae9c8c99314d853a6dc7728e"
+    }
+  }
+}
