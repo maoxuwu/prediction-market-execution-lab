@@ -27,8 +27,8 @@ class Book(NamedTuple):
     ask: int
     levels: tuple  # (price in mills, size in hundredths, update ms), best first
 
-    def walk(self, now, buy, limit, age=AGE, top_only=False):
-        """Return the displayed 50-share floor in cents/share, or missing evidence."""
+    def basket(self, now, buy, limit, age=AGE, top_only=False):
+        """Return (mills, hundredths of a share) at each usable level, or None."""
         if (
             self.ms < 0
             or not 0 <= now - self.ms <= age
@@ -38,7 +38,7 @@ class Book(NamedTuple):
         top = self.ask if buy else self.bid
         if not self.levels or self.levels[0][0] != top:
             return None
-        total = 0
+        parts = []
         remaining = TARGET
         for price, size, stamp in self.levels:
             outside = price > limit if buy else price < limit
@@ -50,10 +50,17 @@ class Book(NamedTuple):
                 continue
             take = min(remaining, size)
             remaining -= take
-            total += value(price, buy) * take
+            parts.append((price, take))
             if not remaining:
-                return total / (TARGET * UNIT * 10)
+                return tuple(parts)
         return None
+
+    def walk(self, now, buy, limit, age=AGE, top_only=False):
+        """Return the displayed 50-share floor in cents/share, or missing evidence."""
+        parts = self.basket(now, buy, limit, age, top_only)
+        if parts is None:
+            return None
+        return sum(value(p, buy) * q for p, q in parts) / (TARGET * UNIT * 10)
 
 
 def read_book(text, now, buy):

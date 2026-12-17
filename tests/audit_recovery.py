@@ -11,7 +11,7 @@ from unittest.mock import patch
 import duckdb
 
 from research import rebuild_recovery as raw
-from research import recovery
+from research import recovery, match_fees, rebuild_match_fees
 from research.rebuild_repeat_fills import VENUES
 
 
@@ -38,7 +38,7 @@ class SyntheticRecovery(unittest.TestCase):
             spec = {"catalog": digest(catalog), "partitions": {}}
             db.execute("""CREATE TABLE stream(id VARCHAR,order_hash VARCHAR,maker_direction VARCHAR,
                 taker VARCHAR,token_asset_id VARCHAR,timestamp BIGINT,token_amount DOUBLE,
-                usdc_amount DOUBLE,fee_usdc DOUBLE)""")
+                usdc_amount DOUBLE,fee_usdc DOUBLE,builder VARCHAR)""")
             for day in raw.DAYS:
                 db.execute("DELETE FROM stream")
                 t = (date.fromisoformat(day) - date(1970, 1, 1)).days * 86400 + 86400
@@ -51,8 +51,9 @@ class SyntheticRecovery(unittest.TestCase):
                         (910, "BUY", "A", True, 3, 1.53), (910, "BUY", "A", False, 1, .49),
                         (910, "SELL", "A", True, 1, .49)]):
                     rows.append((f"137_{second}_{i}", f"{i:064x}", side, VENUES[0]
-                                 if summary else "other", token + day + "0", t + second, qty, cost, 0))
-                db.executemany("INSERT INTO stream VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+                                 if summary else "other", token + day + "0", t + second, qty, cost,
+                                 .00123 if i == 7 else 0, f"0x{i % 2:064x}"))
+                db.executemany("INSERT INTO stream VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
                 path = root / f"{day}.parquet"
                 db.execute("COPY stream TO ? (FORMAT PARQUET)", [str(path)])
                 spec["partitions"][day] = dict(file=path.name, **digest(path))
@@ -64,3 +65,13 @@ class SyntheticRecovery(unittest.TestCase):
                 self.assertEqual(x[9:], (3000000, 1530000, 1000000, 490000, 0))
                 self.assertEqual(len(seconds), 1)
                 self.assertEqual(recovery.classify(x, seconds), (1, 0))
+
+            fees = root / "fee_check.csv"
+            with patch.dict(raw.SOURCES, spec), patch.object(sys, "argv", ["fees", str(root), str(fees)]):
+                rebuild_match_fees.main()
+            rows = match_fees.load(fees)
+            for day in raw.DAYS:
+                self.assertEqual(rows[day, "maker", 1]["fee"], 1230)
+                self.assertEqual(rows[day, "maker", 0]["fee"], 0)
+                self.assertEqual(rows[day, "incoming", 0]["records"], 2)
+                self.assertEqual(rows[day, "incoming", 1]["records"], 2)

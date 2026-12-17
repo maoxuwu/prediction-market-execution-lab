@@ -17,7 +17,7 @@ python3 -m research.exits --delay-ms 1000 --max-age-ms 2000
 
 Use the same [56 primary races and two candidates per race](pair-windows.md). A and B rank first and second by prior volume-weighted YES price. Consider both starting positions separately. I did not reconstruct who held them or what they paid.
 
-Assume normal settlement and at most one YES. Two equal NO positions pay at least a dollar per pair, or two dollars if neither wins. If both can win, the floor disappears. A void needs separate treatment. Assume no [early conversion](https://docs.polymarket.com/concepts/negative-risk). Use an illustrative [fee](https://docs.polymarket.com/trading/fees) of `f(p) = 0.05 p (1 − p)` in dollars per share at each matched price. Historical trade fees and rounding remain unverified.
+Assume normal settlement and at most one YES. Two equal NO positions pay at least a dollar per pair, or two dollars if neither wins. If both can win, the floor disappears. A void needs separate treatment. Assume no [early conversion](https://docs.polymarket.com/concepts/negative-risk). Use an illustrative [fee](https://docs.polymarket.com/trading/fees) of `f(p) = 0.05 p (1 − p)` in dollars per share at each matched price. The [fee check](#does-the-fee-model-change-the-choice) below tests a different rule against historical trade records.
 
 With bid `b` on the holding and ask `a` on the other NO, compare two amounts per share.
 
@@ -98,3 +98,18 @@ A [historical check of the adapter](../research/data/README.md#historical-conver
 In Michigan, valuing the remaining YES at zero leaves just **16.76¢ across 50 shares** over a direct sale. A fixed cost of 25¢ for this conversion would erase that advantage. At 25¢ each, the 52 common cases together would retain \$15.14 of the \$28.14 difference, assuming every order and conversion completes. The fixed cost is a stress assumption.
 
 [Inspect the compact data, credits and reconstruction](../research/data/README.md#selling-or-covering-an-existing-no) · [Read the replay](../research/exits.py) · [Check the tests](../tests/test_exits.py)
+
+## Does the fee model change the choice?
+
+At **250 ms**, repricing the same 52 paired routes changed the average edge of covering from **1.0824¢ to 1.0802¢ per share**. The largest change for one position was 0.0477¢. Losing the bid or the offer mattered much more here.
+
+Why change the calculation? Take a deliberately wide example. One buyer takes 25 shares at 20¢ and another 25 at 80¢. At a coefficient of 0.04, applying the curve to each price gives a total fee of 32¢. Applying it once to the 50¢ average gives **50¢**. For a common principal before rounding, the difference is the coefficient times total shares times the quantity-weighted variance of the prices.
+
+I checked the [five election mornings](repeat-fills.md) in the Polymarket V2 archive. For each incoming summary I compared the fee field with `0.04 × shares × p × (1 − p)`, using its own average price and rounding down to the nearest \$0.00001. **103,427 of 105,945** matched exactly. Calculating at each maker price, adding up and rounding once gave **91,511** exact matches.
+
+- In 5,356 cases the principal reconciled exactly and the two unrounded estimates differed by more than \$0.0001. The recorded fee was closer to the average-price estimate in all 5,356. This comparison uses one incoming summary at a time. A larger order can span several summaries.
+- With a zero builder field, 96,458 of 96,466 incoming fees matched. The other eight were lower by \$0.00001 each. All 2,510 fees above the estimate had a nonzero builder field. So did all 1,063 positive fee fields on 195,032 maker legs. [Builder fees](https://docs.polymarket.com/programs/builders/fees) can apply to both sides. A flag alone cannot tell us what a particular trader paid after rebates.
+
+The [November 20 fee change](https://docs.polymarket.com/changelog/predictions) came after these observations. I selected the formula after inspecting earlier data, including August 4. This is a historical check on one set of markets. For the sensitivity test I kept all original triggers, limits and levels, then priced each full 50-share basket as one incoming match without extra charges. The fee sample cannot establish the terms or the number of matches for those hypothetical sales and covers.
+
+Run `python3 -m research.match_fees` to check the [aggregate counts and all four delays](../research/data/README.md#fees-by-match).

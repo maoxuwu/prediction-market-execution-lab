@@ -346,3 +346,22 @@ cmp rebuilt-recovery/moves.csv research/data/moves.csv
 cmp rebuilt-recovery/paired_seconds.csv research/data/paired_seconds.csv
 python3 -m unittest discover -s tests -p audit_recovery.py
 ```
+
+## Fees by match
+
+[match_fees.csv](match_fees.csv) is a filtered and aggregated adaptation of [Time Seventeen's OrderFilled data](https://huggingface.co/datasets/xfox25/Polymarket-v2/tree/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), using the Polymarket Data Contributors' [directory](https://huggingface.co/datasets/SII-WANGZJ/Polymarket_data/tree/6da535df1882daf4b28efac034e0a44ace8bbf69/2026-12-14) under its [MIT notice](market_catalog.LICENSE). The adapted table uses CC BY 4.0. No endorsement or warranty is implied.
+
+The [reader](../rebuild_match_fees.py) takes the same six files and 00:00–05:15 UTC windows as [Repeat purchases](#repeat-purchases). It uses all 300,977 rows before any purchase filters. It reconciles each incoming summary to its maker legs, expresses the legs in the incoming token and keeps each side's own fee. Count the principal once. The additional field `builder` is reduced to 0 (all zeros) or 1 (nonzero) on each row. No code or order identifier is included.
+
+- Each row groups a date, a role and that flag. `records` counts logs and `positive` counts positive fees. Money is in millionths of a dollar. `fee` sums the recorded field. `estimate` sums a historical benchmark of zero for makers and the 0.04 average-price rule for incoming orders. `above`, `below` and `exact` compare the recorded fee to that estimate per log.
+- For incoming orders, `exact_05` changes the coefficient to 0.05. `exact_levels` keeps 0.04 and sums fees on individual legs before rounding. Each candidate rounds down once per summary to a multiple of ten microdollars. `additional` and `largest` give the sum and maximum of the 0.04 average estimate less the leg estimate after rounding.
+- `off_by_one` counts principal discrepancies of one microdollar. Larger discrepancies fail the rebuild. `disputed` requires exact principal and a gap above 100 microdollars between unrounded 0.04 estimates. `closer_mean` and `closer_levels` compare their absolute errors there. Maker rows use zero for incoming-only columns.
+- The [fixed-route check](../../docs/exits.md#does-the-fee-model-change-the-choice) also uses the [earlier book evidence and its own credits](#selling-or-covering-an-existing-no). It reprices already selected orders. It cannot identify how fees would change the first qualifying time.
+
+With DuckDB 1.4.4 installed, choose a new output file.
+
+```sh
+python3 -m research.rebuild_match_fees /path/to/files rebuilt-fees.csv
+cmp rebuilt-fees.csv research/data/match_fees.csv
+python3 -m unittest discover -s tests -p audit_recovery.py
+```
