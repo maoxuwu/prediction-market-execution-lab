@@ -150,3 +150,32 @@ cmp /tmp/new-offers/offer_paths.csv research/data/offer_paths.csv
 ```
 
 The rebuild command checks the complete files locally. For the release check I used selected Parquet row groups and columns from the pinned revision, with byte-range checks and local digests. That check did not hash the complete remote partitions. A separate two-stream reconstruction agreed on 3,900 combinations of trigger, delay, quantity and age in the selected windows.
+
+## Two NO windows
+
+[How long did both offers last?](../../docs/pair-windows.md) combines two archives. The [manifest](pair_sources.json) records original file sizes, digests, revisions and expected race counts. The [windows](pair_windows.csv) and [quote paths](pair_quotes.csv) are filtered and transformed adaptations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No endorsement or warranty is implied.
+
+- [Polyflux Research (2026)](https://doi.org/10.57967/hf/11293), [pinned catalogue and daily files](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1). Group prior trades and take the first settlement time. No wallet records, descriptions or rule text included.
+- [pmxt](https://archive.pmxt.dev/Polymarket/v2), Polymarket order books normalized by [Joseph3222](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook/tree/efe472f1f00a62f2cab1fed2851da439d9c1fe11). Reconcile complementary updates and compute joint quote durations. Keep a short path at each first detection.
+
+Use catalogue end dates June 9, 23 and 30, July 21 and August 1, 4, 6 and 8 of 2026. Use binary Yes/No contracts listed before the date with event slugs ending in `-primary-winner` and an optional numeric suffix. Catalogue membership is retrospective. A UTC date can be a poor match for local counting hours.
+
+Rank within each event by prior YES volume-weighted price. Count each non-summary maker match once, complement NO prices, and use the 24 hours ending 30 seconds before UTC midnight at the start of the date. Exclude trades from the first settlement block onwards. Require two distinct blocks and 100 shares per candidate. Break ties by greater volume then smaller numeric YES asset id. Take NO on each of the top two candidates (A and B), without the single-token price filter used for the bid study.
+
+Observe the **following** UTC day from midnight until 05:00 or the earlier first settlement second, exclusive. Use the [same mirrored updates](#one-cent-offers) and source-clock conventions. At each timestamp process both books before evaluating the pair. A top or size last seen at time `s` expires at `s + 1001` on the millisecond clock, even without another message. A size update must match on both complementary displays. The first leg to go stale limits the measured overlap.
+
+- `stop`, `start` and `end` are milliseconds since that midnight. Merge adjacent qualifying intervals. The first interval includes its start and excludes its end. Both are −1 if there was no detection.
+- `fresh_ms` counts time with two fresh two-sided tops. `depth_ms` also requires explicit fresh sizes on both. `sized_ms` further requires at least 50 on each. Adding a combined ask cap of 980 mills to each definition gives `cheap_ms`, `cheap_depth_ms` and `joint_ms` respectively. These are sums within one race.
+- For each leg store the latest state at detection and updates through +1,000 ms. Quote fields use the units and missing values in the [one-cent study](#one-cent-offers). The [offline replay](../pair_windows.py) tests each original limit separately. A fresh two-sided ask above the limit is `higher`. `short` means insufficient best-level size at or below the limit. Missing, one-sided, stale or ambiguous evidence is `unknown`. `shown` requires positive confirmation and `censored` marks the exclusive stop.
+
+### Optional pair rebuild
+
+The default replay needs only Python 3.10+ and the included files. To reconstruct the tables independently, preserve the manifest paths under two local roots. The complete inputs total 93.64 GB. Use DuckDB 1.4.4 and a new output directory.
+
+```sh
+python3 -m research.rebuild_pairs /path/to/polyflux /path/to/books /tmp/new-pairs
+cmp /tmp/new-pairs/pair_windows.csv research/data/pair_windows.csv
+cmp /tmp/new-pairs/pair_quotes.csv research/data/pair_quotes.csv
+```
+
+The command checks the full files. Release validation used the catalogue, selected columns and rows including verified byte ranges, and numeric projections of the historical matches. I did not run the full 93.64 GB download. A second reconstruction using explicit expiration clocks agreed on the six durations in each race, all 334 saved states and 40,040 single-leg checks across 5 quantities and 1,001 delays.

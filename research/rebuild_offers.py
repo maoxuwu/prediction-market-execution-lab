@@ -104,7 +104,7 @@ def prepare(db, markets):
     check(n == unique == len(MANIFEST["roster"]), "Universe mismatch")
 
 
-def partition(db, path, day):
+def create_tape(db, path, day):
     db.execute(
         """create or replace temp table tape as
            select k,yn,(event_ts_ms::bigint-(anchor+86400)*1000)::int ms,
@@ -124,6 +124,10 @@ def partition(db, path, day):
         (p is null or sz is null or b is null or a is null or sz<0 or p<=0 or p>=1000
          or side is null or side not in ('BUY','SELL'))""").fetchone()[0]
     check(not bad, "Unexpected price update")
+
+
+def partition(db, path, day):
+    create_tape(db, path, day)
     items = db.execute(
         "select id,k,yn,stop from roster where d=? order by id", [day]
     ).fetchall()
