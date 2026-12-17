@@ -1,0 +1,35 @@
+{
+  "catalog": {
+    "url": "https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/resolve/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1/markets_full.parquet",
+    "bytes": 525438325,
+    "sha256": "1a5e24e40d7f710a7e4a5e31fc8f1883d0b5e6f6c7db16552929e80c9d6f4a13"
+  },
+  "orders_root": "https://huggingface.co/datasets/xfox25/Polymarket-v2/resolve/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled/",
+  "partitions": {
+    "2026-05-07": {
+      "file": "2026_05_07.parquet",
+      "bytes": 334677374,
+      "sha256": "b13062c2733d2feb41d6c96aced9a707631d1ebd92626d8ff526cf05ba265d8b"
+    },
+    "2026-06-21": {
+      "file": "2026_06_21.parquet",
+      "bytes": 303964684,
+      "sha256": "03c900cecef85e68f52ebc7669a36f3ac878b3b2c6e1085cf25ee65ebc6f1dc6"
+    },
+    "2026-07-22": {
+      "file": "2026_07_22.parquet",
+      "bytes": 265027583,
+      "sha256": "78a4f5f252a95a9e1dccb904995596e0c9764b43bd4b40c700b2e0dc85aad08d"
+    },
+    "2026-10-04": {
+      "file": "2026_10_04.parquet",
+      "bytes": 254964677,
+      "sha256": "42063aa1a78514c317aa9f4d8aa2a59f3d7c5e472f31f7d2117599ec6ddaf595"
+    },
+    "2026-10-28": {
+      "file": "2026_10_28.parquet",
+      "bytes": 263618522,
+      "sha256": "ce1dbe8676faf923501e4e2b48716eabb17be45101d78f526ab267ba15cf0bc6"
+    }
+  }
+}
