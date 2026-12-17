@@ -50,3 +50,5 @@ I found this pattern while studying [repeat purchases](repeat-fills.md), then fi
 For a replay, preserve the incoming match boundary and treat the log position as a clue about remaining size. The [V2 contract processes an array of maker orders](https://github.com/Polymarket/ctf-exchange-v2/blob/ccc0596074f4dfd62c944fbca4de252893b82b4b/src/exchange/mixins/Trading.sol#L368-L401). Its position in that array cannot establish when an order joined the queue. [Matching precedes blockchain settlement](https://docs.polymarket.com/concepts/order-lifecycle).
 
 For your own orders, reconcile actual fills and the remaining amount before releasing any reserved cash. A later purchase is evidence of further exposure. Whether avoiding it would have made money is a [separate test](repeat-fills.md#what-i-would-monitor).
+
+[Would a new 50¢ bid have bought anything?](queue-case.md) Seven purchases totaling 38,253.162 shares went to one existing order in a Seoul election market. Change the amount ahead to see what a later bid could have received.
