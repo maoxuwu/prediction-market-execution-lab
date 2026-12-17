@@ -4,7 +4,9 @@ from fractions import Fraction
 from pathlib import Path
 
 from research.rebuild_recovery import measure, write, write_history
-from research.recovery import Decision, History, Second, classify, load, report, mix_counts, weight_test, with_history
+from research.recovery import (
+    Decision, History, Second, classify, controls, load, mix_counts, mix_group, report, weight_test, with_history,
+)
 
 DAY = "2026-11-03"
 
@@ -136,3 +138,31 @@ class TradeMix(unittest.TestCase):
         self.assertEqual([large["can", k] for k in keys], [9, 7, 2, 2])
         nov = mix_counts(row for row in rows if row[0].day == DAY)
         self.assertEqual((nov["paired"], nov["shared"]), (409, 258))
+
+    def test_side_price_at_the_line_in_either_direction(self):
+        # Last-minute mean 50c, earlier mean 58c, recovery line 54c.
+        x = Decision(DAY, 1, 495, 900, 1, 200, 116, 200, 100, 0, 0, 0, 0, 0)
+        h = History(495, 900, 100, 58, 100, 54)
+        for cost in (46, 54):
+            self.assertEqual(mix_group(x, h._replace(fast_buy_u=cost)), "one")
+        self.assertEqual(mix_group(x, h._replace(fast_buy_u=53)), "below")
+        self.assertEqual(mix_group(x, h._replace(slow_buy_q=200, slow_buy_u=116)), "old")
+        self.assertIsNone(mix_group(x, h._replace(fast_buy_q=0, fast_buy_u=0)))
+        self.assertEqual(mix_group(x._replace(buy_q=100, buy_u=99), h), "one")
+        self.assertEqual(controls([(x, h, False)])[1:], ([], []))
+
+    def test_common_support_and_weights(self):
+        rows = with_history(load())
+        counts, days, events = controls(rows)
+        original = mix_counts(rows)
+        columns = ("before", "paired", "mixed", "fixed", "sell")
+        self.assertEqual([counts["old", k] for k in columns], [31, 21, 7, 4, 4])
+        self.assertEqual([counts["one", k] for k in columns], [72, 56, 19, 17, 16])
+        self.assertEqual([counts["below", k] for k in columns], [551, 447, 79, 76, 66])
+        for k in columns[:-1]:
+            self.assertEqual(original["cannot", k], counts["one", k] + counts["below", k])
+        self.assertEqual((len(days), len(events)), (4, 9))
+        self.assertEqual([sum(e[g] for e in events) for g in ("old", "one")], [11, 18])
+        self.assertEqual(sum(e["mixed"] for e in events) / len(events), Fraction(5, 27))
+        self.assertEqual(sum(e["sell"] for e in events), 0)
+        self.assertEqual(sum(e["fixed"] for e in events), 0)

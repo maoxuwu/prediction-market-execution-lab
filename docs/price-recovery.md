@@ -79,3 +79,19 @@ Compare the last two columns **on the same 21 and 503 windows**. The gap between
 ```sh
 python3 -m research.recovery --mix
 ```
+
+### Does the old volume share add information?
+
+There is a simpler check. **Was either side's average already at the recovery line or higher in the last minute?** A weighted average cannot exceed its higher input. If both side prices fell short, no choice of volume weights could get back to the line.
+
+I split the comparison group after seeing the result above. Run the same `--mix` command to reproduce these counts. The last three columns use only the paired windows.
+
+| What was known beforehand | Before | Paired | Pooled | Fixed weights | Sell average |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Old mix enough | 31 | 21 | 7 | 4 | 4 |
+| One side high enough, old mix insufficient | 72 | 56 | 19 | 17 | 16 |
+| Both below | 551 | 447 | 79 | 76 | 66 |
+
+The first two rows give **7/21 vs 19/56**, or 33.33% vs 33.93% for the pooled price. The apparent advantage vanishes when we set aside the 447 windows where both averages were below the line.
+
+Now compare within the nine election events that contain both groups. That leaves **11 and 18 windows**. Give each event equal weight and the pooled gap becomes **+18.52 percentage points**. The fixed-weight and selling-price gaps are both **zero**. This changes both the sample and the weighting. I can't establish a stable benefit from knowing the old volume share.
