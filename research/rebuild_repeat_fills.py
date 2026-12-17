@@ -87,7 +87,11 @@ def tokens(db):
 
 def ingest(db, day, path):
     """Preserve both roles. Report the passive side once per match."""
-    check_file(path, SOURCES["partitions"][day])
+    ingest_partition(db, day, path, SOURCES["partitions"][day])
+
+
+def ingest_partition(db, day, path, expected):
+    check_file(path, expected)
     origin = (date.fromisoformat(day) + timedelta(days=1) - date(1970, 1, 1)).days * 86400
     db.execute(
         f"""
@@ -121,6 +125,8 @@ def check_tape(db):
     """).fetchone()[0]
     if not n or n != unique or bad or conflicts:
         raise ValueError("Missing, duplicated or inconsistent archive records")
+
+
 def aggregate(db):
     """One row per price cell, geography and pair of pre-decision indicators."""
     return db.sql("""

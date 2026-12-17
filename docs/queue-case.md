@@ -67,3 +67,5 @@ python3 -m research.rebuild_queue markets_full.parquet 2026_06_03.parquet data_0
 ```
 
 The directory supplies the Yes and No asset mapping. For the price at 18:45 the script reads the minute **starting at 18:44**. It checks both sides' price and size at each minute close. Minute reconstructions can contain [gaps and ordering errors](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook#coverage-and-known-gaps). Each passive trade is compared with its level using a tolerance of one millionth of a dollar on the entire leg.
+
+[What happens when the queue is smaller?](thin-bids.md) Compare both bids on the same question before looking at which one traded.

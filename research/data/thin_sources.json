@@ -1,0 +1,109 @@
+{
+  "books_root": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook/resolve/efe472f1f00a62f2cab1fed2851da439d9c1fe11/orderbook_1min/",
+  "markets": {
+    "bytes": 525438325,
+    "sha256": "1a5e24e40d7f710a7e4a5e31fc8f1883d0b5e6f6c7db16552929e80c9d6f4a13"
+  },
+  "partitions": {
+    "2026-05-05": {
+      "book": {
+        "bytes": 1291489948,
+        "sha256": "b966914ef4372d9e11d41ce720d86719956a0741a6566e47f3596a1f60167e05"
+      },
+      "tape": {
+        "bytes": 332411552,
+        "sha256": "4da097a590d07234e762bffbdf332eedcbbdf65cdb8a126764d20a5cfd861a67"
+      }
+    },
+    "2026-05-12": {
+      "book": {
+        "bytes": 1416992893,
+        "sha256": "e9dfdb18ccacdb2e5dce1b098c48fd05611f94438b569f3e3f54a81dea4f23f5"
+      },
+      "tape": {
+        "bytes": 322169541,
+        "sha256": "f0dc7036a0ed99c42f9b0a23cc397d76c0922e8b41cd81a847be1010ad71f04e"
+      }
+    },
+    "2026-05-19": {
+      "book": {
+        "bytes": 1176781249,
+        "sha256": "0403b9987404e2f2f26906dc87b7ddd02406323d0f6fb0669b214a6c17872fad"
+      },
+      "tape": {
+        "bytes": 319573392,
+        "sha256": "e51f78c732e9071861484520a736535be07d3dfd3b0dd78e600133e61ce71a2b"
+      }
+    },
+    "2026-05-26": {
+      "book": {
+        "bytes": 1211034530,
+        "sha256": "ef1ad2cc679c69336eedb80f08659330160482b890c008bcbe110957444a4e43"
+      },
+      "tape": {
+        "bytes": 317856994,
+        "sha256": "48ead94df02e15a024c79501313caefab34859e7affa232e1f2d77a5f3136932"
+      }
+    },
+    "2026-06-02": {
+      "book": {
+        "bytes": 1491235992,
+        "sha256": "669738e2d4079f0aca9abffbccf71de7127d9780a844cee589a3f09107cd6ad2"
+      },
+      "tape": {
+        "bytes": 300604060,
+        "sha256": "b05edca6ea1d6ff1345848250c0ec3167cb3bbebe1c40c49ef77dc2a02534f45"
+      }
+    },
+    "2026-06-09": {
+      "book": {
+        "bytes": 1508669598,
+        "sha256": "f37aeb0dfa9a783001c9c8ec4ef89080f765595f4849265f09a856f8f62eac78"
+      },
+      "tape": {
+        "bytes": 298534176,
+        "sha256": "b3aa03620ce06dccc11fb3f0b74b2629889be29c4cd7d3339b9eea0c6dba3f06"
+      }
+    },
+    "2026-06-23": {
+      "book": {
+        "bytes": 906153120,
+        "sha256": "ebbffccbcac47409cbcb550cbe6ddf8d3f335cee2e2f6907e436606a6a487f33"
+      },
+      "tape": {
+        "bytes": 349765103,
+        "sha256": "e0243303e7c9fd61c6ba5998137439ef2207132221bf6a5987833954d70f0df8"
+      }
+    },
+    "2026-06-30": {
+      "book": {
+        "bytes": 1512387376,
+        "sha256": "6d259f5a995703490af6e104fa56f2830596adb61282b22805950913a583cd59"
+      },
+      "tape": {
+        "bytes": 338972401,
+        "sha256": "838321ea8267abdd47797259f8b80e8e11e1e4a194b78468fb646c2b811abb09"
+      }
+    },
+    "2026-07-21": {
+      "book": {
+        "bytes": 1733106837,
+        "sha256": "edf48bbea6ccf8ca1d0f06e6044b182adec10f698a7d7bbc7b037097ff39cee3"
+      },
+      "tape": {
+        "bytes": 265027583,
+        "sha256": "78a4f5f252a95a9e1dccb904995596e0c9764b43bd4b40c700b2e0dc85aad08d"
+      }
+    },
+    "2026-08-04": {
+      "book": {
+        "bytes": 2533918057,
+        "sha256": "f98372a838923adfc4210de4870c9c64fcbc13620739d4a122d952245e6fabf8"
+      },
+      "tape": {
+        "bytes": 236752268,
+        "sha256": "4867ad6fdafa6224a2fd37554066bd050e2118e91396cc3415c30e8c886925b1"
+      }
+    }
+  }
+}

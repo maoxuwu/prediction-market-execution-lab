@@ -8,6 +8,8 @@ This is my account of the competition. The strategy examples use independently i
 
 A passive order can be resting while someone else trades at a compatible price. The matching queue can put other orders ahead of mine. I kept quote acknowledgements, terminal order states and confirmed fills separate, then compared the time my quotes were resting with public activity. That changed the question from “was there a spread?” to “what evidence shows my order earned it?” Without queue-position evidence, the defensible answer for an expired, unfilled order is zero executed size.
 
+After the competition I compared the two bids on the same question at the same time across [ten primary nights on Polymarket](thin-bids.md). A smaller displayed queue traded at its price slightly less often. When it did trade, the same match more often reached a lower price.
+
 ## What would have to happen for my bid to fill?
 
 I studied how to get a small order filled near the best bid. That left a different trade largely untested. An urgent sale can reach a bid several levels down if better bids are withdrawn or exhausted. Three choices matter here. Where do I join the queue? Would I leave the bid up during news? How much could I afford if several related bids filled together?
