@@ -54,4 +54,12 @@ Suppose that Michigan cover gets a confirmed zero fill, with no fallback, while 
 
 These are separate inventory scenarios. The sum compares minimum recoveries under assumptions about fills. It gives neither a portfolio return nor a probability of success. The common cases change with delay. Archive timestamps measure elapsed feed time. Local latency, queue priority, market impact and funding costs remain unknown.
 
+## When could the cash come back?
+
+The cash comparison above stops before conversion. The [catalogue check](../research/data/README.md#checking-the-contract-groups) puts both candidates in the same negative-risk group in all 56 races. The [adapter](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/NegRiskAdapter.sol#L297-L322) can exchange two distinct NOs for one unit of collateral and YES on each remaining outcome, before conversion costs. The [collateral wrapper](https://github.com/Polymarket/ctf-exchange-v2/blob/ccc0596074f4dfd62c944fbca4de252893b82b4b/src/adapters/NegRiskCtfCollateralAdapter.sol) handles the proceeds. The cash commitment need only last until the proceeds are usable if conversion succeeds.
+
+There is another order of operations. At zero conversion cost, converting B NO first yields A YES and the other remaining YES positions. Selling A YES at the complementary bid gives the same cash as buying A NO and converting the pair. The mirrored prices represent one pool of liquidity. Counting both would double it.
+
+In Michigan the two routes differ from a direct sale by just **16.76¢ across 50 shares** before any conversion charge, valuing the remaining YES at zero. A 0.5% charge on 50 units of collateral alone would cost 25¢ in the buy-then-convert case. Conversion access, fees, latency and the ability to sell the resulting tokens at those prices were not observed.
+
 [Inspect the compact data, credits and reconstruction](../research/data/README.md#selling-or-covering-an-existing-no) · [Read the replay](../research/exits.py) · [Check the tests](../tests/test_exits.py)

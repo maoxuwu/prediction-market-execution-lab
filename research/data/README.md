@@ -196,3 +196,22 @@ With the same local inputs and verification limits as the [pair rebuild](#option
 python3 -m research.rebuild_pairs /path/to/polyflux /path/to/books /tmp/new-exits --exits
 cmp /tmp/new-exits/exits.csv research/data/exits.csv
 ```
+
+### Checking the contract groups
+
+The catalogue contains 1,100 questions in the 56 events. Each event maps to its own group and all rows carry the negative-risk flag. Run this optional DuckDB check from the repository root against the same catalogue.
+
+```sql
+WITH slots AS (
+    SELECT event_slug, neg_risk, lower(question_id) AS q,
+           left(lower(question_id), 64) AS group_prefix
+    FROM read_parquet('/path/to/polyflux/markets_full.parquet')
+    SEMI JOIN read_csv_auto('research/data/pair_windows.csv') w ON event_slug = w.event
+)
+SELECT count(*), count(DISTINCT q), bool_and(neg_risk),
+       count(DISTINCT event_slug), count(DISTINCT group_prefix),
+       count(DISTINCT (event_slug, group_prefix))
+FROM slots;
+```
+
+Expected results are `1100, 1100, true, 56, 56, 56`. Here IDs start with `0x`. The [first 31 bytes](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/libraries/NegRiskIdLib.sol) identify the group and the last byte indexes a question. I also checked all 1,100 condition IDs using the [documented Neg Risk Adapter](https://docs.polymarket.com/resources/contracts) as the [oracle](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/NegRiskAdapter.sol#L73-L78). Concatenate its 20 address bytes, the 32 question bytes and the number two encoded in 32 big-endian bytes. Apply [Keccak-256](https://github.com/gnosis/conditional-tokens-contracts/blob/eeefca66eb46c800a9aaab88db2064a99026fde5/contracts/CTHelpers.sol#L8-L10) and compare the digest bytes with the catalogue's condition ID. This checks group identity. It cannot establish historical conversion terms or account eligibility.
