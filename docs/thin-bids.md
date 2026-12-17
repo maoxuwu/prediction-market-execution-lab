@@ -7,6 +7,8 @@ python3 -m research.thin_bids
 python3 -m research.thin_bids --omit 2026-08-04
 ```
 
+**[Can the messages confirm the displayed quantities?](quote-audit.md)** Both prices agree on 5,773 pairs. In the 573 where I could also check both quantities, each side had 18 cases with an at-price trade and a lower leg in the first group.
+
 ## Two decisions, two denominators
 
 Take one binary question at one time. Compare the shares displayed at the best YES bid with the shares at the best NO bid. Call the smaller side thin. The two sides are views of the same book.
