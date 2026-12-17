@@ -60,6 +60,8 @@ If the award permits joint winners, the last row belongs in the analysis. A pack
 
 [How long did both offers last?](pair-windows.md) applies this question to two NO offers in 56 Polymarket primary races. In one case the cheaper side lost most of its size in 224 ms while its price stayed the same.
 
+[Can both favourites lose?](shortlist.md) follows two YES contracts through a runoff. One inconsistent quote changed which candidates made the list and the sign of the result.
+
 ### Six unpaired shares, three explanations
 
 Run `python3 -m marketlab.paired`. Two NO buys target eight units each. A wallet with 10 can reserve 8 × (0.36 + 0.60 + 0.02) = 7.84 across both limits. A fills three at 0.32 and five at 0.36, costing 2.84 with fees. A fresh quote for B shows two at 0.57 and eight at 0.59. The B limit is 0.60.
