@@ -66,6 +66,18 @@ class SyntheticRecovery(unittest.TestCase):
                 self.assertEqual(len(seconds), 1)
                 self.assertEqual(recovery.classify(x, seconds), (1, 0))
 
+            history = root / "history"
+            args = ["rebuild", str(root), str(history), "--with-sides"]
+            with patch.dict(raw.SOURCES, spec), patch.object(sys, "argv", args):
+                raw.main()
+            for name in ("moves.csv", "paired_seconds.csv"):
+                self.assertEqual((out / name).read_bytes(), (history / name).read_bytes())
+            self.assertFalse((out / "past_sides.csv").exists())
+            for x, h, shared in recovery.with_history(found, history):
+                self.assertEqual(h[2:], (1000000, 520000, 0, 0))
+                self.assertTrue(shared)
+                self.assertIsNone(recovery.weight_test(x, h))
+
             fees = root / "fee_check.csv"
             with patch.dict(raw.SOURCES, spec), patch.object(sys, "argv", ["fees", str(root), str(fees)]):
                 rebuild_match_fees.main()

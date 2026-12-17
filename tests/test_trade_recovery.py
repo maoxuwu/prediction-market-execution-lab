@@ -3,8 +3,8 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from research.rebuild_recovery import measure, write
-from research.recovery import Decision, Second, classify, load, report
+from research.rebuild_recovery import measure, write, write_history
+from research.recovery import Decision, History, Second, classify, load, report, mix_counts, weight_test, with_history
 
 DAY = "2026-11-03"
 
@@ -84,3 +84,55 @@ class PublishedPanel(unittest.TestCase):
             a = report([(x, s) for x, s in self.rows if x.day == day.strip()])
             keys = ("moves", "two_sides", "buy", "pooled", "sell", "mean_not_sale", "no_sale")
             self.assertEqual([int(v.strip().replace(",", "")) for v in values], [a[k] for k in keys])
+
+class TradeMix(unittest.TestCase):
+    def test_exact_line_and_no_future_input(self):
+        # Slow 58c, fast 50c. At the old 75% buy share the fast prices give exactly 54c.
+        past = [(290, True, 300, 174), (829, False, 100, 58), (830, True, 100, 58),
+                (889, False, 100, 42), (890, True, 900, 90)]
+        future = [(900, True, 900, 513), (1199, False, 100, 41)]
+        x, _, h = next(measure(past, DAY, 495, 1, history=True))
+        y, _, after = next(measure(past + future, DAY, 495, 1, history=True))
+        self.assertEqual(h, after)
+        self.assertEqual(x.line, Fraction(54, 100))
+        self.assertTrue(weight_test(x, h))
+        self.assertTrue(weight_test(y, after))
+        self.assertFalse(weight_test(x, h._replace(slow_buy_q=299)))
+        self.assertEqual(mix_counts([(x, h, False)])["paired"], 0)
+        r = mix_counts([(y, after, False)], 100)
+        self.assertEqual((r["mixed"], r["fixed"], r["both_down"]), (1, 0, 1))
+        self.assertEqual(mix_counts([(y, after, False)], 101)["paired"], 0)
+
+    def test_complement_and_absent_side(self):
+        tape = [(410, False, 200, 80), (850, True, 100, 52), (870, False, 200, 100)]
+        x, _, h = next(measure(tape, DAY, 495, 1, history=True))
+        self.assertEqual((x.yes, h[2:]), (0, (200, 120, 200, 100)))
+        self.assertFalse(weight_test(x, h))
+        self.assertIsNone(weight_test(x, h._replace(fast_buy_q=0, fast_buy_u=0)))
+
+    def test_missing_duplicate_extra_or_impossible_residual(self):
+        x = Decision(DAY, 1, 495, 900, 1, 100, 52, 100, 48, 0, 0, 0, 0, 0)
+        h = History(495, 900, 0, 0, 50, 27)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            for items in ([], [h, h], [h, h._replace(start=1200)], [h._replace(fast_buy_q=95)]):
+                with (folder / "past_sides.csv").open("w", newline="") as f:
+                    write_history(items, f)
+                with self.assertRaises(ValueError):
+                    with_history([(x, [])], folder)
+
+    def test_example_comparisons_and_intersection(self):
+        rows = with_history(load())
+        x, h, _ = next(r for r in rows if r[0].market == 1350 and r[0].start == 9300)
+        self.assertEqual((x.yes, h.fast_buy_q, h.fast_buy_u), (0, 12510000, 6630300))
+        self.assertTrue(weight_test(x, h))
+        r = mix_counts(rows)
+        self.assertEqual((r["missing_fast_side"], r["paired"], r["both_down"]), (1078, 524, 1))
+        self.assertEqual((r["mixed"], r["fixed"], r["lost"], r["added"]), (105, 97, 17, 9))
+        keys = ("before", "paired", "mixed", "fixed")
+        self.assertEqual([r["can", k] for k in keys], [31, 21, 7, 4])
+        self.assertEqual([r["cannot", k] for k in keys], [623, 503, 98, 93])
+        large = mix_counts(rows, 50_000_000)
+        self.assertEqual([large["can", k] for k in keys], [9, 7, 2, 2])
+        nov = mix_counts(row for row in rows if row[0].day == DAY)
+        self.assertEqual((nov["paired"], nov["shared"]), (409, 258))

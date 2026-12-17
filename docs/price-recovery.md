@@ -51,3 +51,31 @@ November also had 182 windows with only buying, 155 with only selling and 213 wi
 First the sample changes. Then the weighting changes. For the last row, compute a buy and a sell average within each shared second, then weight those seconds equally. Only 11 more windows clear the line on the buy measure. Giving each of the 70 election events equal weight changes the buy-minus-sell difference from **+2.69 to −0.21 percentage points**. A few active markets can dominate the count. A block second can cover several matches, and [settlement follows matching](https://docs.polymarket.com/concepts/order-lifecycle). The comparison cannot isolate the spread.
 
 For an inventory replay I would track price recovery separately from an [exit at a visible bid](exits.md). A passive exit needs its own queue and timing assumptions. These historical marks tell us how much the choice of price matters. They leave the trader's information and the ability to exit unresolved.
+
+## Can both prices fall during a rebound?
+
+Yes. At **02:35 UTC on November 4**, the NO price on a Tennessee 9th District contract had fallen from 44.569¢ to 41.946¢. Halfway back was 43.258¢. Here is [market 1350, second 9300](../research/data/moves.csv). Each side's price is its average over the indicated period.
+
+| Period | Buyer-initiated shares | Buy price | Seller-initiated shares | Sell price | Buyers' share of volume | Pooled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Last available minute | 12.51 | 53.000¢ | 250 | 41.393¢ | 4.77% | 41.946¢ |
+| Next five minutes | 46 | 48.130¢ | 12.489662 | 41.000¢ | 78.65% | 46.608¢ |
+
+Both averages fell. The more expensive side went from less than one twentieth of volume to over three quarters. Apply the old **4.77%** weight to the new buy price and the remaining weight to the new sell price. Using unrounded inputs gives **41.340¢**. This holds the observed side prices fixed for arithmetic. Different orders might also have changed those prices.
+
+That reversal was rare. Across all five nights, 1,078 of 1,732 moves lacked one side in the last minute. Of the other 654, **524** also had both sides in the next five minutes. Only the Tennessee case cleared the line while both averages strictly fell. In those 524 windows, holding the last minute's weights fixed removed 17 of 105 recoveries and added 9 others, leaving 97. November contributed 409 of the 524. By coincidence the shared-second test above also includes 409 November windows. Only 258 pass both tests.
+
+### What could I flag beforehand?
+
+Keep the last minute's buy and sell prices. Restore the **previous nine minutes'** share of buyer-initiated volume. Would that alone be enough to get halfway back? For Tennessee, that share was 27.90%, giving 44.632¢. This question uses only [past trades](../research/data/README.md#historical-buy-volume). It doesn't tell us whether buyers will return.
+
+| Old mix enough? | Known beforehand | Both sides afterwards | Pooled recoveries | Recoveries with last minute's weights |
+| --- | ---: | ---: | ---: | ---: |
+| Yes | 31 | 21 | 7 | 4 |
+| No | 623 | 503 | 98 | 93 |
+
+Compare the last two columns **on the same 21 and 503 windows**. The gap between groups shrinks from **13.85 to 0.56 percentage points**. Only 13 election events have observations in both groups. Require at least 50 shares on each side in the last minute and the first row has just 7 comparable windows left, with 2 recoveries by each measure. This exploratory split is too thin to use as a trading rule. I would first check whether the price relevant to my exit improved.
+
+```sh
+python3 -m research.recovery --mix
+```
