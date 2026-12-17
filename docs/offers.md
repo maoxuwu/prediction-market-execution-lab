@@ -50,3 +50,5 @@ python3 -m research.offers --shares 100
 ```
 
 This is a retrospective measurement exercise using [pmxt](https://archive.pmxt.dev/Polymarket/v2) data normalized by [Joseph3222](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook). The question came from inspecting Colorado. Each list covers just seven races. A shown order can be gone before arrival. A missing update can leave a real order unconfirmed. The replay cannot establish fills, traders' information or returns.
+
+[Next question](pair-windows.md) · If a trade needs two offers, how long can I see enough on both sides?
