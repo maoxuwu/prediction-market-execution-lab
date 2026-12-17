@@ -54,6 +54,39 @@ Suppose that Michigan cover gets a confirmed zero fill, with no fallback, while 
 
 These are separate inventory scenarios. The sum compares minimum recoveries under assumptions about fills. It gives neither a portfolio return nor a probability of success. The common cases change with delay. Archive timestamps measure elapsed feed time. Local latency, queue priority, market impact and funding costs remain unknown.
 
+## What happens to the holding when an order fails?
+
+```sh
+python3 -m research.exits --stress
+python3 -m research.exits --stress --event mi-07-democratic-primary-winner
+python3 -m research.exits --stress --delay-ms 1000
+```
+
+Keep all 67 positions. For this stress test assume a full fill wherever the archive supports one and a **confirmed zero fill** everywhere else. Make no second attempt. An unsuccessful order leaves the original NO in the account. A real gap in the archive tells us nothing conclusive about a fill.
+
+Consider just the **A NO** position in Michigan 7 at 250 ms. Only 9.97 shares showed at the 2¢ sale limit. The other NO offered 25.2 shares at 97.7¢ and enough at 97.8¢ to finish. Including the assumed fee, buying 50 costs \$48.93. The failed seller still owns 50 A NO.
+
+| Winner | Sale attempt, dollars | Cover attempt, dollars | Cover minus sale |
+|---|---:|---:|---:|
+| A | 0 | 1.07 | +1.07 |
+| B | 50 | 1.07 | −48.93 |
+| Someone else | 50 | 51.07 | +1.07 |
+
+The cover raises the minimum by \$1.07, yet it can leave the holder **\$48.93 worse off**. To measure downside relative to selling, subtract the two recoveries under each *same* winner first, then take the smallest difference.
+
+For each race, add its hypothetical positions before taking a minimum. Allow a separate winner in each race. Here are the totals in dollars, with the same fee and timing rules as above.
+
+| Delay | Sum of separate floor differences | Difference of floors grouped by race | Worst difference under common results |
+|---|---:|---:|---:|
+| 0 ms | +44.65 | +44.65 | +44.65 |
+| 250 ms | +86.65 | +86.65 | −213.35 |
+| 500 ms | −6.46 | −6.46 | −206.46 |
+| 1,000 ms | −594.56 | −194.56 | −744.56 |
+
+At 250 ms the six cover-only positions are in six different races. Each missed sale can leave a winning NO worth \$50. That accounts for the entire \$300 gap between the last two columns. At one second even the first two columns diverge. For example, in the Colorado Republican governor primary both covers miss. The two original NOs together still pay at least \$50, although each in isolation can pay zero.
+
+These are stress scenarios over a fixed list of positions. There is no claim that one trader held the list, could use every quote, or faced those fill outcomes. The calculation needs no probabilities or knowledge of the actual winners.
+
 ## When could the cash come back?
 
 The cash comparison above stops before conversion. The [catalogue check](../research/data/README.md#checking-the-contract-groups) puts both candidates in the same negative-risk group in all 56 races. The [adapter](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/NegRiskAdapter.sol#L297-L322) can exchange two distinct NOs for one unit of collateral and YES on each remaining outcome, before conversion costs. The [collateral wrapper](https://github.com/Polymarket/ctf-exchange-v2/blob/ccc0596074f4dfd62c944fbca4de252893b82b4b/src/adapters/NegRiskCtfCollateralAdapter.sol) handles the proceeds. The cash commitment need only last until the proceeds are usable if conversion succeeds.

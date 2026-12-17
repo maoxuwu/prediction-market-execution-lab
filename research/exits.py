@@ -135,6 +135,31 @@ def recheck(path, delay, age=AGE, top_only=False):
     )
 
 
+def settlement_stress(routes):
+    """Dollar totals if supported orders fill and every other order fills zero.
+
+    One result per race. Each row starts with LOT shares of the indicated NO.
+    The inputs are the two conditional floors in cents per share from recheck.
+    """
+    races = defaultdict(lambda: [[0.0, 0.0] for _ in range(3)])
+    individual = 0.0
+    for (event, held), (sale, cover) in routes.items():
+        check(held in ("A", "B"), "Invalid holding")
+        individual += (cover or 0) - (sale or 0)
+        for winner, amounts in zip(("A", "B", "other"), races[event]):
+            old_no = 0 if winner == held else 100
+            amounts[0] += old_no if sale is None else sale
+            # The first dollar of paired payout is already in the cover floor.
+            amounts[1] += old_no if cover is None else cover + 100 * (winner == "other")
+
+    floors = worst = 0.0
+    for states in races.values():
+        sold, covered = zip(*states)
+        floors += min(covered) - min(sold)
+        worst += min(c - s for s, c in states)
+    return tuple(x * LOT / 100 for x in (individual, floors, worst))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--delay-ms", type=int, choices=DELAYS, default=250)
@@ -146,6 +171,11 @@ def main():
         help="Require each gross initial amount to reach $1",
     )
     parser.add_argument("--event")
+    parser.add_argument(
+        "--stress",
+        action="store_true",
+        help="Assume a full fill when supported and zero otherwise. Hold residuals.",
+    )
     args = parser.parse_args()
     if not 0 <= args.max_age_ms <= DEPTH_AGE:
         parser.error("Evidence age must be between 0 and 2000 ms.")
@@ -162,9 +192,11 @@ def main():
             parser.error("No trigger for that event.")
     counts = Counter()
     both = []
+    routes = {}
     for (event, held), path in paths.items():
         s, b = recheck(path, args.delay_ms, args.max_age_ms, args.top_only)
         counts[s is not None, b is not None] += 1
+        routes[event, held] = s, b
         if s is not None and b is not None:
             both.append(b - s)
         if args.event:
@@ -187,6 +219,13 @@ def main():
         change = LOT * sum(both) / 100
         print(f"Sum of differences between floors is ${change:,.2f}.")
         print(f"Combined cash tied up vs selling is ${LOT * len(both) - change:,.2f}.")
+    if args.stress:
+        separate, grouped, worst = settlement_stress(routes)
+        print("All positions, cover minus sale in dollars. Assume full fills where shown,")
+        print("confirmed zero elsewhere and no retry. Hold residuals to settlement.")
+        print(f"Sum of individual floor differences {separate:+,.2f}.")
+        print(f"Difference of floors after grouping by race {grouped:+,.2f}.")
+        print(f"Worst difference under the same winner in each race {worst:+,.2f}.")
     print(
         "Historical displays only. The comparison assumes no early conversion and does not establish fills."
     )
