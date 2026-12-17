@@ -181,13 +181,28 @@ def blend(buy_share, buy, sell):
     return buy_share * buy + (1 - buy_share) * sell
 
 
-def weight_test(x, h):
-    """Uses only the two historical windows. None means a missing fast side."""
+def mix_group(x, h):
+    """Classify the past before checking either side of the follow-up."""
     if h.fast_buy_q in (0, x.fast_q):
         return None
     purchases = Fraction(h.fast_buy_u, h.fast_buy_q)
     sales = Fraction(x.fast_u - h.fast_buy_u, x.fast_q - h.fast_buy_q)
-    return blend(Fraction(h.slow_buy_q, x.slow_q), purchases, sales) >= x.line
+    if max(purchases, sales) < x.line:
+        return "below"
+    if blend(Fraction(h.slow_buy_q, x.slow_q), purchases, sales) >= x.line:
+        return "old"
+    return "one"
+
+
+def weight_test(x, h):
+    group = mix_group(x, h)
+    return None if group is None else group == "old"
+
+
+def follow_up(x, h, buy, sell):
+    mixed = Fraction(x.buy_u + x.sell_u, x.buy_q + x.sell_q)
+    fixed = blend(Fraction(h.fast_buy_q, x.fast_q), buy, sell)
+    return mixed, fixed
 
 
 def mix_counts(rows, minimum=0):
@@ -207,8 +222,7 @@ def mix_counts(rows, minimum=0):
         out["paired"] += 1
         out["shared"] += shared
         buy, sell = prices(x)
-        mixed = Fraction(x.buy_u + x.sell_u, x.buy_q + x.sell_q)
-        fixed = blend(Fraction(h.fast_buy_q, x.fast_q), buy, sell)
+        mixed, fixed = follow_up(x, h, buy, sell)
         above, still = mixed >= x.line, fixed >= x.line
         out[group, "paired"] += 1
         out[group, "mixed"] += above
@@ -221,6 +235,37 @@ def mix_counts(rows, minimum=0):
                 and sell < Fraction(x.fast_u - h.fast_buy_u, x.fast_q - h.fast_buy_q)):
             out["both_down"] += 1
     return out
+
+
+def controls(rows):
+    """Split the old comparison group and average within shared dates or events."""
+    totals = Counter()
+    dates, events = defaultdict(Counter), defaultdict(Counter)
+    for x, h, _ in rows:
+        g = mix_group(x, h)
+        if g is None:
+            continue
+        totals[g, "before"] += 1
+        if not (x.buy_q and x.sell_q):
+            continue
+        buy, sell = prices(x)
+        mixed, fixed = follow_up(x, h, buy, sell)
+        for counts in (totals, dates[x.day], events[x.day, x.race]):
+            counts[g, "paired"] += 1
+            counts[g, "mixed"] += mixed >= x.line
+            counts[g, "fixed"] += fixed >= x.line
+            counts[g, "sell"] += sell >= x.line
+
+    def gaps(groups):
+        def rate(c, g, k):
+            return Fraction(c[g, k], c[g, "paired"])
+
+        shared = [c for c in groups.values() if c["old", "paired"] and c["one", "paired"]]
+        return [dict(old=c["old", "paired"], one=c["one", "paired"],
+                     **{k: rate(c, "old", k) - rate(c, "one", k) for k in ("mixed", "fixed", "sell")})
+                for c in shared]
+
+    return totals, gaps(dates), gaps(events)
 
 
 def show_mix(rows):
@@ -244,6 +289,18 @@ def show_mix(rows):
         for tag in ("can", "cannot"):
             counts = [c[tag, k] for k in ("before", "paired", "mixed", "fixed")]
             print(f"{size:>19} {tag:>16} " + " ".join(f"{n:>7}" for n in counts))
+    by_group, dates, events = controls(data)
+    print("Old mix enough / one side high enough / both below")
+    print("Group  Before  Paired   Mixed   Fixed    Sell")
+    for g in ("old", "one", "below"):
+        fields = ("before", "paired", "mixed", "fixed", "sell")
+        print(f"{g:5}" + "".join(f"{by_group[g, k]:>8}" for k in fields))
+    for unit, pairs in (("dates", dates), ("events", events)):
+        if pairs:
+            values = [mean(p[k] for p in pairs) for k in ("mixed", "fixed", "sell")]
+            a, b = (sum(p[g] for p in pairs) for g in ("old", "one"))
+            print(f"Old mix vs one side ({a} vs {b}), {len(pairs)} shared {unit} equally weighted (mixed, fixed, sell): "
+                  + ", ".join(f"{100 * float(v):+.2f} pp" for v in values))
 
 
 def main(argv=None):
