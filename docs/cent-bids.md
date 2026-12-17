@@ -1,6 +1,6 @@
 # Who sells to a one-cent bid?
 
-[Back to the SIG retrospective](retrospective.md#what-would-have-to-happen-for-my-bid-to-fill)
+[Back to the SIG retrospective](retrospective.md#what-would-have-to-happen-for-my-bid-to-fill) · [Could I sell on a rebound?](price-recovery.md)
 
 In the SIG Predictions Cup I spent time trying to get filled near the best bid. I largely left a different question open. **If I leave a bid far below the market, how often does what I buy still pay out?** I came back to it after the competition using historical Polymarket election trades.
 

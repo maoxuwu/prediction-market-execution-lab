@@ -324,3 +324,25 @@ python3 -m research.rebuild_fill_order /path/to/files position.csv
 cmp position.csv research/data/fill_order.csv
 python3 -m unittest discover -s tests -p audit_fill_order.py
 ```
+
+## Price recovery
+
+[Study](../../docs/price-recovery.md) · [Moves](moves.csv) · [Shared seconds](paired_seconds.csv) · [Reader](../recovery.py) · [Optional builder](../rebuild_recovery.py)
+
+These are filtered and aggregated adaptations of [Time Seventeen's Polymarket v2 OrderFilled archive](https://huggingface.co/datasets/xfox25/Polymarket-v2/tree/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the [Polymarket Data Contributors' directory](https://huggingface.co/datasets/SII-WANGZJ/Polymarket_data/tree/6da535df1882daf4b28efac034e0a44ace8bbf69/2026-12-14) under its [MIT notice](market_catalog.LICENSE). The derived tables use CC BY 4.0. No endorsement or warranty is implied. See [Repeat purchases](#repeat-purchases) for the same six inputs, the selection of 1,511 contracts and [file checksums](repeat_sources.json). The retrospective directory cannot establish all the listings available at the time. No result or payout enters this comparison.
+
+**Clock and units.** For each contract use all 54 scheduled times M on the next UTC morning. The two histories use block seconds [M−610, M−70) and [M−70, M−10). The mark uses [M, M+300). The unused interval is a buffer. Block time cannot prove when a message reached a trader. The next five-minute intervals do not overlap, but histories overlap and several contracts can share a race.
+
+- One row of `moves.csv` represents one drop of at least 2¢ in the selected direction. `day` is the election date. `race` ranks event labels within that date. `market` is the directory row number after sorting by election, event label and first token. `start` counts seconds from the next midnight UTC. `yes` is 1 for a YES drop, 0 for NO. Map a complementary price to one minus that price.
+- Suffixes `q` and `u` count millionths of a share and millionths of a dollar of cash equivalent. Use their ratio as the volume-weighted price in dollars. `slow` and `fast` are the two histories. `buy` and `sell` are the subsequent five minutes, split by incoming direction. Both zero means no observation for that side. `sell_at_line_or_higher_q` counts shares in individual legs of incoming sales priced at or above the mean of the two historical prices. Equality counts throughout. Integer amounts and rational comparisons precede display rounding.
+- A passive YES sale or NO purchase faces incoming YES demand. A passive YES purchase or NO sale faces incoming YES supply. Reverse these roles for a NO drop. The builder checks each set of passive legs against its incoming summary, allowing one millionth of a dollar of rounding. It counts only the legs. Amounts exclude fees.
+- Each row of `paired_seconds.csv` gives both sides' totals for one shared block second. Join by `market` and `start = 300 * (time // 300)`. The reader computes both the original whole-window comparison on that subset and the equal-weight comparison across shared seconds.
+
+**Optional rebuild.** With the [pinned local files](#repeat-purchases) and DuckDB 1.4.4, choose a new directory and run
+
+```sh
+python3 -m research.rebuild_recovery /path/to/files rebuilt-recovery
+cmp rebuilt-recovery/moves.csv research/data/moves.csv
+cmp rebuilt-recovery/paired_seconds.csv research/data/paired_seconds.csv
+python3 -m unittest discover -s tests -p audit_recovery.py
+```
