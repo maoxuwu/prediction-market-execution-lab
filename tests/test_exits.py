@@ -4,7 +4,7 @@ import json
 import unittest
 from decimal import Decimal as D
 
-from research.exits import Book, UNIT, load, read_book, recheck, value
+from research.exits import Book, UNIT, load, read_book, recheck, settlement_stress, value
 from research.rebuild_exits import snapshot, trigger
 
 
@@ -125,3 +125,36 @@ class HeldTests(unittest.TestCase):
         self.assertAlmostEqual(sum(changes) * 0.5, 28.1419014405, places=8)
         _, mi = recheck(paths["mi-13-democratic-primary-winner", "B"], 250)
         self.assertAlmostEqual((sum(changes) - mi) * 0.5, -20.61, places=2)
+
+class SettlementTests(unittest.TestCase):
+    def test_missed_sale_preserves_the_old_no(self):
+        # Holding A NO, we pay $49 for B NO. B winning makes selling
+        # unsuccessfully worth $50, while the completed pair nets $1.
+        routes = {("race", "A"): (None, 2)}
+        self.assertEqual(settlement_stress(routes), (1, 1, -49))
+        self.assertEqual(settlement_stress({("race", "A"): (None, None)}), (0, 0, 0))
+        self.assertEqual(settlement_stress({("race", "B"): (90, None)}), (-45, -45, -45))
+        self.assertEqual(settlement_stress({("race", "B"): (90, 92)}), (1, 1, 1))
+
+    def test_unfilled_positions_share_one_winner_only_within_a_race(self):
+        # Both cover orders miss. Selling the two positions would raise $45.
+        same = {("first", "A"): (40, None), ("first", "B"): (50, None)}
+        self.assertEqual(settlement_stress(same), (-45, 5, 5))
+        different = {("first", "A"): (40, None), ("second", "B"): (50, None)}
+        self.assertEqual(settlement_stress(different), (-45, -45, -45))
+        swapped = {(e, "A" if h == "B" else "B"): v for (e, h), v in same.items()}
+        self.assertEqual(settlement_stress(same), settlement_stress(swapped))
+
+    def test_same_result_stress_on_all_published_cases(self):
+        paths = load()
+        for delay, expected in [
+            (0, (44.65, 44.65, 44.65)),
+            (250, (86.65, 86.65, -213.35)),
+            (500, (-6.46, -6.46, -206.46)),
+            (1000, (-594.56, -194.56, -744.56)),
+        ]:
+            routes = {k: recheck(v, delay) for k, v in paths.items()}
+            self.assertEqual(tuple(round(x, 2) for x in settlement_stress(routes)), expected)
+        sell, cover = recheck(paths["mi-07-democratic-primary-winner", "A"], 250)
+        self.assertIsNone(sell)
+        self.assertAlmostEqual(cover * 0.5, 1.0702067)
