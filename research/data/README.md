@@ -215,3 +215,25 @@ FROM slots;
 ```
 
 Expected results are `1100, 1100, true, 56, 56, 56`. Here IDs start with `0x`. The [first 31 bytes](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/libraries/NegRiskIdLib.sol) identify the group and the last byte indexes a question. I also checked all 1,100 condition IDs using the [documented Neg Risk Adapter](https://docs.polymarket.com/resources/contracts) as the [oracle](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/NegRiskAdapter.sol#L73-L78). Concatenate its 20 address bytes, the 32 question bytes and the number two encoded in 32 big-endian bytes. Apply [Keccak-256](https://github.com/gnosis/conditional-tokens-contracts/blob/eeefca66eb46c800a9aaab88db2064a99026fde5/contracts/CTHelpers.sol#L8-L10) and compare the digest bytes with the catalogue's condition ID. This checks group identity. It cannot establish historical conversion terms or account eligibility.
+
+### Historical conversion fee
+
+I checked the [Neg Risk Adapter](https://docs.polymarket.com/resources/contracts) at eight historical Polygon blocks via [dRPC](https://docs.polygon.technology/pos/reference/rpc-endpoints/) on December 17, 2026. Each block is the last included prior trade block among the selected A and B contracts for that catalogue date, before the quote window. These are public protocol settings. No account data are needed.
+
+| Catalogue date | Block | Groups | Registered questions |
+|---|---:|---:|---:|
+| 2026-06-09 | 88172071 | 9 | 218 |
+| 2026-06-23 | 88978515 | 8 | 216 |
+| 2026-06-30 | 89381716 | 7 | 151 |
+| 2026-07-21 | 90591302 | 7 | 47 |
+| 2026-08-01 | 91224224 | 1 | 18 |
+| 2026-08-04 | 91397681 | 17 | 325 |
+| 2026-08-06 | 91512854 | 6 | 113 |
+| 2026-08-08 | 91627990 | 1 | 12 |
+
+To verify with an archive node, append a zero byte to the 31-byte prefix above. Use this 32-byte group ID and the historical block in a read-only [eth_call](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth_call) to [getMarketData(bytes32)](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/modules/MarketDataManager.sol#L23-L44), selector `0x30f4f4bb`. The [returned word](https://github.com/Polymarket/neg-risk-ctf-adapter/blob/f78b35b0863b4308a431ca307d06f49b2ea65e78/src/types/MarketData.sol) uses zero-based byte offsets, most significant byte first.
+
+- Byte 0 matched each event's question count, from 6 to 42. Byte 1 was zero, indicating an undetermined group. The oracle field was nonzero. Reject an empty group even if its fee field is zero.
+- Bytes 3 and 4, read together as an unsigned big-endian integer, gave zero basis points in all 56 cases. For the first event slug in alphabetical order per date, `getFeeBips(bytes32)` with selector `0x2582cb5e` agreed in all eight checks.
+
+Both methods used one provider. A second provider declined the request. The replay itself stays offline. Neither the fee field nor the question count establishes historical availability, network costs, receipt timing or a completed conversion.

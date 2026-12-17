@@ -17,7 +17,7 @@ python3 -m research.exits --delay-ms 1000 --max-age-ms 2000
 
 Use the same [56 primary races and two candidates per race](pair-windows.md). A and B rank first and second by prior volume-weighted YES price. Consider both starting positions separately. I did not reconstruct who held them or what they paid.
 
-Assume normal settlement and at most one YES. Two equal NO positions pay at least a dollar per pair, or two dollars if neither wins. If both can win, the floor disappears. A void needs separate treatment. Assume no [early conversion](https://docs.polymarket.com/concepts/negative-risk). Use an illustrative [fee](https://docs.polymarket.com/trading/fees) of `f(p) = 0.05 p (1 − p)` in dollars per share at each matched price. Historical rates and rounding remain unverified.
+Assume normal settlement and at most one YES. Two equal NO positions pay at least a dollar per pair, or two dollars if neither wins. If both can win, the floor disappears. A void needs separate treatment. Assume no [early conversion](https://docs.polymarket.com/concepts/negative-risk). Use an illustrative [fee](https://docs.polymarket.com/trading/fees) of `f(p) = 0.05 p (1 − p)` in dollars per share at each matched price. Historical trade fees and rounding remain unverified.
 
 With bid `b` on the holding and ask `a` on the other NO, compare two amounts per share.
 
@@ -60,6 +60,8 @@ The cash comparison above stops before conversion. The [catalogue check](../rese
 
 There is another order of operations. At zero conversion cost, converting B NO first yields A YES and the other remaining YES positions. Selling A YES at the complementary bid gives the same cash as buying A NO and converting the pair. The mirrored prices represent one pool of liquidity. Counting both would double it.
 
-In Michigan the two routes differ from a direct sale by just **16.76¢ across 50 shares** before any conversion charge, valuing the remaining YES at zero. A 0.5% charge on 50 units of collateral alone would cost 25¢ in the buy-then-convert case. Conversion access, fees, latency and the ability to sell the resulting tokens at those prices were not observed.
+A [historical check of the adapter](../research/data/README.md#historical-conversion-fee) puts the **proportional conversion fee at zero in all 56 groups** before their observation windows. This is separate from the trading fee on the bid or ask. The check leaves actual conversions during these windows and the time to reuse proceeds unknown.
+
+In Michigan, valuing the remaining YES at zero leaves just **16.76¢ across 50 shares** over a direct sale. A fixed cost of 25¢ for this conversion would erase that advantage. At 25¢ each, the 52 common cases together would retain \$15.14 of the \$28.14 difference, assuming every order and conversion completes. The fixed cost is a stress assumption.
 
 [Inspect the compact data, credits and reconstruction](../research/data/README.md#selling-or-covering-an-existing-no) · [Read the replay](../research/exits.py) · [Check the tests](../tests/test_exits.py)
