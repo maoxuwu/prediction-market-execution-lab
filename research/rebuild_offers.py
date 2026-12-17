@@ -53,6 +53,14 @@ def states(events, yes):
         yield previous
 
 
+def ticks(db, k, stop):
+    return db.execute(
+        """select ms,yn,kind,side,p,sz,b,a from tape
+          where k=? and ms<? and kind in ('price_change','book') order by ms""",
+        [k, stop],
+    ).fetchall()
+
+
 def extract(db, key, yes, stop):
     values = [key, yes, stop]
     n, low = db.execute(
@@ -69,12 +77,7 @@ def extract(db, key, yes, stop):
     samples = []
     offer = -1
     if sale >= 0 or low <= PENNY:
-        events = db.execute(
-            """select ms,yn,kind,side,p,sz,b,a from tape
-               where k=? and ms<? and kind in ('book','price_change') order by ms""",
-            [key, stop],
-        ).fetchall()
-        rows = list(states(events, yes))
+        rows = list(states(ticks(db, key, stop), yes))
         offer = next((r.ms for r in rows if 0 < r.ask <= PENNY), -1)
         selected = set()
         for start in (offer, sale):

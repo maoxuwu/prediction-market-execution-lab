@@ -58,3 +58,7 @@ Suppose every attempt ends with either +3 or −42.50. Breaking even would requi
 Costs can matter even with both fills. At the Michigan limits the 50-pair gross floor is \$1.25. Applying the [documented fee formula](https://docs.polymarket.com/trading/fees) at an **illustrative** rate of 0.05 to both legs would consume about \$1.00 before rounding. I did not reconstruct the historical fee schedule.
 
 The [single-winner mechanism](https://docs.polymarket.com/concepts/negative-risk) and the archived questions support checking this scenario. Review the actual settlement terms before assuming a payout floor. If both could resolve YES, both NO positions could lose. A void or refund requires its own calculation. A [fill-or-kill instruction](https://docs.polymarket.com/trading/orders/create) on one order gives no joint guarantee. A missing reply leaves the position unresolved. The [offline journal exercise](experiments.md#when-the-reply-goes-missing) shows why guessing zero can lead to a second purchase.
+
+## Starting with inventory
+
+What if the first leg is already in the account? [Sell the NO I hold or buy the other NO?](exits.md) compares both routes at the original price limits, including cases where the second level changes the choice.
