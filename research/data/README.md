@@ -301,3 +301,26 @@ python3 -m unittest discover -s tests -p audit_repeat_fills.py
 **Fields.** Each row groups orders by election day, November Texas indicator, first-second price cent rounded down, repeat flag and decline flag. Both flags use only seconds 1 through 24. No new second means both flags are zero. The flags can overlap. `orders` counts orders and `later` counts those with any passive purchase in seconds 41–900 inclusive. All following columns refer to those later purchases, in millionths. `shares` is the quantity. `principal`, `payout` and `fees` are dollar amounts. `remaining50` is later quantity counting only each order's first 50 observed shares, including the initial and intervening purchases in the cap.
 
 **Benchmark.** Within a date and cent, let p be the fraction of orders flagged, v the fraction of later quantity flagged (zero if none), L the cost less payout of all later purchases and A that amount for flagged orders alone. Equal-count random selection has expected avoided loss pL. The difference A − pL splits exactly into (v − p)L for quantity and A − vL for the remainder at equal quantity. Sum these amounts across cells. The second term also reflects the mix of elections and prices within a cent. Both benchmarks use realised quantities or flag counts. Neither is a deployable policy.
+
+## Position in a match
+
+[Study](../../docs/fill-order.md) · [20 count rows](fill_order.csv) · [Files and checksums](fill_order_sources.json) · [Reader](../rebuild_fill_order.py)
+
+The counts adapt the following two archives under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), checked on 17 December 2026. Changes include selecting dates and markets, reconstructing match boundaries, grouping prices and counting later fills. No endorsement or warranty is implied.
+
+- [Time Seventeen, Polymarket v2](https://huggingface.co/datasets/xfox25/Polymarket-v2), [OrderFilled at 7f4ab659efce4e5a25affa91b063a16db952d53e](https://huggingface.co/datasets/xfox25/Polymarket-v2/tree/7f4ab659efce4e5a25affa91b063a16db952d53e/OrderFilled), CC BY 4.0.
+- [Polyflux Research, Polymarket on-chain trades](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades), [markets_full.parquet at fe905c1dc9b62a4ac9a7e22929940beb2114a2b1](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/blob/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1/markets_full.parquet), CC BY 4.0.
+
+**Population.** Use the five named UTC days in the manifest. In this August directory, require YES/NO outcomes, different tokens and creation before that UTC day. Select UK mayoral markets ending May 7, Colombia's presidential election ending June 21, Arizona primaries ending July 21 (observe July 22), Brazil election markets ending October 4, and US House, Senate and governor elections ending November 3–4 (observe October 28). The reader gives the exact slug filters. Brazil includes margin and qualification questions as well as winners. Late listings can be missing. Of 4,298 selected contracts, 558 have fills that day. No final outcome enters the calculation.
+
+**Reconstruction.** In increasing block and log order, close the pending legs of one contract at its next incoming summary in the same block. Identify summaries by the two [V2 contracts](https://docs.polymarket.com/resources/contracts) in the taker field. Check shares exactly. For the other outcome use shares less collateral. The sum must match the incoming principal to within one microdollar. This leaves 62,646 passive fills and 34,424 summaries. For each passive fill, round the collateral per share to the nearest 0.1¢, breaking ties up. Flag the entire price group if this changes the leg's principal by more than one microdollar.
+
+**Columns.** The key is UTC date, passive side and grouping (`match` or entire `second`). Never sum the two groupings. Each order hash enters once per day if its first passive fill is before 23:45 UTC. The last leg in that first second assigns its group. Within the same token, side, grouping key and price, split `orders` into `off_grid`, `alone` (one distinct order), `earlier` and `last`. Suffixes such as `11_900` count orders with at least one later passive fill in that inclusive delay range in block seconds. These windows overlap. `paired_groups` counts groups in which the last order and at least one earlier order both take their starting label. Each contributes one last order. `paired_earlier` counts all their eligible earlier orders.
+
+**Optional rebuild.** The offline example already includes the counts. For a full rebuild, place the catalog from `catalog.url` and the five files from `orders_root` plus each `file` in one folder (1,947,691,165 bytes). Use a fresh output path. With DuckDB 1.4.4 installed, run the following commands from the repository root.
+
+```sh
+python3 -m research.rebuild_fill_order /path/to/files position.csv
+cmp position.csv research/data/fill_order.csv
+python3 -m unittest discover -s tests -p audit_fill_order.py
+```

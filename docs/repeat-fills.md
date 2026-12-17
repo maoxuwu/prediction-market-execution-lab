@@ -1,6 +1,6 @@
 # After a quick repeat fill, should you cancel the rest?
 
-[The Missouri order](resting-bids.md) · [Data and raw rebuild](../research/data/README.md#repeat-purchases) · [Offline calculation](../research/repeat_fills.py)
+[The Missouri order](resting-bids.md) · [Data and raw rebuild](../research/data/README.md#repeat-purchases) · [Offline calculation](../research/repeat_fills.py) · [Which limit order trades again?](fill-order.md)
 
 One 2¢ bid in Missouri bought 7,948 shares in 35 matches. All of those shares expired worthless. One way to limit that loss would have been to pull the rest of the bid after a quick repeat fill, if it was still open.
 
