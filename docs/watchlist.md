@@ -2,7 +2,7 @@
 
 A trade in another question about the same race is a plausible reason to look up. On seven US primary nights, a quiet question traded in the next ten seconds in **15 of 6,986** windows with that signal (0.215%) and **73 of 89,718** without it (0.081%). If I can watch ten questions at once, should I move every flagged question to the front?
 
-On a ten-place watchlist, moving those questions up reduced the number of active windows covered from **64.67 to 39 out of 88** on average. With room for just one question the same change gained four.
+On a ten-place watchlist, moving those questions up reduced the number of active windows covered from **64.67 to 39 out of 88** on average. With room for just one question it gained four on the recorded clock, then lost two when the input was a minute old.
 
 ![Ranking by own recency put 14.50 hits first and another 50.17 in positions 2 through 10. With peer priority the figures were 18.50 and 20.50.](watchlist.svg)
 
@@ -31,7 +31,7 @@ Every five minutes, start with all questions with no qualifying trade in the pre
 
 Each entry counts active question-windows covered over the same 378 checks. Fractions average over tied choices. If three questions tie for two places, each gets weight 2/3. The [panel](../research/data/quiet.csv) groups identical tapes, so a row representing ten questions gets ten chances. Breaking ties by file order could use future trades encoded in the grouping.
 
-Even giving one ranking the best possible tie breaks and the other the worst cannot reverse either comparison. At one place the ranges are 18–19 for peers and 14–15 for recency. At ten they are 39–39 and 64–65. These bounds describe just the recorded ties. They say nothing about uncertainty on a new night.
+With no added delay, even giving one ranking the best possible tie breaks and the other the worst cannot reverse either comparison. At one place the ranges are 18–19 for peers and 14–15 for recency. At ten they are 39–39 and 64–65. These bounds describe just the recorded ties. They say nothing about uncertainty on a new night.
 
 ## What did the signal displace?
 
@@ -45,11 +45,13 @@ The one-place result is worth checking on new dates. Peers won on three nights a
 
 The [earlier quiet-market study](quiet.md) used ten dates. Here the last seven match the evaluation period of an earlier probability exercise that needed three dates of history. These rankings need no fitting. The fixed roster comes from historical directories. Five-second bins follow settlement block time. At check `t`, eligibility and ranks use only bins strictly before the cutoff. The target is always `[t, t + 10s)`. Moving **all** inputs back changes who qualifies.
 
-| Input age | Eligible windows | Active | Own at ten | Peers at ten |
-| ---: | ---: | ---: | ---: | ---: |
-| 0 s | 96,704 | 88 | 64.67 | 39.00 |
-| 10 s | 96,724 | 95 | 72.17 | 42.00 |
-| 60 s | 96,695 | 111 | 81.51 | 45.53 |
+| Input age | Eligible windows | Active | Own at one | Peers at one | Own at ten | Peers at ten |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 s | 96,704 | 88 | 14.50 | 18.50 | 64.67 | 39.00 |
+| 10 s | 96,724 | 95 | 16.83 | 19.00 | 72.17 | 42.00 |
+| 60 s | 96,695 | 111 | 20.00 | 18.00 | 81.51 | 45.53 |
+
+The four-hit gain prompted a follow-up check of input delays at one place. At 60 seconds, the best tie break for peers and the worst for recency both yield 19. The one-place advantage depends on the clock. Recency wins at ten places for all three input ages.
 
 Compare columns within a row. Missing trades look like inactivity. Neither listing availability nor local receipt time is verified. The result concerns attention only. A recorded match cannot tell us whether a new bid would fill, whether the other trader knew more, or what an exit would cost.
 
