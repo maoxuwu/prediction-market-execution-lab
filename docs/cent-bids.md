@@ -68,3 +68,5 @@ The [offline panel](../research/data/cent_bids.csv) also supports removing the p
 This is a post-competition reconstruction on a different venue. The 2024 case informed the design. The later dates use a different mix of elections and a retrospective event catalogue. A chain timestamp cannot establish when a trader saw the news. The tape lacks cancellations, order arrival times and continuous depth. Adding a bid could change behaviour, priority and subsequent trades. Neither column bounds attainable profit.
 
 [Next experiment](withdrawals.md) · What happens if I cancel the 2¢ bid when its own price or a related contract falls?
+
+[A sweep across 15 prices](referendum.md) · Why can a 97.3¢ NO bid face a different opportunity than 97¢?

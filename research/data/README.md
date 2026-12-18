@@ -404,3 +404,33 @@ cmp rebuilt-runoff/runoff-news.csv research/data/runoff-news.csv
 cmp rebuilt-runoff/runoff-books.csv research/data/runoff-books.csv
 python3 -m unittest discover -s tests -p test_runoff.py
 ```
+
+## Italian referendum
+
+[Worked example](../../docs/referendum.md) · [Summary](italy.json) · [File hashes and four version IDs](italy_sources.json) · [Offline rebuild](../rebuild_italy.py)
+
+The unit is one matched order in [market 1124253](https://polymarket.com/event/italy-nordio-reform-referendum-passes). The example was selected after seeing the price path. It uses two possible decisions around the same flow. It is unsuitable for estimating a frequency, a conditional fill probability or a strategy return.
+
+**Attribution and changes.** The adapted Italy summary is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It uses the following [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) sources. Credit each provider, retain the licence link and describe further changes. No endorsement is implied.
+
+- [ondata, referendum-download](https://github.com/ondata/referendum-download/tree/29dfb53509970d744719e04f7ad9bd002cf47b41), based on Ministero dell'Interno, Eligendo. [Licence](https://github.com/ondata/referendum-download/blob/29dfb53509970d744719e04f7ad9bd002cf47b41/LICENSE.md). The [GitHub activity log](https://api.github.com/repos/ondata/referendum-download/activity?ref=main&per_page=100) supplied UTC push timestamps. Each selected version is pinned by its public commit and file hash. The push clock is a proxy for availability on that mirror. The rolling activity list may change. The rebuild takes the supplied push times as inputs.
+- [PMXT](https://archive.pmxt.dev/), via the [PendulumFlow V1 mirror](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/tree/15d37b9e29886b5168061326f7442134dcf09c98/pmxt/v1). Only `pmxt/v1/` is used. The [licence by prefix](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/LICENSE.txt) credits PMXT under CC BY 4.0. See the [two clock definitions](https://archive.pendulumflow.com/formats/v1).
+- Polyflux Research (2026), [Polymarket on-chain trades, 2022–2026](https://doi.org/10.57967/hf/11293), [pinned files](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1). The compilation licence does not cover third-party market prose. See [What a row is](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/blob/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1/README.md) for this period's aggregate taker log and the two economic sides. [Exchange match types](https://github.com/Polymarket/ctf-exchange/blob/main/docs/Overview.md) explain why different assets can represent the same exposure.
+
+**Vote transformation.** The turnout file at 14:55:39 supplies voters, electorate and reporting fractions by region. For each of 20 regions, project valid votes as the lower of electorate and 99% of voters divided by the reporting fraction. Subtract counted valid votes, with a zero floor. Estimate the remaining YES share by shrinking current regional counts toward the current domestic share with weight 100,000 votes. The simple model uses the common domestic share. Both project overseas valid votes as 30% of the electorate, floored at the already counted votes. Use the latest published overseas row, shrinking its share toward 50% with the same weight. The 15:35:14 municipal file supplies that row for both later provincial editions. Do not add the domestic layers. At 15:46:48 a regional file also changed. This example consistently uses the provincial release when both exist.
+
+The summary gives the two projected shares of *remaining* votes and the share needed to win, `0.5 − (YES counted − NO counted) / (2 × estimated remaining)`. The last two releases include the observed NO bid, YES midpoint and the later NO ask in mills. Source clocks, turnout, pooling and uncertainty are scenario inputs. No final ballots are used to tune them.
+
+**Market transformation.** The market catalogue maps a pair of assets. Group the selected block's market fills by transaction and log, validate both sides, and reconcile the terminal aggregate once. The four columns of `levels` are the NO price in mills, resting NO buys, equivalent resting YES sells and the net reduction of displayed NO bid size. The two share columns are disjoint. Only normalize prices within 0.0001 of a mill of the grid. The book has two decimal places of size precision. The rebuild selects the largest displayed decrease between consecutive snapshots within 120 seconds of the block. It replays absolute changes up to that image, isolates the last later-clock group, and verifies both assets agree. The clocks conflict throughout this hour. No order or wallet identifiers are in the output.
+
+**Optional original-file verification.** The usual command `python3 -m research.italy` needs no downloads. To reconstruct the small summary using your own permitted copies, use Python 3.12 and PyArrow 21. Put these three files in one input directory.
+
+- `markets_full.parquet` and `data/year=2026/day_2026-03-23.parquet` from the pinned Polyflux release, both stored directly under the input directory by basename.
+- `polymarket_orderbook_2026-03-23T15.parquet` from PMXT V1, as specified in the pinned [file index](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/pmxt/v1/FILE_INDEX.tsv).
+
+For each `ondata` entry in [the manifest](italy_sources.json), get `data/20260322/<name>` at `<commit>` and put it in `INPUT/<commit>/<name>`. No trading accounts or live endpoints are involved. Use an output path outside the repository.
+
+```sh
+python3 -m research.rebuild_italy INPUT > rebuilt-italy.json
+cmp rebuilt-italy.json research/data/italy.json
+```

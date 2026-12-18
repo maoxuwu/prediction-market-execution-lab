@@ -113,3 +113,5 @@ Request 50 shares. Round the ask up to a whole cent for the limit, restricted to
 There is no recycling through redemption, sale or merging. The archived recorder is one observer. A resting quote could be cancelled, filled by someone else, or inaccessible at submission. The replay cannot certify order acceptance, persistent displayed size, exchange state at arrival or what the next book would have looked like after our trade.
 
 **What would change the conclusion?** On a new election day, record independently timestamped releases and contemporaneous book receipts. Compare the same choice with and without each release, then replay the complete paths. Count trades gained and displaced, missing arrivals, and losses when the second leg never arrives. A signal needs to improve the decisions that carry money.
+
+[Another election, another decision](referendum.md) · Would a resting bid have competed with a later sweep in Italy?
