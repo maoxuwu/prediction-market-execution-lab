@@ -1,0 +1,35 @@
+{
+  "ondata": [
+    {
+      "push": "2026-03-23T14:55:39Z",
+      "commit": "7a2c4daf8d5dbb2bcdb90110e1e3499b8a7398e0",
+      "name": "affluenza.csv",
+      "sha256": "63c95eb39d58d147c0e42047276e2a0109c41bc58c5230f16d7f449028482f81"
+    },
+    {
+      "push": "2026-03-23T15:35:14Z",
+      "commit": "990ed2f561e4e903a97e06c4dd6ae22c17e7cd36",
+      "name": "scrutini_flat.csv",
+      "sha256": "b93a3abfdcce0a8154373e7f1bf5ea477fc1205799ac15122d494d9bc94febde"
+    },
+    {
+      "push": "2026-03-23T15:46:48Z",
+      "commit": "87dd1aaec2ba2b80cc2dfcd114c9b8aa4dd79c85",
+      "name": "scrutini_province_flat.csv",
+      "sha256": "a1f00b2f132ac1131c495ed62705dd4f8c89f9fcc40c6d77f07b6856ebcf3bb9"
+    },
+    {
+      "push": "2026-03-23T15:52:03Z",
+      "commit": "13f3de85817c528cc838719e0d03598b1ed095d9",
+      "name": "scrutini_province_flat.csv",
+      "sha256": "4ab977e26a77d205e667e825c12a17e080a3a1d0fcf6faee2973ccd7e9eaac83"
+    }
+  ],
+  "market_id": "1124253",
+  "market_terms_sha256": "641268c8e2ef9c1dd7800feaad25ec4aee03ed51086a9ff83ac99c9d9986178f",
+  "parquet": {
+    "markets_full.parquet": "1a5e24e40d7f710a7e4a5e31fc8f1883d0b5e6f6c7db16552929e80c9d6f4a13",
+    "polymarket_orderbook_2026-03-23T15.parquet": "fa5091af92297490c59e98bc503bace81b117f96fdae12b43ebe91dae58608d4",
+    "day_2026-03-23.parquet": "36f240dc4a9b829ce52404156df91e83f6abe8c219cabf0d05e10650540c542c"
+  }
+}
