@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="564" viewBox="0 0 936 564" role="img" aria-labelledby="heading summary">
+  <title id="heading">The position covered both normal outcomes before the forecast changed</title>
+  <desc id="summary">Colombia, 21 June 2026. The YES midpoint moved from 80.5 to 97.5 cents before the first usable English tally. The lower of the two hypothetical net payoffs reached minus 82.41 dollars, then plus 9.52 at 21:28 UTC. The update arrived eleven minutes later. Adapted from PMXT, Polyflux Research and Wikipedia contributors. See the data notes. CC BY-SA 4.0.</desc>
+  <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="936" height="564" rx="8" fill="white"/>
+  <text x="21" y="34" font-size="24" fill="#152338" font-weight="700" text-anchor="start">Colombia runoff   /   One winner contract</text>
+  <text x="906" y="33" font-size="16" fill="#4e6173" font-weight="400" text-anchor="end">21 June 2026   ·   UTC</text>
+  <line x1="25" y1="63" x2="55" y2="63" stroke="#006b62" stroke-width="3"/>
+  <text x="65" y="69" font-size="17" fill="#006b62" font-weight="700" text-anchor="start">YES midpoint</text>
+  <line x1="221" y1="63" x2="251" y2="63" stroke="#7044a3" stroke-width="3"/>
+  <text x="261" y="69" font-size="17" fill="#7044a3" font-weight="700" text-anchor="start">Updated estimate</text>
+  <line x1="455" y1="63" x2="485" y2="63" stroke="#4e6173" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="495" y="69" font-size="17" fill="#4e6173" font-weight="700" text-anchor="start">Frozen estimate</text>
+  <text x="903" y="69" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">Gaps indicate missing quotes</text>
+  <line x1="76" y1="267" x2="903.05" y2="267" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="272" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">80¢</text>
+  <line x1="76" y1="229.5" x2="903.05" y2="229.5" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="234.5" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">85¢</text>
+  <line x1="76" y1="192" x2="903.05" y2="192" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="197" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">90¢</text>
+  <line x1="76" y1="154.5" x2="903.05" y2="154.5" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="159.5" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">95¢</text>
+  <line x1="76" y1="117" x2="903.05" y2="117" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="122" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">100¢</text>
+  <line x1="76" y1="362" x2="903.05" y2="362" stroke="#4e6173" stroke-width="1"/>
+  <text x="64" y="367" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">0</text>
+  <line x1="76" y1="418.8" x2="903.05" y2="418.8" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="423.8" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">−40</text>
+  <line x1="76" y1="475.6" x2="903.05" y2="475.6" stroke="#d5e0e6" stroke-width="1"/>
+  <text x="64" y="480.6" font-size="15" fill="#4e6173" font-weight="400" text-anchor="end">−80</text>
+  <line x1="76" y1="499" x2="76" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="76" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">20:55</text>
+  <line x1="215" y1="499" x2="215" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="215" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">21:15</text>
+  <line x1="354" y1="499" x2="354" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="354" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">21:35</text>
+  <line x1="493" y1="499" x2="493" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="493" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">21:55</text>
+  <line x1="632" y1="499" x2="632" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="632" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">22:15</text>
+  <line x1="771" y1="499" x2="771" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="771" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">22:35</text>
+  <line x1="903.05" y1="499" x2="903.05" y2="507" stroke="#4e6173" stroke-width="1"/>
+  <text x="903.05" y="528" font-size="15" fill="#4e6173" font-weight="400" text-anchor="middle">22:54</text>
+  <text x="76" y="551" font-size="14" fill="#4e6173" font-weight="400" text-anchor="start">One contract, 50-share requests, fee coefficient 0.01. Conditional on displayed depth at arrival.</text>
+  <text x="76" y="307" font-size="19" fill="#152338" font-weight="700" text-anchor="start">Lower of the two settlement payoffs, after costs ($)</text>
+  <line x1="381.8" y1="105" x2="381.8" y2="283" stroke="#7044a3" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="381.8" y1="321" x2="381.8" y2="498" stroke="#7044a3" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="390.8" y="102" font-size="16" fill="#7044a3" font-weight="700" text-anchor="start">21:39   First eligible update</text>
+  <line x1="76" y1="233.432" x2="903.05" y2="233.432" stroke="#4e6173" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M76.00 263.25L82.95 255.75M96.85 259.50L103.80 255.75L110.75 259.50L117.70 263.25L124.65 267.00L131.60 270.75L138.55 259.50L145.50 270.75L152.45 270.75L159.40 270.75L166.35 263.25L173.30 259.50M187.20 259.50L194.15 259.50L201.10 255.75L208.05 255.75L215.00 255.75L221.95 252.00M235.85 188.25L242.80 195.75M256.70 192.00L263.65 173.25L270.60 165.75L277.55 165.75L284.50 165.75L291.45 165.75L298.40 154.50L305.35 158.25L312.30 150.75L319.25 158.25L326.20 143.25L333.15 143.25L340.10 135.75L347.05 135.75L354.00 135.75L360.95 135.75L367.90 135.75L374.85 135.75L381.80 135.75L388.75 135.75L395.70 135.75L402.65 139.88L409.60 136.50L416.55 136.13L423.50 136.13L430.45 136.13L437.40 134.25L444.35 128.62L451.30 127.12L458.25 129.75L465.20 129.38L472.15 129.00L479.10 130.12L486.05 128.25L493.00 127.12L499.95 126.38L506.90 127.12L513.85 126.00L520.80 123.75L527.75 124.50L534.70 125.25L541.65 124.88L548.60 127.50L555.55 127.50L562.50 128.25L569.45 127.12L576.40 126.75L583.35 129.00L590.30 129.00L597.25 127.50L604.20 127.12L611.15 128.25M625.05 131.25L632.00 133.13L638.95 133.50L645.90 127.50L652.85 126.75L659.80 126.38L666.75 127.50L673.70 129.00L680.65 129.75L687.60 127.50L694.55 127.50L701.50 127.12L708.45 126.00L715.40 125.63L722.35 125.63L729.30 126.00L736.25 126.00L743.20 125.63L750.15 124.88L757.10 124.50L764.05 124.12L771.00 124.12L777.95 123.00L784.90 123.00L791.85 123.00L798.80 123.38L805.75 123.38L812.70 123.38L819.65 123.38L826.60 123.38L833.55 123.38L840.50 123.38L847.45 123.38L854.40 123.38L861.35 123.38L868.30 123.38L875.25 123.38L882.20 123.38L889.15 123.38L896.10 123.38L903.05 123.38" fill="none" stroke="#006b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76.00 233.43H82.95V233.43H89.90V233.43H96.85V233.43H103.80V233.43H110.75V233.43H117.70V233.43H124.65V233.43H131.60V233.43H138.55V233.43H145.50V233.43H152.45V233.43H159.40V233.43H166.35V233.43H173.30V233.43H180.25V233.43H187.20V233.43H194.15V233.43H201.10V233.43H208.05V233.43H215.00V233.43H221.95V233.43H228.90V233.43H235.85V233.43H242.80V233.43H249.75V233.43H256.70V233.43H263.65V233.43H270.60V233.43H277.55V233.43H284.50V233.43H291.45V233.43H298.40V233.43H305.35V233.43H312.30V233.43H319.25V233.43H326.20V233.43H333.15V233.43H340.10V233.43H347.05V233.43H354.00V233.43H360.95V233.43H367.90V233.43H374.85V233.43H381.80V241.54H388.75V241.54H395.70V241.54H402.65V245.07H409.60V242.95H416.55V242.95H423.50V242.95H430.45V242.95H437.40V244.12H444.35V244.12H451.30V244.12H458.25V242.44H465.20V242.44H472.15V224.18H479.10V241.16H486.05V241.16H493.00V241.16H499.95V241.16H506.90V196.01H513.85V196.01H520.80V224.83H527.75V224.83H534.70V224.83H541.65V174.47H548.60V174.47H555.55V204.57H562.50V204.57H569.45V204.57H576.40V204.57H583.35V191.08H590.30V191.08H597.25V191.08H604.20V191.08H611.15V178.80H618.10V178.80H625.05V178.80H632.00V178.80H638.95V178.80H645.90V178.80H652.85V178.80H659.80V233.43H666.75V178.80H673.70V178.80H680.65V178.80H687.60V233.43H694.55V178.80H701.50V178.80H708.45V178.80H715.40V178.80H722.35V178.80H729.30V171.72H736.25V171.72H743.20V171.72H750.15V171.72H757.10V171.72H764.05V178.80H771.00V178.80H777.95V178.80H784.90V219.54H791.85V219.54H798.80V219.54H805.75V219.54H812.70V221.02H819.65V221.02H826.60V221.02H833.55V221.02H840.50V221.02H847.45V221.02H854.40V221.02H861.35V221.02H868.30V221.02H875.25V221.02H882.20V221.02H889.15V221.02H896.10V221.02H903.05V221.02" fill="none" stroke="#7044a3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76 362H76.00V419.62H145.50V476.53H215.00V479.02H235.85V415.18H305.35V348.48H374.85V347.61H444.35V348.97H513.85V349.90H583.35V351.19H652.85V352.41H722.35V353.34H903.05" fill="none" stroke="#a7480d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="76" cy="419.619" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="145.5" cy="476.533" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="215" cy="479.018" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="235.85" cy="415.181" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="305.35" cy="348.481" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="374.85" cy="347.608" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="444.35" cy="348.97" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="513.85" cy="349.902" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="583.35" cy="351.192" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="652.85" cy="352.411" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <circle cx="722.35" cy="353.343" r="4.7" fill="#a7480d" stroke="white" stroke-width="1.8"/>
+  <text x="247" y="488" font-size="16" fill="#a7480d" font-weight="700" text-anchor="start">−82.41</text>
+  <text x="304.35" y="336" font-size="16" fill="#a7480d" font-weight="700" text-anchor="middle">21:28   +9.52</text>
+  <text x="897.05" y="382" font-size="16" fill="#a7480d" font-weight="700" text-anchor="end">Ends at +6.10</text>
+  <text x="498" y="420" font-size="16" fill="#152338" font-weight="400" text-anchor="start">At 21:28 the position held 102.13 YES and 100 NO.</text>
+  <text x="498" y="445" font-size="16" fill="#152338" font-weight="400" text-anchor="start">Both sides together cost $90.48 including fees.</text>
+</svg>

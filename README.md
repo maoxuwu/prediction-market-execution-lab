@@ -16,6 +16,8 @@ Why had I bought so few shares in one race on election night? I suspected latenc
 
 **When should I pull that bid?** In [four more election windows](docs/withdrawals.md), a withdrawal rule avoided 14 of 16 losing bids. Two missed winners in the same Colorado primary cost more than all 14 losses combined.
 
+**Did the count change the trade?** In [Colombia’s presidential runoff](docs/runoff.md), I removed every live vote update. The winner-contract replay still made the same 11 purchases. Across seven contracts, I traced one change of order to a faulty report.
+
 Run from the repository root with Python 3.10+ and the standard library. No account or network is needed for the examples below.
 
 ```sh
@@ -80,6 +82,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 
 | Question | Run from the repository root | Inspect |
 | --- | --- | --- |
+| Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
 | Did an earlier warning change the purchase? | `python3 -m research.withdrawals` | [Withdrawal timing and queue priority](docs/withdrawals.md) |
 | Which ten quiet markets should I watch? | `python3 -m research.watchlist` | [What a same-race alert displaces](docs/watchlist.md) |
 | Did the replay see a future quote? | `python3 -m research.clock --json` | [Both token labels and five delays](docs/clock.md) |

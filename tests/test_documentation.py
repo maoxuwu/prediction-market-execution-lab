@@ -106,5 +106,44 @@ class PublishedTables(unittest.TestCase):
             spent += fill.debit
 
 
+class RunoffTables(unittest.TestCase):
+    def test_known_costs_and_alternate_outcome(self):
+        from research import runoff as r
+
+        reports = r.reports()
+        quotes, depth = r.books()
+        attempts = r.replay(reports, quotes, depth, Decimal(".01"), ("A",))
+
+        def signed(amount):
+            return ("+" if amount >= 0 else "-") + f"${abs(amount):.2f}"
+
+        prefix = []
+        outlay = shares_yes = shares_no = Decimal(0)
+        for a in attempts[:5]:
+            outlay += a.cost + a.fee
+            if a.intent.key[1] == "YES":
+                shares_yes += a.filled
+            else:
+                shares_no += a.filled
+            h, m = divmod(21 * 60 + a.second // 60, 60)
+            prefix.append([f"{h:02}:{m:02}", f"${outlay:.2f}",
+                           signed(shares_yes - outlay), signed(shares_no - outlay)])
+        printed = table("docs/runoff.md", "UTC")
+        self.assertEqual([[row[0], *row[2:]] for row in printed], prefix)
+        self.assertEqual(r.settlement(attempts[:5], "Bmargin"), shares_no - outlay)
+
+    def test_comparisons_on_identical_samples(self):
+        from research import runoff as r
+
+        reports = r.reports()
+        quotes, depth = r.books()
+        scores = table("docs/runoff.md", "Universe")
+        for row, universe in zip(scores, (("A",), r.MARKETS)):
+            count, loss = r.brier(reports, quotes, universe)
+            self.assertEqual(row[1], f"{count} / {len(r.TIMES)*len(universe)}")
+            self.assertEqual([s.strip("*") for s in row[2:]], [f"{v:.5f}" for v in loss])
+        self.assertEqual(len(scores), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
