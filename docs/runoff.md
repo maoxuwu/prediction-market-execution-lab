@@ -32,6 +32,25 @@ The rule continued to buy NO. At the end it held 102.13 YES and 400 NO at a tota
 
 The YES midpoint was 80.5¢ at 20:55 and 97.5¢ at 21:38. The [first eligible English count](https://en.wikipedia.org/w/index.php?oldid=1360501948) entered at **21:39**, shifting the estimate from 84.48¢ to 83.39¢. A separate rerun starting flat at 21:39 lost $5.05. This start was chosen after seeing the path to isolate the early purchases. Earlier information could have arrived through other channels.
 
+## How much room did the forecast have to move?
+
+A frozen 84.48% estimate produced the same purchases. Was that a coincidence at one particular value? I looked for **every constant probability** of an A win that reproduced all 120 decisions, including the minutes when the rule did nothing.
+
+| Fee coefficient | Constant probabilities giving the identical path | First difference one tick below | First difference one tick above |
+| ---: | --- | --- | --- |
+| 0.01 | 84.1476% < p < 87.9100% | 21:15 skips a YES | 21:18 skips a NO |
+| 0.04 | 83.6156% < p ≤ 84.5904% | 20:55 skips a YES | 21:15 adds a YES |
+
+At 21:15 the YES ask was 82¢. With coefficient 0.01, the fee per share was $0.001476. The rule needed **more than** two cents of net edge. A probability of exactly 0.841476 therefore skips a purchase made by the updated rule. At 0.04 the hurdle rises to 0.845904 and the updated rule skips too. Matching that skip makes the second upper endpoint inclusive.
+
+```sh
+python3 -m research.runoff_interval
+```
+
+The [search](../research/runoff_interval.py) compares paths at their **first different decision**. Up to that point both accounts have the same money, previous attempts and cooldowns. As p rises, a fixed-size choice can move only from NO towards YES, possibly through a skip. That ordering lets us find both endpoints by binary search on the policy’s 12-decimal grid. Later positions could diverge arbitrarily. A [test case](../tests/test_runoff_interval.py) shows how the matching interval can be empty.
+
+**Size changes the question.** Consider just the first YES ask, with fee-inclusive cost c = $0.811539. For an isolated $100 stake and certain execution at c, maximising [expected log wealth](https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1956.tb03809.x) gives `100 × (p − c) / (c × (1 − c))` shares before limits. At 84.2% and 87.8%, rounding down gives 19 and 43 shares. Yet both probabilities produce the same eleven purchases under the original 50-share rule. The interval tells us what that particular rule can distinguish.
+
 ## What changed when the latest minute was removed?
 
 I compared two choices **before** looking at the arrival book. Both use the same new quote, available cash and cooldowns. One sees the current edition. The other sees the edition eligible one minute ago. Only the first advances the account. This isolates the immediate choice from the effect of having taken different actions earlier.
