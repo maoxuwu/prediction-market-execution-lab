@@ -128,7 +128,7 @@ def main():
     cli.add_argument("--lag", type=int, choices=(0, 10, 60), default=0,
                      help="Age the entire input including the quiet screen, in seconds")
     args = cli.parse_args()
-    daily = study(args.lag, (10,) if args.lag else CAPACITIES)
+    daily = study(args.lag, (1, 10) if args.lag else CAPACITIES)
     main_row = total(daily[10])
     print(f"{main_row['eligible']:,} quiet question-windows, {main_row['hits']} active")
     print("Seats   Random    Recent     Peer     Other   Recent range   Peer range")

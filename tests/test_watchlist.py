@@ -69,7 +69,15 @@ class WatchlistTests(unittest.TestCase):
             self.assertLess(ten["peer"] - day["peer"], ten["own"] - day["own"])
 
     def test_aged_screen_changes_the_risk_set(self):
-        for lag, eligible, hits in [(10, 96724, 95), (60, 96695, 111)]:
-            r = w.total(w.study(lag, (10,))[10])
-            self.assertEqual((r["eligible"], r["hits"]), (eligible, hits))
-            self.assertLess(r["peer_max"], r["own_min"])
+        for lag, eligible, hits, single in [
+            (10, 96724, 95, (Fraction(101, 6), 19)),
+            (60, 96695, 111, (20, 18)),
+        ]:
+            daily = w.study(lag, (1, 10))
+            one, ten = w.total(daily[1]), w.total(daily[10])
+            for r in (one, ten):
+                self.assertEqual((r["eligible"], r["hits"]), (eligible, hits))
+            self.assertEqual((one["own"], one["peer"]), single)
+            self.assertLess(ten["peer_max"], ten["own_min"])
+            if lag == 60:
+                self.assertEqual(one["peer_max"], one["own_min"])
