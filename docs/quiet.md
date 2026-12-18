@@ -46,6 +46,8 @@ For a finite search, let w be the probability of finding any eligible start. The
 
 Choose the lag before observing activity. Report how many pairs have comparable histories and how the decision sample changes. For a live forecast, compare predictions made at scheduled times on later dates, including inactive periods. Historical availability alone cannot validate the control.
 
+In a [follow-up with ten watchlist places](watchlist.md), a trade in a related market helped at the top of the list but displaced more active questions further down.
+
 ## Data and checks
 
 - The [same ten-date calendar](thin-bids.md#reconstruction) gives 2,839 binary questions across 160 races. Check UTC 00:15 through 04:40 the next day at five-minute intervals. Of 153,306 checks, 794 failed the quiet rule. All remaining checks found a comparison. Some earlier buckets can be reused.
