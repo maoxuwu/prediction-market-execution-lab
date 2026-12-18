@@ -81,6 +81,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | Question | Run from the repository root | Inspect |
 | --- | --- | --- |
 | Did an earlier warning change the purchase? | `python3 -m research.withdrawals` | [Withdrawal timing and queue priority](docs/withdrawals.md) |
+| Which ten quiet markets should I watch? | `python3 -m research.watchlist` | [What a same-race alert displaces](docs/watchlist.md) |
 | Did the replay see a future quote? | `python3 -m research.clock --json` | [Both token labels and five delays](docs/clock.md) |
 | Which spending limit constrained each request? | `python3 -m marketlab.replay` | [Cash, reservation and arrival](docs/decision-replay.md) |
 | Could the same log support opposite rankings? | `python3 -m marketlab.bounds` | [Worked examples](docs/identification.md) |
