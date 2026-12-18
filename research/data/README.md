@@ -380,3 +380,27 @@ cmp rebuilt-history/moves.csv research/data/moves.csv
 cmp rebuilt-history/paired_seconds.csv research/data/paired_seconds.csv
 cmp rebuilt-history/past_sides.csv research/data/past_sides.csv
 ```
+
+## Colombia runoff
+
+The [study](../../docs/runoff.md) uses two small transformed panels. Times are seconds relative to 21 June 2026 at 21:00 UTC. Both files are sorted, with LF line endings. The ranking, settlement and new-information comparison run offline with the Python standard library. The larger historical inputs stay outside this repository.
+
+**Market data.** [runoff-books.csv](runoff-books.csv) adapts [PMXT](https://archive.pmxt.dev/) order books via PendulumFlow's [V2 index](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/pmxt/v2/FILE_INDEX.tsv) and [three hours](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/tree/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/06/21) from 20 through 22 UTC. The [licence](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/LICENSE.txt) assigns the `pmxt/` prefix to PMXT under CC BY 4.0. It has separate terms for other archives. The contract and outcome mapping uses Polyflux Research (2026), [Polymarket on-chain trades, 2022–2026](https://doi.org/10.57967/hf/11293), [fixed directory version](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1), CC BY 4.0 for the compilation. No market prose is reproduced. The adapted book panel uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+One row per minute, contract and side. Market IDs in code order are 569366, 569368 and 2446677 through 2446681. Map each condition and its two tokens in the directory, then apply full snapshots and absolute quantity updates in stable recorder receipt order. At equal receipt times keep archive row order, including multiple changes at the same price. Replay all earlier events from the 20:00 hour. Reject a state without a snapshot, with one side missing, crossed or locked prices, an inconsistent final touch or a last receipt over 60 seconds old. No assumption of exchange sequence completeness.
+
+- `age_ms` and `seed_age_ms` measure time since the last update (including a snapshot) and the last full snapshot respectively, at the **decision read cutoff** one second before the minute. `bid` and `ask` use 0.0001 dollars per tick. All four fields are blank if the quote fails.
+- `arrival` uses a **separate** cutoff one second after the minute. Each `ticks:microshares` entry is an ask. Only the first 50 shares are needed. A blank means unknown. Both cutoffs are strict. [Reconstruction code](../rebuild_runoff.py) checks the pinned file hashes.
+
+**Report data.** [runoff-news.csv](runoff-news.csv) and the six poll contrasts credit the Wikipedia contributors to [2026 Colombian presidential election](https://en.wikipedia.org/wiki/2026_Colombian_presidential_election), [page history](https://en.wikipedia.org/w/index.php?curid=79603998&action=history), [poll edition](https://en.wikipedia.org/w/index.php?oldid=1360480811) and the individual revision IDs in the CSV. See [reuse terms](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use/en#7._Licensing_of_Content). This is a change log derived from numeric fields. `votes` is the two-candidate total, `lead` is A minus B and `progress_bp` is the reported progress in basis points. Invalid versions reset all three to zero. Zero carries no claim about the number counted. Unchanged states are omitted. The derived news table and [diagram](../../docs/runoff.svg) are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The diagram also adapts the above book data. No source endorses these calculations.
+
+**Optional rebuild.** Use PyArrow 21 and Python 3.12 in a separate environment. In a local input folder place `markets_full.parquet` and `polymarket_orderbook_2026-06-21T20.parquet` with the matching `T21` and `T22` files from the versions above. Allow about 1.34 GB for those four source files. Also save the [English revision batches](https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&pageids=79603998&rvstart=2026-06-21T21%3A00%3A00Z&rvend=2026-06-21T23%3A00%3A00Z&rvdir=newer&rvprop=ids%7Ctimestamp%7Csha1%7Ccontent&rvslots=main&rvlimit=10) as `en-v01.json`, `en-v02.json` and so on. Follow the [revisions API](https://www.mediawiki.org/wiki/API:Revisions) with an identifying user agent, passing the entire `continue` object back until it disappears. The reader checks 63 revision IDs, save times and content hashes within the two-hour window. The prior is transcribed separately in [runoff.py](../runoff.py).
+
+Choose a new output folder and run from the repository root.
+
+```sh
+python3 -m research.rebuild_runoff /path/to/inputs rebuilt-runoff
+cmp rebuilt-runoff/runoff-news.csv research/data/runoff-news.csv
+cmp rebuilt-runoff/runoff-books.csv research/data/runoff-books.csv
+python3 -m unittest discover -s tests -p test_runoff.py
+```
