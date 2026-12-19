@@ -83,4 +83,6 @@ Why distrust the simple vote? Outside Seoul, on the two election dates with at l
 
 Both readings describe one outcome. This retrospective case isolates what changes an order. A new election with a separately estimated error model would test whether the effect travels.
 
+[Waiting for a better offer](waiting.md) · How often does a second chance like Seoul’s arrive?
+
 [Compare Farrer](farrer.md) · Can a better prediction of the next count leave every order unchanged?

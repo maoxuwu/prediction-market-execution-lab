@@ -119,3 +119,5 @@ There is no recycling through redemption, sale or merging. The archived recorder
 [Farrer by-election](farrer.md) · Did better predictions for individual polling places change a single order?
 
 [Seoul turnout](seoul.md) · Would one new reading have changed the side?
+
+[Waiting for a better offer](waiting.md) · How much do missed purchases cost?

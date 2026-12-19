@@ -546,3 +546,67 @@ To verify quotes separately, use PyArrow 21 and the three V2 Parquet files named
 ```sh
 python3 -m research.rebuild_seoul_book INPUT
 ```
+
+## Election offers
+
+[Study](../../docs/waiting.md) · [Scheduled hours](waiting_hours.csv) · [Aggregate cells](waiting.csv) · [Reconstruction](../rebuild_waiting.py) · [Book rules](../waiting_book.py)
+
+PMXT collected the [Polymarket V2 order book](https://archive.pmxt.dev/Polymarket/v2). Use the [fixed phobia76 mirror](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/tree/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b) and Polyflux Research (2026), [Polymarket on-chain trades, 2022–2026](https://doi.org/10.57967/hf/11293), [catalogue revision](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1). Only the catalogue is needed from the latter. Both sources identify [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the relevant data or compilation. Retain the credits, licence and change notices. This study matches directions, aligns times, expires price and size, constructs alternative attempts, aggregates cost components and plots their differences. No original messages or market text are included.
+
+### Verify or rebuild
+
+The report needs only Python and `waiting.csv`. For the optional rebuild, use Python 3.12 and PyArrow 21. Put the pinned [markets_full.parquet](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/resolve/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1/markets_full.parquet) and hourly files in one folder. The mirror uses `hours/YYYY/MM/DD/polymarket_orderbook_YYYY-MM-DDTHH.parquet` in UTC. Retain just the filenames locally. Full inputs total 8.60 GB. The reader checks whole-file SHA-256 values and does no downloading. To save space, try [just the Korea hour](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/resolve/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/06/03/polymarket_orderbook_2026-06-03T09.parquet) with the catalogue.
+
+```sh
+python3 -m research.rebuild_waiting INPUT --clock KR > korea.csv
+awk -F, 'NR == 1 || $3 == "KR"' research/data/waiting.csv | cmp - korea.csv
+python3 -m research.rebuild_waiting INPUT > all-hours.csv
+cmp all-hours.csv research/data/waiting.csv
+```
+
+The first panel fills gaps in an earlier primary-election sample. Require binary Yes/No contracts in the listed events, creation before midnight UTC on the local date and a matching catalogue end date. For the challenge and Swiss reference, take up to 32 binary contracts per listed event by ascending numeric ID, created before the chosen hour. Keep placeholders and topics without usable quotes. All 986 IDs are distinct. The event lists were fixed before these comparisons, with prior knowledge from other election studies. The 8 August catalogue may omit delisted contracts or changes to wording. No volume, winner or subsequent quote is required. The samples overlap in calendar time. Treat the second as a change of elections, with no claim of chronological or random sampling.
+
+### Why these hours?
+
+Scheduled anchors can differ from actual extensions, first news, voting results or settlement. Sources checked 19 December 2026.
+
+| Clock | 2026 local date and time | Evidence and scope |
+|---|---|---|
+| LA | May 16, 20:00 CDT | [Louisiana](https://www.sos.la.gov/elections-voting/voting-on-election-day-faqs) Senate primaries. Exclude [suspended House primaries](https://gov.louisiana.gov/news/5093). |
+| OK | June 16, 19:00 CDT | [Oklahoma State Election Board](https://oklahoma.gov/elections/newsroom/2026/june/state-election-board-offers-tips-and-reminders-ahead-of-june-16-.html) |
+| GU / VI | August 1, 20:00 ChST / 19:00 AST | [Guam](https://gec.guam.gov/2024-election-dates/) and [US Virgin Islands](https://vivote.gov/wp-content/uploads/2026/07/PW071326_ELECTION_SYSTEMS_OF_THE_VI_PRIMARY_ELECTION_2026_1631297_VIDN_P_G052_V1c.pdf) count as one local date. |
+| TN | August 6, 19:00 CDT | [Tennessee, Central time](https://www.nashville.gov/sites/default/files/2026-06/Sample_Ballot_August_6_2026_State_Fed_Prim_Cty_Gen_Oak_Hill.pdf?ct=1781625299) |
+| HI | August 8, 19:00 HST | [Hawaiʻi ballot deadline](https://elections.hawaii.gov/voter-service-centers-and-%20places-of-deposit/) |
+| NJ | April 16, 20:00 EDT | [New Jersey CD 11](https://www.nj.gov/state/elections/assets/pdf/chrons/2026-chron-special-general-election.pdf), [hours](https://www.nj.gov/state/elections/vote-faq.shtml) |
+| VA | April 21, 19:00 EDT | [Virginia amendment](https://www.elections.virginia.gov/election-law/proposed-amendment-for-april-2026-special-election/), [hours](https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-603/). Separate legal resolution risk. |
+| ES | May 17, 20:00 CEST | [Andalusia](https://www.juntadeandalucia.es/boja/2026/505/1), [Article 84](https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672) |
+| ET | June 1, 18:00 EAT | Ethiopia, [election commission records](https://nebe.org.et/am/news-archive) and [ordinary hours, Article 49](https://nebe.org.et/sites/default/files/Ethiopian-Electoral-Proclamtion-No-1162.pdf) |
+| CA1 | June 2, 20:00 PDT | [California CD 1](https://www.sos.ca.gov/elections/prior-elections/special-elections/2026-cd1), [hours](https://www.sos.ca.gov/elections/frequently-asked-questions). The winner contract may outlast this vote. |
+| KR | June 3, 18:00 KST | [Korean NEC](https://www.nec.go.kr/site/nec/ex/bbs/View.do?cbIdx=1084&bcIdx=294445), [schedule](https://www.nec.go.kr/common/board/Download.do?bcIdx=294445&cbIdx=1084&streFileNm=b7498932-8ad9-487c-ac6d-37b420175dc0.pdf). Fifteen local chief executive races outside Seoul. |
+| CH | June 14, 12:00 CEST | [Swiss proposals](https://www.admin.ch/fr/votation-populaire-du-14-juin-2026). [Geneva close](https://www.ge.ch/votations/20260614/doc/Brochure-FALC.pdf) and [publication restriction, Article 5](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1978/712_712_712/20220701/fr/pdf-a/fedlex-data-admin-ch-eli-cc-1978-712_712_712-20220701-fr-pdf-a.pdf). Reference only. |
+| SK | July 4, 22:00 CEST | [Slovak referendum](https://static.slov-lex.sk/static/SK/ZZ/2026/60/20260421.html), [Section 20](https://static.slov-lex.sk/static/SK/ZZ/2014/180/20260601.html) |
+| PE | July 13, 19:00 ADT | [Prince Edward Island, District 16](https://www.electionspei.ca/sites/test.electionspei.ca/files/District16ByElection_0.pdf), [hours](https://www.electionspei.ca/provincial-election-by-elections/voter-information) |
+| UKN | July 16, 22:00 BST | [Norfolk commissioner](https://www.norfolk-pcc.gov.uk/key-information/pcc-elections/), [local calendar](https://www.breckland.gov.uk/article/25545/Elections-2026), [poll hours](https://www.gov.uk/how-to-vote/voting-in-person) |
+| MB | July 21, 20:00 CDT | [Manitoba, The Pas–Kameesak](https://www.electionsmanitoba.ca/downloads/NewsReleases/NR06_Election_Day_ThePasKameesak_EN.pdf) |
+| GA | July 28, 19:00 EDT | [Georgia CD 13](https://sos.ga.gov/news/call-special-election-congressional-district-13), [hours](https://georgia.gov/vote-in-person-election-day). Another potential runoff. |
+
+### Reconstructing the decision
+
+Begin each hour empty. Filter both clocks before each query and work back by source millisecond. Require complementary Yes and No changes with matching transformed top prices. Discard ambiguous groups. Never carry size through a reset or a change away from that price. A quantity must have a consistent, positive update on both tokens at the same millisecond. Repeated updates do not add size. The earlier offer for the jump test needs only a price. The replay makes no claim about the queue, partial execution, deeper levels, impact or order acceptance.
+
+Each nonempty cell has a sample, local date, clock, check, group and policy. Missing cells have no eligible starts. Use `waiting_hours.csv` to keep empty clocks. `attempts` counts delayed submissions. Subtract `both`, `now_only` and `later_only` from starts to recover neither. `cheaper` counts strictly cheaper delayed arrivals among common purchases. `common_price` sums five times the immediate minus delayed price in dollars. `common_curve` uses the same difference in p(1−p). `missed` and `extra` measure improvements from the initial offer for immediate-only and delayed-only arrivals. Write C, M, E for each price component plus the fee coefficient times its curve. With net edge e in **dollars per share**, the total waiting advantage in five-share equivalents is
+
+`C − M + E + 5e × (later_only − now_only)`.
+
+The valuation is fixed within a replay. Changing the fee with fixed e resets that valuation across runs. The CLI shows an algebraic tie when waiting sacrifices volume. It can lie outside the feasible range. The separate intentions need not be jointly fundable or consistent with a single valuation of both sides.
+
+| Check | Change to the one-second, five-share base |
+|---|---|
+| `new` / `recent` | Require a size timestamp strictly after the attempt / cut both ages to five seconds. |
+| `both` / `first` | Require positive opposite size too / take the first eligible start per contract and direction before grouping. |
+| `instant` / `slow` | Check arrival at zero / five seconds. |
+| `limit` | Keep one-second eligibility but charge the submitted limit to both policies. |
+| `dollar` | Require at least $1 at the limit for initial and delayed submissions. |
+| `depth20` / `depth100` | Require 20 / 100 displayed shares at each check, still report per five shares. |
+
+The reconstruction uses $0.0001 price units and millionths of a share. The fee and size checks are scenarios. See the current [fee formula](https://docs.polymarket.com/trading/fees), [book minimum in shares](https://docs.polymarket.com/trading/place-orders) and [catalogue minimum in USDC](https://docs.polymarket.com/market-data/market-details). The catalogue shows `order_min_size = 5` for all 986 contracts. That snapshot cannot establish the constraints on a particular historical order. A $5 notional floor would exclude every five-share start in this band.
