@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="534" viewBox="0 0 936 534" role="img" aria-labelledby="heading summary">
+  <title id="heading">One set of votes. Opposite sides of the book.</title>
+  <desc id="summary">Farrer, 9 May 2026 at 09:09:49 UTC. The estimated chance of a YES payout rises with the assumed standard deviation of the remaining vote share. A 5-point width gives 0.278 percent and favors NO. A 10-point width gives 8.287 percent and favors YES. The price rule abstains between widths of about 6.20 and 9.43 points. Derived from Australian Electoral Commission, PMXT and Polyflux Research. CC BY 4.0.</desc>
+  <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="936" height="534" rx="8" fill="#fff"/>
+  <text x="23" y="36" font-size="24" font-weight="700" fill="#172d41" text-anchor="start">Farrer   /   Same count, opposite trades</text>
+  <text x="912" y="34" font-size="16" font-weight="400" fill="#455c6d" text-anchor="end">9 May 2026   ·   09:09:49 UTC</text>
+  <text x="68" y="76" font-size="17" font-weight="700" fill="#172d41" text-anchor="start">Chance of a YES payout</text>
+  <text x="911" y="76" font-size="16" font-weight="700" fill="#455c6d" text-anchor="end">Price rule</text>
+  <rect x="68" y="383.284" width="680" height="31.7156" fill="#fae6df"/>
+  <rect x="68" y="237.84" width="680" height="145.444" fill="#f1f5f8"/>
+  <rect x="68" y="90" width="680" height="147.84" fill="#e0f3ee"/>
+  <line x1="68" y1="415" x2="748" y2="415" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="420" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">0%</text>
+  <line x1="68" y1="365" x2="748" y2="365" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="370" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">2%</text>
+  <line x1="68" y1="315" x2="748" y2="315" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="320" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">4%</text>
+  <line x1="68" y1="265" x2="748" y2="265" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="270" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">6%</text>
+  <line x1="68" y1="215" x2="748" y2="215" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="220" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">8%</text>
+  <line x1="68" y1="165" x2="748" y2="165" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="170" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">10%</text>
+  <line x1="68" y1="115" x2="748" y2="115" stroke="#d1dce3" stroke-width="1"/>
+  <text x="56" y="120" font-size="15" font-weight="400" fill="#455c6d" text-anchor="end">12%</text>
+  <line x1="68" y1="415" x2="68" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="68" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">2</text>
+  <line x1="136" y1="415" x2="136" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="136" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">3</text>
+  <line x1="204" y1="415" x2="204" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="204" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">4</text>
+  <line x1="272" y1="415" x2="272" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="272" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">5</text>
+  <line x1="340" y1="415" x2="340" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="340" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">6</text>
+  <line x1="408" y1="415" x2="408" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="408" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">7</text>
+  <line x1="476" y1="415" x2="476" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="476" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">8</text>
+  <line x1="544" y1="415" x2="544" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="544" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">9</text>
+  <line x1="612" y1="415" x2="612" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="612" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">10</text>
+  <line x1="680" y1="415" x2="680" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="680" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">11</text>
+  <line x1="748" y1="415" x2="748" y2="421" stroke="#455c6d" stroke-width="1"/>
+  <text x="748" y="440" font-size="15" font-weight="400" fill="#455c6d" text-anchor="middle">12</text>
+  <line x1="68" y1="383.284" x2="762" y2="383.284" stroke="#923f28" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="911" y="388.284" font-size="15" font-weight="400" fill="#923f28" text-anchor="end">1.269% cut</text>
+  <line x1="68" y1="237.84" x2="762" y2="237.84" stroke="#00695f" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="911" y="242.84" font-size="15" font-weight="400" fill="#00695f" text-anchor="end">7.086% cut</text>
+  <text x="911" y="171" font-size="19" font-weight="700" fill="#00695f" text-anchor="end">Buy YES</text>
+  <text x="911" y="321" font-size="19" font-weight="700" fill="#455c6d" text-anchor="end">Wait</text>
+  <text x="911" y="411.25" font-size="19" font-weight="700" fill="#923f28" text-anchor="end">Buy NO</text>
+  <polyline points="68,415.00 74.8,415.00 81.6,415.00 88.4,415.00 95.2,415.00 102,415.00 108.8,415.00 115.6,415.00 122.4,415.00 129.2,415.00 136,415.00 142.8,414.99 149.6,414.98 156.4,414.97 163.2,414.94 170,414.91 176.8,414.85 183.6,414.78 190.4,414.67 197.2,414.53 204,414.34 210.8,414.10 217.6,413.79 224.4,413.42 231.2,412.96 238,412.41 244.8,411.77 251.6,411.02 258.4,410.15 265.2,409.16 272,408.04 278.8,406.79 285.6,405.39 292.4,403.85 299.2,402.17 306,400.34 312.8,398.35 319.6,396.22 326.4,393.93 333.2,391.49 340,388.90 346.8,386.16 353.6,383.28 360.4,380.25 367.2,377.09 374,373.79 380.8,370.35 387.6,366.79 394.4,363.11 401.2,359.30 408,355.39 414.8,351.36 421.6,347.23 428.4,343.00 435.2,338.68 442,334.27 448.8,329.77 455.6,325.19 462.4,320.55 469.2,315.83 476,311.04 482.8,306.20 489.6,301.30 496.4,296.34 503.2,291.35 510,286.30 516.8,281.22 523.6,276.10 530.4,270.95 537.2,265.78 544,260.57 550.8,255.35 557.6,250.11 564.4,244.85 571.2,239.58 578,234.29 584.8,229.00 591.6,223.71 598.4,218.41 605.2,213.12 612,207.82 618.8,202.53 625.6,197.24 632.4,191.96 639.2,186.69 646,181.43 652.8,176.18 659.6,170.94 666.4,165.72 673.2,160.51 680,155.33 686.8,150.15 693.6,145.00 700.4,139.87 707.2,134.76 714,129.67 720.8,124.60 727.6,119.55 734.4,114.52 741.2,109.52 748,104.55" fill="none" stroke="#203a67" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="272" y1="369.039" x2="272" y2="402.039" stroke="#923f28" stroke-width="1.5"/>
+  <circle cx="272" cy="408.039" r="6" fill="#923f28" stroke="#fff" stroke-width="2"/>
+  <text x="266" y="359.039" font-size="17" font-weight="700" fill="#923f28" text-anchor="middle">5 pp  →  0.278%</text>
+  <line x1="612" y1="168.819" x2="612" y2="201.819" stroke="#00695f" stroke-width="1.5"/>
+  <circle cx="612" cy="207.819" r="6" fill="#00695f" stroke="#fff" stroke-width="2"/>
+  <text x="606" y="158.819" font-size="17" font-weight="700" fill="#00695f" text-anchor="end">10 pp  →  8.287%</text>
+  <text x="408" y="468" font-size="16" font-weight="700" fill="#172d41" text-anchor="middle">Assumed standard deviation of the remaining vote share (pp)</text>
+  <line x1="24" y1="484" x2="912" y2="484" stroke="#d1dce3" stroke-width="1"/>
+  <text x="24" y="514" font-size="15" font-weight="400" fill="#455c6d" text-anchor="start">YES ask 4.9¢   ·   NO ask 96.6¢   ·   Cost stress plus a 2¢ hurdle</text>
+  <text x="912" y="514" font-size="14" font-weight="400" fill="#455c6d" text-anchor="end">AEC   /   PMXT   /   Polyflux   ·   CC BY 4.0</text>
+</svg>

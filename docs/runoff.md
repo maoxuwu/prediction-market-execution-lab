@@ -115,3 +115,5 @@ There is no recycling through redemption, sale or merging. The archived recorder
 **What would change the conclusion?** On a new election day, record independently timestamped releases and contemporaneous book receipts. Compare the same choice with and without each release, then replay the complete paths. Count trades gained and displaced, missing arrivals, and losses when the second leg never arrives. A signal needs to improve the decisions that carry money.
 
 [Another election, another decision](referendum.md) · Would a resting bid have competed with a later sweep in Italy?
+
+[Farrer by-election](farrer.md) · Did better predictions for individual polling places change a single order?

@@ -434,3 +434,33 @@ For each `ondata` entry in [the manifest](italy_sources.json), get `data/2026032
 python3 -m research.rebuild_italy INPUT > rebuilt-italy.json
 cmp rebuilt-italy.json research/data/italy.json
 ```
+
+## Farrer by-election
+
+[Case study](../../docs/farrer.md) · [47 decision states](farrer.json) · [Standard library replay](../farrer.py) · [Optional archive rebuild](../rebuild_farrer.py)
+
+**Attribution and changes.** The derived Farrer panel and chart are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the sources, retain the licence link and identify any further changes. No endorsement is implied.
+
+- Australian Electoral Commission (AEC), © Commonwealth of Australia 2017. [Results archive](https://results.aec.gov.au/) · [Copyright and licence](https://www.aec.gov.au/footer/copyright.htm) · [Service plan, pp. 11–12](https://www.aec.gov.au/Elections/supplementary_by_elections/2026-farrer/files/farrer-service-plan.pdf#page=12). Adapted AEC counts into share estimates, forecast errors and release times. No maps, logos or third-party works.
+- [PMXT](https://archive.pmxt.dev/) via PendulumFlow’s [V2 mirror, 9 May](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/tree/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/05/09) and [fixed file index](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/pmxt/v2/FILE_INDEX.tsv). The [prefix licence](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/LICENSE.txt) credits PMXT under CC BY 4.0. Only `pmxt/v2/` is used. [Two clocks and schema](https://archive.pendulumflow.com/formats/v2). Paired price and size changes were reduced to cutoff observations.
+- Polyflux Research (2026), [market catalogue](https://doi.org/10.57967/hf/11293), [fixed version](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1), CC BY 4.0 for the compilation. Matched ballot positions 2 and 8 to [winner markets](https://polymarket.com/event/farrer-by-election-winner) 1389568 and 1389572 respectively. Use the lower market ID of the first unrestricted pair. The offline rebuild pins this mapping and the two asset fingerprints. The historical catalogue cannot certify that the question never changed.
+
+**Counting protocol.** Start with the last pre-close edition. Treat `Created` as local AEST (UTC+10). Stop at the first non-ordinary votes. At the previous eligible edition, forecast each point with a first preference count but no two-candidate count. Score each point at its first positive two-candidate count. In the separate group task, lock the first available forecast of *all* pending places, weighted by their first counts. Evaluate it once on the next newly reporting group, including unexpected places. Never substitute the actual list in the forecast. Media editions can lag internal updates. Their order establishes what this particular series contained, without proving a speed advantage.
+
+The remaining volume estimate uses known first counts at pending places plus a scaled historical volume for unseen places and votes outside the listed places. Scale by the current to historical first-count ratio at reporting places, adding 10,000 votes to both sides and bounding the ratio to 0.50–1.25. These are modeling choices. No final counts enter forecasts.
+
+**Panel layout.** Errors and shares are fractions.
+
+- `named` and `batches` store one row per scored release. Columns are number of scoring units, realized votes, simple MAE, local MAE and, for named places, split MAE. The group is one unit in `batches`. Each stored error already weights places by realized votes within that release.
+- `decisions` contains edition number, decision seconds since 08:00 UTC (generation plus 60 seconds), running share, estimated remaining share, required remaining share, estimated counted fraction, decision quote and quote one second later. `final_share` is only a scoring label.
+- A quote contains YES and NO asks in mills, source age in milliseconds and two optional size observations, YES then NO. Size means [complete five-share lots capped at 47, source age in milliseconds]. Null denotes missing evidence. A recorded zero is less than one lot. The same latest source millisecond must give compatible quotes on both assets. Treat size changes as absolute. At a given price the latest uncontradicted quantity and timestamp must agree with the complementary side. Both times precede the cut and the oldest source time allowed is 60 seconds earlier. Source and recorder time do not measure a trader’s own latency.
+
+**Optional rebuild with your own permitted copies.** The standard example needs no downloads. For the reconstruction use Python 3.12 and PyArrow 21. Put the following files, without subfolders, in one dedicated `INPUT` directory.
+
+1. From the AEC tally room’s Media feed archive, host `mediafeedarchive.aec.gov.au`, folder `/31633/Detailed/Verbose/`, take `aec-mediafeed-Detailed-Verbose-31633-YYYYMMDDhhmmss.zip` from `20260509175948` through `20260509235951` inclusive (241 editions), and `20260603090110` for the final share. The code checks the SHA-256 of the concatenated raw SHA-256 digests in edition order, and the terminal file separately.
+2. From the V2 mirror, take `polymarket_orderbook_2026-05-09T09.parquet` and `polymarket_orderbook_2026-05-09T10.parquet`. These hours cover every decision, the 60-second lookback and the arrival checks. The code verifies both complete digests and reads the row groups containing the pair. It only reconstructs the quote test.
+
+```sh
+python3 -m research.rebuild_farrer INPUT > rebuilt-farrer.json
+cmp rebuilt-farrer.json research/data/farrer.json
+```
