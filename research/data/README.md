@@ -610,3 +610,18 @@ The valuation is fixed within a replay. Changing the fee with fixed e resets tha
 | `depth20` / `depth100` | Require 20 / 100 displayed shares at each check, still report per five shares. |
 
 The reconstruction uses $0.0001 price units and millionths of a share. The fee and size checks are scenarios. See the current [fee formula](https://docs.polymarket.com/trading/fees), [book minimum in shares](https://docs.polymarket.com/trading/place-orders) and [catalogue minimum in USDC](https://docs.polymarket.com/market-data/market-details). The catalogue shows `order_min_size = 5` for all 986 contracts. That snapshot cannot establish the constraints on a particular historical order. A $5 notional floor would exclude every five-share start in this band.
+
+### Offers without a verified quantity
+
+[This companion check](../../docs/waiting.md#what-if-the-price-is-visible-but-size-is-unknown) starts at the same scheduled times. Each row in [waiting_size.csv](waiting_size.csv) retains one hour, including hours with no qualifying offers. In the 5–90¢ band, `ready`, `short` and `unknown` are disjoint. The first two require positive size evidence at or above five shares and below five shares respectively. No quantity proof puts an offer in `unknown`. Zero-size updates clear evidence.
+
+From `unknown`, try once at the first verified five-share offer within the initial ceiling at seconds 1 through 55. `tries` counts attempts, `shown` checks the submitted limit and quantity a second later, `new` also requires a later size timestamp, and `slow` repeats the arrival check at five seconds using the same trigger. The `discount_` and `wider_` pairs rerun the search with a ceiling 2¢ lower or 1¢ higher. A trigger can change when the ceiling changes. Neither a trigger nor an arrival establishes execution. Use the same files, versions and attribution as above.
+
+```sh
+python3 -m research.waiting_size
+python3 -m research.waiting_size --by-hour
+python3 -m research.rebuild_waiting INPUT --clock KR --size > korea-size.csv
+awk -F, 'NR == 1 || $3 == "KR"' research/data/waiting_size.csv | cmp - korea-size.csv
+python3 -m research.rebuild_waiting INPUT --size > all-sizes.csv
+cmp all-sizes.csv research/data/waiting_size.csv
+```

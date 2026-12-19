@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from research import waiting_size
 from research.rebuild_farrer import digest
 from research.waiting import CHECKS, DATA, HEADER, total
 from research.waiting_book import Book, Update, bucket, experiment
@@ -162,6 +163,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--clock", help="single code in waiting_hours.csv")
+    parser.add_argument("--size", action="store_true", help="follow offers with unverified size")
     args = parser.parse_args()
     with INDEX.open(newline="", encoding="utf-8") as f:
         hours = [r for r in csv.DictReader(f) if not args.clock or r["clock"] == args.clock]
@@ -169,10 +171,20 @@ def main():
         parser.error("missing or duplicate clock")
     events = catalog(args.folder / "markets_full.parquet", hours)
     cells = {}
+    if args.size:
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(waiting_size.HEADER)
     for row in hours:
         path = args.folder / f"polymarket_orderbook_{row['utc']}.parquet"
-        cells.update(survey(read_hour(path, events, row), row))
-    write(cells, sys.stdout)
+        rows = read_hour(path, events, row)
+        if args.size:
+            counts = waiting_size.count_hour(rows)
+            writer.writerow([row["sample"], row["date"], row["clock"],
+                             *(counts[k] for k in waiting_size.COUNTS)])
+        else:
+            cells.update(survey(rows, row))
+    if not args.size:
+        write(cells, sys.stdout)
 
 
 if __name__ == "__main__":
