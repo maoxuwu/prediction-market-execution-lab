@@ -66,3 +66,5 @@ p × λ / (1 − p + p × λ).
 Under the regional estimate, λ of **1.183** consumes the cushion above 2¢. A full fill only needs to be about 18% more likely in losing scenarios to invalidate this order under the stated rule. At **5.266**, expected profit given a full fill reaches zero. These are thresholds. A single sweep cannot tell us λ. Partial fills would also require conditioning on size.
 
 The next test needs preselected elections, both outcomes, the bids that received no flow, and receipt and order records that can separate a missed opportunity from an adverse fill. This example supports a narrower conclusion. Finer pricing can matter, and an apparent advantage over the midpoint can survive without a sophisticated vote model.
+
+[Farrer by-election](farrer.md) · Holding the votes and quotes fixed, a wider error distribution flips the side.
