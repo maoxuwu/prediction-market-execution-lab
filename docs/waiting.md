@@ -11,6 +11,7 @@ python3 -m research.waiting
 python3 -m research.waiting --by-hour
 python3 -m research.waiting --edge 5 --fee .05
 python3 -m research.waiting --check depth100
+python3 -m research.waiting_size
 ```
 
 ## Decide before seeing the next price
@@ -33,6 +34,25 @@ Each attempt uses the offer seen at submission as its limit. One second later, c
 Only **four** primary dates and **two** challenge dates contribute jumps. Ten of the eleven challenge observations come from South Korea. Within that hour the contrast is 3/10 against 16/106. California supplies one jump and no wide control. Switzerland has a different clock and stays separate. These are repeated checks with shared news and possibly the same traders. A pooled fraction has limited evidence behind it.
 
 The target itself moves. A 40¢ offer that jumps to 45¢ can fall to 43¢, count as a success and still cost more than it did 30 seconds ago. This comparison cannot identify a temporary liquidity shock or tell who was informed.
+
+## What if the price is visible but size is unknown?
+
+The 294 eligible checks above all start with evidence of five shares. Another **403** had an offer in range but no verifiable quantity. The archive never confirmed a positive quantity below five at those scheduled checks. A missing quantity could reflect a gap in our evidence even when a large order was available.
+
+For this separate group, keep a ceiling at the original offer. Check every second for up to 55 seconds. At the first offer within the ceiling with five shares visible, try once at that offer. If the original price was 50¢ and the first verified offer is 47¢, an arrival at 49¢ fails. The submitted limit was 47¢.
+
+| Sample | Unknown size | Tried | Still qualified after 1s | Also had a new size observation | Qualified after 5s instead |
+|---|---:|---:|---:|---:|---:|
+| US primaries | 237 | 57 | 52 | 6 | 45 |
+| Other elections | 166 | 69 | 56 | 15 | 55 |
+
+The one-second check has **108** qualifying arrivals. Only **21** have another supporting quantity observation strictly after submission. The original evidence can remain valid for up to 30 seconds. A second observation does not tell us who could have traded those shares.
+
+Require a 2¢ discount as well as size and only 12 and 6 arrivals qualify at one second. Allow a 1¢ higher ceiling and the counts are 53 and 62. South Korea accounts for all six additional cases in the second sample on net. These are separate one-attempt policies, so a looser ceiling can trigger earlier and miss a later opportunity.
+
+For a buyer who knows the size, waiting risks losing a purchase. For a buyer who only sees a price, the first question is whether any purchase can be supported by the record. There is no verified immediate cost in this group against which to measure savings.
+
+[Counts by hour](../research/data/waiting_size.csv) · [Decision rule](../research/waiting_size.py) · [Boundary tests](../tests/test_waiting_size.py)
 
 ## Put a price on missing the trade
 
