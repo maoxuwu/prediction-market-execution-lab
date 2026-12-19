@@ -117,3 +117,5 @@ There is no recycling through redemption, sale or merging. The archived recorder
 [Another election, another decision](referendum.md) · Would a resting bid have competed with a later sweep in Italy?
 
 [Farrer by-election](farrer.md) · Did better predictions for individual polling places change a single order?
+
+[Seoul turnout](seoul.md) · Would one new reading have changed the side?

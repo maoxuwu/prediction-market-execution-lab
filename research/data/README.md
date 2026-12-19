@@ -464,3 +464,85 @@ The remaining volume estimate uses known first counts at pending places plus a s
 python3 -m research.rebuild_farrer INPUT > rebuilt-farrer.json
 cmp rebuilt-farrer.json research/data/farrer.json
 ```
+
+## Seoul turnout
+
+[Case study](../../docs/seoul.md) · [Regional panel](seoul.csv) · [Replay](../seoul.py) · [Tally rebuild](../rebuild_seoul.py) · [Book audit](../rebuild_seoul_book.py)
+
+The panel, derived quote observations and figure are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the sources below, keep the licence link and indicate further changes. The articles are linked for factual verification. The licence does not cover their text or the exchange's contract wording. No endorsement is implied.
+
+### Which figures were available?
+
+All times in this section are Korea Standard Time, UTC+9. This is a retrospective sensitivity check. The market and result were known when the examples and bounds were chosen. The sources cannot establish when a specific trader received the news or the quotes.
+
+| Election | Advance day one at 17:00 | Final used with this reading |
+|---|---|---|
+| 2014 | [3.82%](https://www.headlinejeju.co.kr/news/articleView.html?idxno=211435) | [58.6%](https://mediahub.seoul.go.kr/archives/2004067) |
+| 2018 | [6.99%](https://www.yna.co.kr/view/AKR20180608142300001) | [59.9%](https://mediahub.seoul.go.kr/archives/2004067) |
+| 2022 | [9.02%](https://www.segye.com/newsView/20220527516819) | [53.2%](https://www.seoul.co.kr/news/politics/local1/2022/06/01/20220601500143) |
+| 2026 | [9.93%](https://www.yna.co.kr/view/AKR20260529143500001) | Scoring only, from the final tally |
+
+The 2014 early value has a single source here. Using a conflicting [58.3% final](https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001999859) drops the three-point estimate to 36.79%, below the hurdle. The city summary and election counts support 58.6%. Substituting the three more precise historical final rates reconstructed from the files below gives 37.43%. The [sensitivity test](../../tests/test_seoul.py) keeps the earlier readings fixed.
+
+* **29 May 2026.** [GDELT's 09:45 UTC translation file](https://data.gdeltproject.org/gdeltv2/20260529094500.translation.gkg.csv.zip), one-based line 2818, identifies the first day, 17:00 and Seoul 9.93. The unit on the city figure is implied by context. See also [Newsis](https://nwww.newsis.com/view/NISX20260529_0003649662). Use 10:00 UTC, the later edge of the 15-minute interval, plus 60 seconds. This proxy can be stale even at the start of the replay.
+* **3 June 2026.** Chinese Wikipedia contributors, [revision 92931296](https://zh.wikipedia.org/wiki/Special:PermanentLink/92931296), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Check page 9431978 in the [Wikimedia history archive](https://dumps.wikimedia.org/other/mediawiki_content_history/zhwiki/2026-12-01/xml/7z/zhwiki-2026-12-01-p9317557p9441987.xml.7z). Revision 92931230 lacks the value. The 12:03:37 revision pairs Seoul 23.84% with national 23.51% in the advance table. Revision 92931310 retains both. Use only the two-day Seoul figure after 60 or 300 seconds. This dated secondary record cannot establish a May release time. The two cutoffs are alternatives for the same signal.
+
+### Finding both price switches
+
+For each set of May projections, two lie inside the band and one lies below. Let the four positive distances from the two interior projections to the two boundaries be d, the distance from the lower projection to 60 be b, and φ be the standard normal density. Up to a common positive factor the derivative of the band probability at width s is
+
+`b φ(b/s) − (b+5) φ((b+5)/s) − Σ d φ(d/s)`.
+
+Here every d is at most b and their sum exceeds b. Hence the derivative is negative. Bisection finds one crossing per price threshold. This argument is specific to these projections. Using full precision, the extra YES purchase occurs on the interval from the old YES crossing (inclusive) to the new one (exclusive). The change from NO to waiting excludes the old NO crossing and includes the new one.
+
+### Geography and scoring
+
+National Election Commission of Korea, via the public data portal. [2014](https://www.data.go.kr/data/15048207/fileData.do) · [2018](https://www.data.go.kr/data/15048208/fileData.do) · [2022](https://www.data.go.kr/data/15101509/fileData.do) · [2026](https://www.data.go.kr/data/15162288/fileData.do). The four file pages list unrestricted use. Versions and source checks were reviewed on 19 December 2026 UTC. Only regional ratios are included.
+
+For each mayoral or provincial governor contest sum eligible voters over disjoint categories, excluding subtotal rows. `advance_pct` uses the in-area and out-of-area advance allocations. `final_pct` uses votes cast including invalid ballots. Both are percentages of the electorate. Real-time announcements can use different revisions or definitions. The two-day historical forecasts use file ratios rounded to eight decimal places. The 2026 Seoul decision uses the dated 23.84%, never the later file precision. Regional scores substitute final-file advance allocations for missing contemporary releases. They test transfer across elections and do not establish local trading opportunities.
+
+Use `original` boundaries for 2018 and 2022. In the 2026 comparison pool the older Jeonnam and Gwangju counts before division to match the joint constituency in the 2026 file. Reassign Gunwi from North Gyeongsang to Daegu following the [2023 change](https://law.go.kr/lsInfoP.do?lsiSeq=247229&viewCls=lsRvsDocInfoR). These three replacements per historical year are `aligned`. All other regions retain their original ratios. The panel contains 67 original and nine realigned rows. Never sum across both sets.
+
+For May, `regional_floor` uses only 2022 forecasts of non-Seoul turnout. In each region square the positive part of each of the two most favorable forecast errors, sum and divide by four. One factor of two averages the donors and the other leaves the 2018 loss at zero. Take the square root of the mean over regions. With only the 6% minimum in 2022 and the earlier two-day caps, the floor is 3.839 points. Dropping Gwangju weakens it to 3.015, which no longer rules out the narrow switch. Adding the 2018 first-day ceiling restores the bound in the article.
+
+For June, use **one error per region** from the mean forecast at the two-day stage. Average squares over non-Seoul regions within each old date, then take the square root of the equally weighted 2018 and 2022 mean squares. Applying this width to one center avoids injecting the between-scenario variation a second time. Each annual comparison shares a common voting environment. The effective number of election dates is very small.
+
+### What reweighting can fix
+
+Count scenarios in five bands split at 50%, 55%, 60% and 65%, assigning ties to the upper band. The multiclass Brier score is the sum of squared errors over all bands. A distribution missing the truth and using `k` bands scores at least `1 + 1/k`. The missed band costs one, and equal mass on the remaining support minimizes its squared norm. Allow a perfect forecast everywhere else.
+
+In 2022 twelve misses had one occupied band and four had two. In 2026 seven misses had two. Even these favorable annual floors, 1.875 and 0.700, average **1.2875**. A frozen distribution counting each region's earlier final rates directly scored **1.2133**. A one-donor 2018 check, reported separately, favored the update.
+
+Giving every band positive mass changes the problem. Mix weight `w` on the forecast with `1−w` on an equal five-way distribution. The Brier score changes from 0.8 by `2w(0.2 − mean probability on truth) + w² mean squared distance from uniform`. Equal date weights give `w/9 + 71w²/144`, positive for every `0 < w ≤ 1`. On 2026 alone weights below 4/7 and above zero help. These are retrospective diagnostics. Equal mass on unequal bands is just a baseline.
+
+### Market and quote evidence
+
+- Polyflux Research (2026), [catalogue](https://doi.org/10.57967/hf/11293), [fixed version](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1), CC BY 4.0 for the compilation. Matched the five [Seoul markets](https://polymarket.com/event/2026-seoul-mayoral-election-turnout), IDs 2358040–2358044, to ordered bands. Only the fourth pair, 2358043, enters the price example. Assume ordinary resolution and a dollar payout. Catalogue outcomes agree with the tally. A later catalogue cannot prove unchanged terms or continuous order acceptance.
+- [PMXT](https://archive.pmxt.dev/) via PendulumFlow's V2 mirror for [29 May](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/tree/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/05/29) and [3 June](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/tree/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/06/03). Only the `pmxt/v2/` prefix under the [CC BY 4.0 licence](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/LICENSE.txt). [V2 schema](https://archive.pendulumflow.com/formats/v2) · [fixed file index](https://huggingface.co/datasets/phobia76/polymarket-l2-orderbook-archive/blob/15d37b9e29886b5168061326f7442134dcf09c98/pmxt/v2/FILE_INDEX.tsv). Reduced book messages to seven spot checks and four intervals of qualifying YES offers. No raw messages are distributed.
+
+Require source and recorded receipt times strictly before each cutoff. Measure age from source time. In May replay both assets from the 18:56:02.020 image across the UTC hour boundary, check changes against displayed prices and verify mirrored depth. For June only the last 60 seconds of price changes enter the top-of-book comparison. Require consistent complementary prices and matching size evidence on the mirrored side. Missing size remains unknown. None of these checks proves continuity or priority.
+
+Check at decision and one second later. The limit is the decision offer. For the initial strict comparison require a full image with subsequent updates, fresh prices and evidence of five shares on both sides, all price and relevant size ages at most 30 seconds. The relaxed comparison allows top quotes and checks capacity only on the chosen side. At 12:08:37 NO was 63¢, then 61¢ at arrival. Conditional net on five shares would be −$3.09758 or +$1.90242. Do not add it to the earlier June example. The fee formula is a stress assumption. [Fee documentation](https://docs.polymarket.com/trading/fees) and the [changelog](https://docs.polymarket.com/changelog) cannot establish the fee for these historical orders. The 2¢ buffer is excluded from costs.
+
+The four-minute extension holds both May estimates fixed. Every integer second from 19:01:00 through 19:04:59 is a possible decision. Also check 19:05:00 for the last arrival. Ranges in `MAY_RUNS` exclude the right endpoint. The NO side fails the relaxed quantity check throughout. A failed attempt ends the path. At a 32¢ ask, the lowest eligible price, YES must exceed 34.8704%. Applying the same crossing calculation gives 3.083737 and 3.382072 points. Only the interval between these cutoffs, including the first and excluding the second, has an updated purchase without a corresponding purchase on the old reading. All eligible first attempts in this comparison still have capacity evidence one second later. Both forecasts get the same observation schedule. Neither pays for information or for waiting.
+
+### The cost of waiting
+
+Consider the two observed prices as a hypothetical choice. Use the same probability p for both policies. The two costs per share are 0.348976 now and 0.328704 later. A certain immediate purchase earns p − 0.348976 in expectation. Under independence, waiting earns g × (p − 0.328704) where g is the expected fraction of the five shares bought later. With p = 0.374232085, the break-even fraction is **0.554736**. At the historical 5.38-point width both trades have negative expected profit.
+
+Dependence matters. Let X be the fraction bought later and Y the zero-or-one payoff. Then max(0, p + g − 1) ≤ E[XY] ≤ min(p, g), since 0 ≤ X,Y ≤ 1. Subtract g × 0.328704 from these bounds. Waiting beats a certain immediate purchase for every joint distribution only above g = 0.969802, rounded. At g = 0.60, a drop of just 0.344 percentage points in the chance of winning conditional on a full fill would reverse the comparison in the all-or-none example. Those are stress scenarios with the benefit of hindsight about the possible prices.
+
+### Optional offline rebuild
+
+The example itself uses the Python standard library. To regenerate the CSV, put each unmodified government file in `INPUT` named solely by its numeric page ID, for example `15048207`. Keep the original bytes even when removing the extension.
+
+```sh
+python3 -m research.rebuild_seoul INPUT > rebuilt-seoul.csv
+cmp rebuilt-seoul.csv research/data/seoul.csv
+```
+
+To verify quotes separately, use PyArrow 21 and the three V2 Parquet files named `polymarket_orderbook_2026-<hour>.parquet` with `05-29T09`, `05-29T10` and `06-03T03` in UTC. Their SHA-256 values are pinned to the index. The verifier checks whole local files and reads zero-based row groups 49, 50 and 51 respectively. The underlying audit accessed selected column ranges and footers. It did not download the full three files.
+
+```sh
+python3 -m research.rebuild_seoul_book INPUT
+```

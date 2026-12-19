@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="442" viewBox="0 0 952 442" role="img" aria-labelledby="title desc">
+  <title id="title">When does the new turnout reading change the price decision?</title>
+  <desc id="desc">Seoul, 29 May 2026. Holding 34¢ YES and 74¢ NO offers fixed, substituting 9.93% for 9.02% changes wait to YES near a three-point width and NO to wait near 6.5. At a width of 5.38 both wait. Sizes are checked separately.</desc>
+  <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect x="0" y="0" width="952" height="442" fill="#ffffff"/>
+  <text x="28" y="35" font-size="21" fill="#152f43" text-anchor="start" font-weight="700">Seoul turnout   /   60% to under 65%</text>
+  <text x="924" y="34" font-size="16" fill="#415b70" text-anchor="end" font-weight="400">29 May 2026   ·   19:01 KST</text>
+  <text x="28" y="64" font-size="16" fill="#415b70" text-anchor="start" font-weight="400">Price decision before checking size</text>
+  <text x="924" y="64" font-size="16" fill="#415b70" text-anchor="end" font-weight="400">YES offered at 34¢    ·    NO at 74¢</text>
+  <line x1="28" y1="82" x2="924" y2="82" stroke="#d3dfe6" stroke-width="1"/>
+  <text x="28" y="151" font-size="18" fill="#152f43" text-anchor="start" font-weight="700">Repeat 2022</text>
+  <text x="28" y="173" font-size="17" fill="#415b70" text-anchor="start" font-weight="400">9.02%</text>
+  <rect x="190" y="130" width="251.67878" height="54" fill="#09695f"/>
+  <text x="315.83939" y="164" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">YES</text>
+  <rect x="441.67878" y="130" width="334.16545" height="54" fill="#e6edf1"/>
+  <text x="579.48" y="164" font-size="19" fill="#152f43" text-anchor="middle" font-weight="700">Wait</text>
+  <rect x="775.84422" y="130" width="142.15578" height="54" fill="#34537b"/>
+  <text x="846.92211" y="164" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">NO</text>
+  <text x="28" y="223" font-size="18" fill="#152f43" text-anchor="start" font-weight="700">New reading</text>
+  <text x="28" y="245" font-size="17" fill="#415b70" text-anchor="start" font-weight="400">9.93%</text>
+  <rect x="190" y="202" width="279.65859" height="54" fill="#09695f"/>
+  <text x="329.8293" y="236" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">YES</text>
+  <rect x="469.65859" y="202" width="332.13937" height="54" fill="#e6edf1"/>
+  <text x="579.48" y="236" font-size="19" fill="#152f43" text-anchor="middle" font-weight="700">Wait</text>
+  <rect x="801.79796" y="202" width="116.20204" height="54" fill="#34537b"/>
+  <text x="859.89898" y="236" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">NO</text>
+  <rect x="441.67878" y="126" width="27.97981" height="134" fill="none" stroke="#e48127" stroke-width="2.7" rx="3"/>
+  <text x="455.66869" y="112" font-size="17" fill="#9e470d" text-anchor="middle" font-weight="700">Wait to YES</text>
+  <rect x="775.84422" y="126" width="25.95373" height="134" fill="none" stroke="#e48127" stroke-width="2.7" rx="3"/>
+  <text x="788.82109" y="112" font-size="17" fill="#9e470d" text-anchor="middle" font-weight="700">NO to wait</text>
+  <text x="679.49152" y="112" font-size="16" fill="#415b70" text-anchor="middle" font-weight="700">5.38 pp</text>
+  <line x1="679.49152" y1="119" x2="679.49152" y2="267" stroke="#152f43" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="679.49152" cy="157" r="5" fill="#152f43" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="679.49152" cy="229" r="5" fill="#152f43" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="190" y1="268" x2="190" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="190" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">0</text>
+  <line x1="281" y1="268" x2="281" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="281" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">1</text>
+  <line x1="372" y1="268" x2="372" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="372" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">2</text>
+  <line x1="463" y1="268" x2="463" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="463" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">3</text>
+  <line x1="554" y1="268" x2="554" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="554" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">4</text>
+  <line x1="645" y1="268" x2="645" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="645" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">5</text>
+  <line x1="736" y1="268" x2="736" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="736" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">6</text>
+  <line x1="827" y1="268" x2="827" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="827" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">7</text>
+  <line x1="918" y1="268" x2="918" y2="275" stroke="#415b70" stroke-width="1.2"/>
+  <text x="918" y="295" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">8</text>
+  <line x1="190" y1="268" x2="918" y2="268" stroke="#415b70" stroke-width="1"/>
+  <text x="554" y="321" font-size="16" fill="#415b70" text-anchor="middle" font-weight="400">Assumed standard deviation of turnout error (percentage points)</text>
+  <line x1="28" y1="342" x2="924" y2="342" stroke="#d3dfe6" stroke-width="1"/>
+  <text x="28" y="373" font-size="17" fill="#09695f" text-anchor="start" font-weight="700">At 3 points</text>
+  <text x="174" y="373" font-size="17" fill="#152f43" text-anchor="start" font-weight="400">YES clears the hurdle. One second later, its size report is 29.04 seconds old.</text>
+  <text x="28" y="406" font-size="17" fill="#34537b" text-anchor="start" font-weight="700">At 6.5 points</text>
+  <text x="174" y="406" font-size="17" fill="#152f43" text-anchor="start" font-weight="400">The old reading favors NO, but its size report is already 297.98 seconds old.</text>
+</svg>
