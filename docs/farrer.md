@@ -67,3 +67,5 @@ In fact **any fixed YES probability from 0% up to, but excluding, 0.8836%** repr
 A useful next test would estimate the uncertainty in the remaining share on separate elections, freeze it and measure **which orders change** on new dates. This count taught us something about individual places. It did not identify a gain from updating the trade.
 
 [Compare a frozen forecast in Colombia](runoff.md) · [What a resting bid would have faced in Italy](referendum.md)
+
+[Seoul turnout](seoul.md) · What historical evidence would justify paying 34¢?
