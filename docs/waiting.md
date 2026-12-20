@@ -77,4 +77,6 @@ These crossing points describe the pooled histories. A higher edge raises the co
 - **Require more shares.** For 20 shares the primary and challenge retain 11 and 9 jumps. The differences per five shares are +0.48¢ and +3.92¢. For 100 shares just 6 and 3 remain, at −4.92¢ and −12.50¢. Both the initial sample and the later opportunity change.
 - **Require a new size observation after submission.** Neither sample retains a single common purchase. An unchanged display could still be available. Its age matters to the strength of the evidence.
 
+The [first price break study](price-breaks.md) follows the same hours in the opposite direction. After an offer drops, how much of the saving comes from avoiding a purchase, and can a buyer sell the rebound?
+
 There is a deeper assumption behind the price comparison. The asset might be cheaper because new information has reduced its value. A buyer who updates the valuation should recheck it when the offer falls. To measure that effect, hold the candidate, direction and decision clock fixed, then compare a frozen forecast with one using only the new information available at that clock. The [Colombia study](runoff.md) shows why such a control matters.

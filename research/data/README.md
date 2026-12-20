@@ -625,3 +625,24 @@ awk -F, 'NR == 1 || $3 == "KR"' research/data/waiting_size.csv | cmp - korea-siz
 python3 -m research.rebuild_waiting INPUT --size > all-sizes.csv
 cmp all-sizes.csv research/data/waiting_size.csv
 ```
+
+### First price breaks
+
+[Study](../../docs/price-breaks.md) · [Derived panel](price_breaks.csv) · [Rebuild](../rebuild_price_breaks.py)
+
+The panel uses the same [PMXT V2 and Polyflux Research sources, fixed revisions and attribution](#election-offers) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include selecting first signals, calculating quote differences, simulating alternative entry and exit checks and attaching binary price proxies. Retain the attribution and licence and identify further changes. No endorsement is implied.
+
+Use the same input folder and dependencies as [above](#verify-or-rebuild). The reference hour is unnecessary. For a small check, use the catalogue and [Oklahoma hour](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/resolve/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/06/17/polymarket_orderbook_2026-06-17T00.parquet).
+
+```sh
+python3 -m research.rebuild_price_breaks INPUT --clock OK > ok-breaks.csv
+awk -F, 'NR == 1 || $1 == "OK"' research/data/price_breaks.csv | cmp - ok-breaks.csv
+python3 -m research.rebuild_price_breaks INPUT > breaks.csv
+cmp breaks.csv research/data/price_breaks.csv
+```
+
+Keep only the first qualifying second per event, breaking ties by larger excess over cost, lower numerical market ID, then Yes. Each event appears once per delivery assumption. `second` is relative to the UTC hour. `side` is 0 for Yes, 1 for No. `lag` is the delivery delay in seconds. Bid and ask changes from signal to 60 seconds later use $0.0001 units. A blank means no valid mark. `attempted` describes the wait decision. Now always tries.
+
+`now` and `wait` are five-share debits including the scenario fee. Zero means arrival failed the test. The `_update` flags indicate qualifying arrivals whose size evidence has a source timestamp strictly after submission. `sale` is the five-share net receipt from a single exit check for whichever paths entered, zero if unavailable. `endpoint` uses the selected side of a closed [1,0] or [0,1] price pair and stays blank otherwise. It cannot establish a withdrawal or actual settlement. Unknowns span zero through one dollar a share. Bounds here vary each distinct question independently across events and share one outcome between the two policies.
+
+The report sums dollars across intentions. Its date column first averages within each date, then across all 16 dates including those without a trigger. No pooled bankroll is assumed. The five-share example ignores additional order minimums, partial fills, routing and market impact. See [order-size caveats](#reconstructing-the-decision).
