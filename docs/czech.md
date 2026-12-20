@@ -66,6 +66,8 @@ For a stronger check, allow each of the four races to be absent or to have any v
 
 Those choices can contradict each other. That makes the bound conservative. **Even this upper bound is negative**, at −0.007418 across all tests, −0.001217 in 2004–2012 and −0.012587 in 2014–2024. Dropping any one election’s score while leaving its training contribution intact still gives an upper bound below zero. This check covers only the specified gaps. It gives no confidence level.
 
+[How do the same forecasts perform when a false win call costs three times as much as a missed win?](czech-decisions.md)
+
 ## What the archive cannot tell us
 
 The XML files were generated in September 2026 and contain both rounds. Forecasts use only the current first-round lead and earlier elections. The archive cannot prove which version was available before each runoff. The decomposition and four-record stress test followed inspection of the historical errors. This is a retrospective scoring comparison with eleven test dates. It includes no market prices or evidence of a tradable return.
