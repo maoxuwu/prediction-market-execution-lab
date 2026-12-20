@@ -777,3 +777,29 @@ LC_ALL=C python3 -m research.rebuild_retention INPUT_FOLDER | cmp - research/dat
 ```
 
 The source may change. Matching a derived file cannot date the original publication of an individual result.
+
+## Czech Senate runoffs
+
+[Run the comparison](../../docs/czech.md) · [Derived table](czech.csv) · [Local XML reader](../rebuild_czech.py) · [Chart](../../docs/czech.svg)
+
+Statistical data © Český statistický úřad (ČSÚ) 2026. [Official open data](https://volby.gov.cz/opendata/senat_vse/senat_vse_opendata.htm) · [Terms of use](https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The anonymous table and chart are adaptations under CC BY 4.0. Changes include selecting elections, excluding direct wins, deriving two ratios, rounding, flagging exceptions, suppressing a void outcome and aggregating the scores. No endorsement is implied. The adaptations are supplied without warranty.
+
+The [list of elections](https://volby.gov.cz/opendata/senat_vse/sedatumvoleb.xlsx) and the [XML format](https://volby.gov.cz/opendata/senat_vse/se_vysledky.xsd) were checked on 20 December 2026. Use the regular Senate elections every two years from 1996 through 2024, including [November 2004](https://csu.gov.cz/produkty/13-4211-04-2004-uvodni_poznamka_ii_). The reader lists all 15 archive keys and SHA-256 digests. The keys identify files. They can differ from the first day of voting. Every selected XML file was generated on 14 September 2026. It combines both rounds.
+
+**Selection.** Check the district rotation, candidate numbers, votes and district totals. The first election covers 81 districts. Each subsequent one covers 27. Exclude 19 outright wins across 459 contests using [the first-round majority rule](https://csu.gov.cz/legislativa-a-metody-prepoctu-volby-do-senatu). For the remaining 440, keep the same two candidate numbers across rounds. The CSV contains no names, district identifiers, candidate numbers or vote counts.
+
+**Columns.** Within each year, sort by the first-round leader’s share of the top two, `lead`. If the same candidate’s share in the runoff is y, store `threshold = 0.5 + lead − y`. A win means `lead > threshold`. A new share above this threshold also wins after applying the old change in share. The order of all the compared values was verified before and after rounding to six decimal places. Each comparison in the replay uses exact fractions. The file is ASCII with LF endings. SHA-256 is `13db1e50c2a572912e150fd2a16897c024ab26a4d50776f27f44a59e3dd8a730`.
+
+**Exceptions.** The `note` column distinguishes three cases from ordinary races.
+
+- `partial` marks a 1998 district with one unprocessed polling station in each round. Exclude it except in the partial-totals check.
+- `void` retains the lead for a 2016 prediction but withholds the outcome from both training and scoring. The [Supreme Administrative Court announcement](https://www.nssoud.cz/aktualne/tiskove-zpravy/detail/ve-volebnim-obvodu-most-se-budou-opakovat-senatni-volby) covers both rounds in district 4. The rerun does not replace the original record.
+- `disputed` marks three 2006 races. Tables 8 and 14 of the [2006](https://csu.gov.cz/produkty/volby-do-senatu-parlamentu-cr-n-3j5tlypbot), [2012](https://csu.gov.cz/produkty/volby-do-senatu-parlamentu-cr-2012-ilialfdayi), [2018](https://csu.gov.cz/produkty/volby-do-senatu-parlamentu-cr-2018) and [2020](https://csu.gov.cz/produkty/volby-do-senatu-parlamentu-cr-2020) publications agreed with the reconstructed shares in 102 of 105 runoffs. In 2006 the differences were in J32 and J182 of table 8 and J33 of table 14. J182 contained a decimal value in a count column. The district totals in tables 5 and 6 and the adjacent percentages support the XML values, which the main replay uses. These are checks within a single publisher. The tests also remove those races and refit.
+
+**Optional rebuild.** For matching copies already on disk, place each file at `INPUT_FOLDER/YYYYMMDD/vysledky.xml` using the keys in [SOURCES](../rebuild_czech.py). The reader checks each file’s digest before parsing it. It makes no network requests.
+
+```sh
+python3 -m research.rebuild_czech INPUT_FOLDER | cmp - research/data/czech.csv
+```
+
+Two readers checked the source editions during the study. The portable reader above was checked using synthetic XML reconstructed from the exact proportions and coverage flags. A fresh end-to-end run of this reader on the original XML remains unverified. Versions issued after the event cannot establish what was known before each runoff.
