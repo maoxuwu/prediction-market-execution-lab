@@ -7,6 +7,7 @@ A buyer willing to pay the current ask has two reasons to act now. The offer cou
 ```sh
 python3 -m research.timing
 python3 -m research.timing --edge-bp 50
+python3 -m research.timing --history-check
 ```
 
 The default assumes that the buyer values one share 1¢ above the initial ask including fees. Try 50 basis points for half a cent. The experiment takes the desire to buy as given. It cannot tell whether the buyer was right about the election.
@@ -40,6 +41,19 @@ The forecast averages the historical difference in value per share in that group
 
 Average within date first, then across five dates. August 8 contributes zero. Removing any one date still leaves the grouped rule behind Now. With half a cent of assumed edge, it pulls ahead, but removing June 16 reverses that comparison.
 
+## Would one earlier election date change the decision?
+
+At the 1¢ edge, the grouped rule recommended waiting 42 times. **One training date, May 19, accounts for 23 reversals among the 24 Wait decisions we could check.** For each test date, drop one earlier active date at a time from both the group and the pooled estimate. Recompute the choice before looking at the test price. The earliest 18 Wait decisions had only one active date to learn from. Dropping it would just trigger the default, so report them separately.
+
+| Original choice | Starts with at least two earlier dates | Switched at least once | Distinct test date and group combinations that switched |
+|---|---:|---:|---:|
+| Wait | 24 | 24 | 4 of 4 |
+| Now | 102 | 38 | 4 of 15 |
+
+For example, offers at 70¢ or more with recent size evidence and no delay flag led to 12 waits on June 16 and 10 on August 1. In that group on May 19, waiting saved an extra 38.57¢ across 44 starts at one share per start and missed three more buys than it gained. Remove that day and all 22 later choices switch to Now. The same start can switch under several omissions. The table counts it once.
+
+This retrospective check measures dependence on the training sample. The 24 starts share just four forecasts. Neither the number of starts nor a stable choice guarantees an execution advantage.
+
 ## Why the average can mislead
 
 Of 144 starts, **115** passed both checks, **26** passed only for Now, none passed only for Wait and **3** passed neither. Of the 115 shared purchases, 104 had the same price. The remaining eleven saved $1.3211242 across five shares each. At 1¢ per share the other 26 cost Wait $1.30 in missed value. The pooled advantage of waiting was just over **two cents in total**.
@@ -61,4 +75,6 @@ On the original grid, seven price failures occurred before sending and five on a
 
 [Daily counts](../research/data/timing_misses.csv) · [Rebuild the diagnostic](../research/rebuild_misses.py)
 
-The strongest assumption is that the valuation stays fixed even conditional on losing the offer. News can change both the probability of winning and the likelihood of finding the shares. These are separate hypothetical purchases, sometimes on opposite sides of one question. They need not share a coherent valuation or a bankroll. No election outcomes enter the forecast or the score. A useful next test would record, before each attempt, an independent valuation and which news version the buyer had actually received.
+The strongest assumption is that the valuation stays fixed even conditional on losing the offer. Consider a hypothetical group where 20% of starts pass only for Now and 3% only for Wait. Suppose the chance of a $1 payout is one percentage point above the original estimate for the first set and one point below it for the second. Even if the other states offset this change to preserve the overall estimate, Wait loses another `(0.20 + 0.03) × 1¢ = 0.23¢` per share relative to Now. News can change both the probability of winning and the likelihood of finding the shares.
+
+These are separate hypothetical purchases, sometimes on opposite sides of one question. They need not share a coherent valuation or a bankroll. No election outcomes enter the forecast or the score. A useful next test would record, before each attempt, an independent valuation and which news version the buyer had actually received.
