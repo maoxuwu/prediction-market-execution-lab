@@ -49,7 +49,7 @@ def collect(panel, day, messages, cells):
                     lagging = slow(rows, cut)
                 features = bucket(q.ask, cut - q.stamp, lagging)
                 values = outcome(*orders(book, second, side, 1))
-                cell = cells[panel, day, *features]
+                cell = cells[(panel, day, *features)]
                 for i, value in enumerate(values):
                     cell[i] += value
 
