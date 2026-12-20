@@ -1,14 +1,15 @@
 import csv
 import unittest
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from research import timing
+from research import rebuild_misses, timing
 from research.rebuild_timing import bucket, collect, outcome, slow
-from research.waiting_book import Update
+from research.waiting_book import Book, Update
+from research.waiting_snapshots import Snapshot, checked
 
 
 def change(t, receipt, yes=True, size=5_000_000):
@@ -112,3 +113,65 @@ class Forecast(unittest.TestCase):
             daily = (result["By cell"][day] - result["Now"][day]) * 100
             n = sum(x.n for x in test if x.day == day)
             self.assertLess(diff * len(days) - Fraction(daily, (n or 1) * timing.SCALE), 0)
+
+
+class Misses(unittest.TestCase):
+    @staticmethod
+    def pair(t, price=5100, size=5_000_000, received=None):
+        depth = {4800: 5_000_000}, {price: size}
+        return [Snapshot(t, received if received is not None else t, yes, depth)
+                for yes in (True, False)]
+
+    def reason(self, events):
+        book = Book(events, checked)
+        self.assertEqual(rebuild_misses.orders(book, 300, 0, 1), (5100, 5100, 0))
+        return rebuild_misses.explain(book, 300, 0, 5100)
+
+    def test_expiry_is_strict_and_depends_on_the_check(self):
+        self.assertEqual(self.reason(self.pair(274999)), "expired_at_send")
+        self.assertEqual(self.reason(self.pair(275000)), "expired_at_arrival")
+        current = Book(self.pair(276000), checked)
+        self.assertEqual(rebuild_misses.orders(current, 300, 0, 1), (5100, 5100, 5100))
+        with self.assertRaises(ValueError):
+            rebuild_misses.explain(current, 300, 0, 5100)
+
+    def test_price_uses_the_submitted_limit(self):
+        rows = self.pair(299000)
+        self.assertEqual(self.reason(rows + self.pair(304000, 5200)), "high_at_send")
+        lower = rows + self.pair(304000, 4900)
+        self.assertEqual(self.reason(lower + self.pair(305900, 5000)), "high_at_arrival")
+
+    def test_older_evidence_cannot_overrule_later_information(self):
+        for new in (self.pair(305100, 5200), self.pair(305100, size=4_999_999),
+                    self.pair(305100)[:1]):
+            self.assertEqual(self.reason(self.pair(273000) + new), "other")
+        tied = self.pair(273000) + self.pair(305100, 5200, received=306000)
+        self.assertEqual(self.reason(tied), "expired_at_send")
+
+    def test_two_grids_and_both_sides(self):
+        counts = {0: Counter(), 150: Counter()}
+        rows = self.pair(275000) + self.pair(423000)
+        rebuild_misses.audit({8: rows}, counts)
+        self.assertEqual(counts[0], Counter(starts=2, now_only=2, expired_at_arrival=2))
+        self.assertEqual(counts[150], Counter(starts=2, now_only=2, expired_at_send=2))
+
+    def test_reconcile_the_saved_calendar_including_the_empty_date(self):
+        _, test, days = timing.load()
+        path = timing.HOURS.with_name("timing_misses.csv")
+        fields = ["date", "shift_seconds", *rebuild_misses.COUNTS]
+        rows = list(timing.table(path, fields))
+        self.assertEqual([(r["date"], r["shift_seconds"]) for r in rows],
+                         [(d, h) for d in days for h in ("0", "150")])
+        total = defaultdict(Counter)
+        for row in rows:
+            counts = {k: int(row[k]) for k in rebuild_misses.COUNTS}
+            self.assertGreaterEqual(min(counts.values()), 0)
+            self.assertLessEqual(counts["now_only"], counts["starts"])
+            self.assertEqual(counts["now_only"], sum(counts[k] for k in fields[4:]))
+            total[row["shift_seconds"]].update(counts)
+            if row["shift_seconds"] == "0":
+                daily = [c for c in test if c.day == row["date"]]
+                self.assertEqual(counts["starts"], sum(c.n for c in daily))
+                self.assertEqual(counts["now_only"], sum(c.now_only for c in daily))
+        self.assertEqual([total["0"][k] for k in fields[2:]], [144, 26, 7, 5, 10, 2, 2])
+        self.assertEqual([total["150"][k] for k in fields[2:]], [139, 34, 5, 7, 15, 5, 2])
