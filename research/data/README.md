@@ -727,3 +727,14 @@ cmp timing_misses.csv research/data/timing_misses.csv
 python3 -m research.offsets --rebuild INPUT timing_offsets.csv
 cmp timing_offsets.csv research/data/timing_offsets.csv
 ```
+
+## Changing the size window
+
+[Timing cutoff](timing_cutoff.csv) uses the same twelve hours, credit and licence as [the offset study](#shifting-the-clock). Within one token and archive hour, compare consecutive whole seconds in the offset study's schedule. Match the two initial books before checking delivery. At the first start the ask size observation is at most `age` seconds old. At the second it is older than `age`. A bid has size support when the opposite ask shows at least five shares.
+
+`lifetime` limits evidence age in seconds at every check. `lag` is the delay in seconds from either submission to its delivery check. `higher` and `lower` count pairs where the earlier Wait-minus-Now score was higher or lower. `change` sums the earlier score less the later one in units of $0.0000000001 per share with a one-cent net edge. Sum within each setting, multiply by 500 and divide by 10 billion and total pairs to get cents per five shares. Empty dates stay in the file. Here each pair carries equal weight.
+
+```sh
+python3 -m research.cutoff --rebuild INPUT timing_cutoff.csv
+cmp timing_cutoff.csv research/data/timing_cutoff.csv
+```
