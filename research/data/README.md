@@ -630,18 +630,20 @@ cmp all-sizes.csv research/data/waiting_size.csv
 
 [Study](../../docs/price-breaks.md) · [Derived panel](price_breaks.csv) · [Rebuild](../rebuild_price_breaks.py)
 
-The panel uses the same [PMXT V2 and Polyflux Research sources, fixed revisions and attribution](#election-offers) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include selecting first signals, calculating quote differences, simulating alternative entry and exit checks and attaching binary price proxies. Retain the attribution and licence and identify further changes. No endorsement is implied.
+The panel uses the same [PMXT V2 and Polyflux Research sources, fixed revisions and attribution](#election-offers) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include comparing two snapshot rules, selecting first signals, calculating quote differences, simulating alternative entry and exit checks and attaching binary price proxies. Retain the attribution and licence and identify further changes. No endorsement is implied.
 
 Use the same input folder and dependencies as [above](#verify-or-rebuild). The reference hour is unnecessary. For a small check, use the catalogue and [Oklahoma hour](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/resolve/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b/hours/2026/06/17/polymarket_orderbook_2026-06-17T00.parquet).
 
 ```sh
 python3 -m research.rebuild_price_breaks INPUT --clock OK > ok-breaks.csv
-awk -F, 'NR == 1 || $1 == "OK"' research/data/price_breaks.csv | cmp - ok-breaks.csv
+awk -F, 'NR == 1 || $2 == "OK"' research/data/price_breaks.csv | cmp - ok-breaks.csv
 python3 -m research.rebuild_price_breaks INPUT > breaks.csv
 cmp breaks.csv research/data/price_breaks.csv
 ```
 
-Keep only the first qualifying second per event, breaking ties by larger excess over cost, lower numerical market ID, then Yes. Each event appears once per delivery assumption. `second` is relative to the UTC hour. `side` is 0 for Yes, 1 for No. `lag` is the delivery delay in seconds. Bid and ask changes from signal to 60 seconds later use $0.0001 units. A blank means no valid mark. `attempted` describes the wait decision. Now always tries.
+The three panels use the same hours. In `reset`, every full book or tick change invalidates prior evidence. In `fixed`, replay those original decisions using [checked snapshots](../waiting_snapshots.py). In `rescan`, repeat signal selection with the same checks. Both tokens' nonempty bids and asks must match after complementing and swapping sides, at every price. Reject a duplicate level inside a ladder, a crossed book, conflicting snapshots, a tick change or disagreement with any visible change in the same millisecond. A changed level needs both tokens. A deletion must refer to an absent level. Accepted snapshots replace all earlier size evidence. When there is no snapshot, the original top-price rules still apply.
+
+Keep only the first qualifying second per event, breaking ties by larger excess over cost, lower numerical market ID, then Yes. Each selected event appears once per panel and delivery assumption. `second` is relative to the UTC hour. `side` is 0 for Yes, 1 for No. `lag` is the delivery delay in seconds. Bid and ask changes from signal to 60 seconds later use $0.0001 units. A blank means no valid mark. `attempted` describes the wait decision. Now always tries.
 
 `now` and `wait` are five-share debits including the scenario fee. Zero means arrival failed the test. The `_update` flags indicate qualifying arrivals whose size evidence has a source timestamp strictly after submission. `sale` is the five-share net receipt from a single exit check for whichever paths entered, zero if unavailable. `endpoint` uses the selected side of a closed [1,0] or [0,1] price pair and stays blank otherwise. It cannot establish a withdrawal or actual settlement. Unknowns span zero through one dollar a share. Bounds here vary each distinct question independently across events and share one outcome between the two policies.
 

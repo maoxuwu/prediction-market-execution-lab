@@ -9,6 +9,7 @@ from pathlib import Path
 from research import rebuild_waiting as source
 from research.price_breaks import HEADER, LAGS
 from research.waiting import LOT
+from research.waiting_snapshots import checked, reset, snapshot
 from research.waiting_book import Book, MIN_SIZE, ONE
 
 
@@ -23,12 +24,12 @@ def ready(offer):
     return offer and 500 <= offer.ask <= 9000 and offer.enough()
 
 
-def first(events, labels):
+def first(events, labels, combine=reset):
     """Keep the first signal per event, regardless of later quote or outcome coverage."""
     starts = {}
     for market, rows in events.items():
         event = labels[market]
-        book = Book(rows)
+        book = Book(rows, combine)
         last = starts[event][0] if event in starts else 3300
         for second in range(300, last + 1):
             cut = second * 1000
@@ -54,9 +55,9 @@ def purchase(book, cut, side, cap, lag):
     return 0, 0
 
 
-def observations(events, labels):
-    for event, (second, _, market, side) in sorted(first(events, labels).items()):
-        book = Book(events[market])
+def observations(events, starts, combine=reset):
+    for event, (second, _, market, side) in sorted(starts.items()):
+        book = Book(events[market], combine)
         cut = second * 1000
         q = book.at(cut)[side]
         delayed = book.at(cut + 5000)[side]
@@ -98,12 +99,16 @@ def rebuild(folder, hours, writer):
     rows = []
     for hour in hours:
         file = folder / f"polymarket_orderbook_{hour['utc']}.parquet"
-        messages = source.read_hour(file, roster, hour)
-        rows.extend((hour["clock"], *r) for r in observations(messages, labels))
-    result = outcomes(path, {str(r[2]) for r in rows})
+        messages = source.read_hour(file, roster, hour, snapshot)
+        baseline = first(messages, labels)
+        revised = first(messages, labels, checked)
+        for name, starts, match in [("reset", baseline, reset), ("fixed", baseline, checked),
+                                    ("rescan", revised, checked)]:
+            rows.extend((name, hour["clock"], *r) for r in observations(messages, starts, match))
+    result = outcomes(path, {str(r[3]) for r in rows})
     writer.writerow(HEADER)
     for row in rows:
-        writer.writerow((*row, result[str(row[2])][row[3]]))
+        writer.writerow((*row, result[str(row[3])][row[4]]))
 
 
 def main():
