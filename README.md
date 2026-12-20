@@ -18,6 +18,8 @@ Why had I bought so few shares in one race on election night? I suspected latenc
 
 **Did the count change the trade?** In [Colombia’s presidential runoff](docs/runoff.md), I removed every live vote update. The winner-contract replay still made the same 11 purchases. Across seven contracts, I traced one change of order to a faulty report.
 
+**Should I wait for a better price?** Across [30 US primary events](docs/arrival-clocks.md), waiting five seconds saved 3.57¢ in total on the 17 offers that passed both checks. Eight more passed only the immediate check.
+
 Run from the repository root with Python 3.10+ and the standard library. No account or network is needed for the examples below.
 
 ```sh

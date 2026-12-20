@@ -648,3 +648,30 @@ Keep only the first qualifying second per event, breaking ties by larger excess 
 `now` and `wait` are five-share debits including the scenario fee. Zero means arrival failed the test. The `_update` flags indicate qualifying arrivals whose size evidence has a source timestamp strictly after submission. `sale` is the five-share net receipt from a single exit check for whichever paths entered, zero if unavailable. `endpoint` uses the selected side of a closed [1,0] or [0,1] price pair and stays blank otherwise. It cannot establish a withdrawal or actual settlement. Unknowns span zero through one dollar a share. Bounds here vary each distinct question independently across events and share one outcome between the two policies.
 
 The report sums dollars across intentions. Its date column first averages within each date, then across all 16 dates including those without a trigger. No pooled bankroll is assumed. The five-share example ignores additional order minimums, partial fills, routing and market impact. See [order-size caveats](#reconstructing-the-decision).
+
+## US primary arrival clocks
+
+[Study](../../docs/arrival-clocks.md) · [Schedule](arrival_hours.csv) · [Decisions](arrival_cases.csv) · [Fixed times](arrival_grid.csv) · [Rebuild](../rebuild_arrivals.py)
+
+The [Election offers](#election-offers) PMXT V2, phobia76 and Polyflux credits, CC BY 4.0 terms and revisions apply here. The changes include a US calendar, time filters, pairing two token ladders, selection of first drops, alternative order checks and closed binary endpoint matching. The CSVs contain derived observations and counts. No source order book is redistributed.
+
+The calendar fixes ten primary dates and the following 01 and 02 UTC hours. For each date take catalogue event slugs ending in `-primary-winner` with an optional numeric suffix. Match the end date, a creation timestamp before 00 UTC on the election date and binary Yes/No token IDs. Use the listed event IDs and candidate counts for the replay. No volume or final payment filter selects events. The retrospective catalogue cannot establish which questions were visible to users then.
+
+`arrival_cases.csv` has one first decision per event, hour and reader, repeated for the two delivery lags in seconds. `side` is 0 for Yes and 1 for No. `second` counts from the UTC hour. `ask` is the initial offer. `now` and `wait` record eligible arrival asks, all in $0.0001 units. Zero in an arrival column counts as no purchase. The delayed buyer may also have chosen to skip. `paid` is the selected side of the catalogue's closed, resolved [0,1] or [1,0] pair. Question identifiers, event membership and direction matter. This is a payment proxy, without actual proceeds or payment timing.
+
+- `observed` checks both timestamps and matching ladders as in [First price breaks](#first-price-breaks).
+- `recheck` freezes the observed orders. Only a reviewer assessing delivery may use source timestamps regardless of receipt within the scheduled hour. An observation is still too late if its source timestamp equals or exceeds delivery.
+- `reset` discards prior evidence at each snapshot. `early` deliberately assigns receipt at source time, including when selecting the opportunity.
+- `arrival_grid.csv` compares observed and early, using one-second delivery. `snapshots` counts token records, `late` counts receipt gaps above 30 seconds. `both` means the same start is available under both clocks. `changed` counts a difference in the pair of Now and Wait eligibility flags among those starts. The last four columns count which independent changes in receipt time reproduce the early result. `jointly` catches cases neither single change reproduces.
+
+### Rebuild the US sample
+
+Use the [file layout above](#verify-or-rebuild) with the 20 scheduled PMXT hours (9,145,583,062 bytes) and Polyflux catalogue (525,438,325 bytes). The program checks the source hashes, works one hour at a time and writes two files to a new directory. No network access is used.
+
+```sh
+python3 -m research.rebuild_arrivals INPUT rebuilt
+cmp rebuilt/arrival_cases.csv research/data/arrival_cases.csv
+cmp rebuilt/arrival_grid.csv research/data/arrival_grid.csv
+```
+
+Run `python3 -m research.arrivals` without those large files to reproduce the summaries. The same [order minimum and execution caveats](#reconstructing-the-decision) apply.
