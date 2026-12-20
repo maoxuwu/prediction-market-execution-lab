@@ -56,3 +56,5 @@ Only **5.66 cents of $2.35** saved came from getting a better price on common pu
 At one minute three midpoints have risen. Only one bid has improved. Try selling once at the minute's bid. Require five shares there and again one second later at that bid or better. Now closes eight positions for **−$2.20** and leaves $14.88 of cost open. Wait closes seven for **−$1.91** and leaves $14.33 open. Use the payment proxy only for the remaining positions. The difference spans **−$4.16 to +$0.84**.
 
 The sample cannot justify a general timing rule. Before crediting a delay, separate price improvement on common purchases, exposure gained or lost, and missing evidence. A buyer still needs an independent reason to believe the offer is cheap.
+
+[US primaries follow-up](arrival-clocks.md) compares the same trigger under two clocks. Allowing one more attempt in the next hour changes the sign of the comparison.
