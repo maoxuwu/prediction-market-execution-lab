@@ -714,3 +714,16 @@ cmp timing_cells.csv research/data/timing_cells.csv
 python3 -m research.rebuild_misses INPUT timing_misses.csv
 cmp timing_misses.csv research/data/timing_misses.csv
 ```
+
+## Shifting the clock
+
+[Timing offsets](timing_offsets.csv) uses the same twelve test hours, catalogue, credits and licence as [the five-date comparison](#choosing-when-to-buy). For each date and offset 0–299, check both sides every 300 seconds from second 300 plus the offset through second 3000 plus the offset. Keep rows with no eligible starts.
+
+- `now_only` and `wait_only` count the starts where only one display check passed. `saving` is Wait's improvement over the initial all-in ask minus Now's improvement, summed in units of $0.0000000001 per share. Failed checks contribute zero to each path's improvement. Add the assumed edge times the excess count of Wait-only over Now-only starts to compare the two choices.
+- `recent` counts starts with size evidence at most ten seconds old. The `recent_` fields repeat the comparison on those starts. The `fresh_` fields use the same starts and require a size timestamp strictly after the respective send time at delivery. Both rules choose Now elsewhere, so divide by **all** starts.
+- `cheaper` counts lower asks for Wait when both passed. Only here do we test an exit. `exits` requires five shares on the bid at second 29 and again at second 30 at or above that bid. Both times are relative to the initial intent. `positive` requires proceeds at the second bid to exceed Wait's purchase cost after charging `0.04 p(1−p)` on each leg. This check assumes no impact or inventory transfer delay. It cannot tell us whether either order would have filled.
+
+```sh
+python3 -m research.offsets --rebuild INPUT timing_offsets.csv
+cmp timing_offsets.csv research/data/timing_offsets.csv
+```

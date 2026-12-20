@@ -75,6 +75,24 @@ On the original grid, seven price failures occurred before sending and five on a
 
 [Daily counts](../research/data/timing_misses.csv) · [Rebuild the diagnostic](../research/rebuild_misses.py)
 
+## Would starting a second later change the answer?
+
+On the same five test dates, shift the clock by each whole second from 0 to 299. Keep **ten** checks per hour, starting at minute five plus the shift. This drops the last check of the original grid to give each offset the same schedule length. Reuse the 1¢ net edge and average within each date, giving empty dates zero.
+
+| Timing choice | Mean vs Now, ¢ per five | Median | Offsets ahead |
+|---|---:|---:|---:|
+| Always wait five seconds | +0.044 | −0.181 | 107 / 300 |
+| Wait only when size evidence is at most ten seconds old | +0.307 | +0.092 | 200 / 300 |
+| Same rule, require new size evidence after sending on both paths | −0.005 | −0.044 | 122 / 300 |
+
+A few large savings pull the first mean above zero. The second rule uses information the buyer had. It was chosen for this comparison after the original results were known. Its advantage disappears when both paths need a new size observation. These offsets share messages and election dates.
+
+**Could the buyer sell at a profit?** Across 37,159 overlapping starts, Wait had a lower ask than Now on 2,970 occasions when both passed. Only 1,077 also showed a five-share bid 29 seconds after the initial decision and a bid at least as good for five shares one second later. At those displayed prices, none covered the delayed purchase and both fees. The remaining 1,893 have no verified exit in this check. This says little about holding to settlement.
+
+Run `python3 -m research.offsets` or change the assumed edge with `--edge-bp 200`. [Counts and assumptions](../research/data/README.md#shifting-the-clock) · [Code](../research/offsets.py) · [Tests](../tests/test_offsets.py)
+
+## What if the buyer's valuation is wrong?
+
 The strongest assumption is that the valuation stays fixed even conditional on losing the offer. Consider a hypothetical group where 20% of starts pass only for Now and 3% only for Wait. Suppose the chance of a $1 payout is one percentage point above the original estimate for the first set and one point below it for the second. Even if the other states offset this change to preserve the overall estimate, Wait loses another `(0.20 + 0.03) × 1¢ = 0.23¢` per share relative to Now. News can change both the probability of winning and the likelihood of finding the shares.
 
 These are separate hypothetical purchases, sometimes on opposite sides of one question. They need not share a coherent valuation or a bankroll. No election outcomes enter the forecast or the score. A useful next test would record, before each attempt, an independent valuation and which news version the buyer had actually received.
