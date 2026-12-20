@@ -675,3 +675,31 @@ cmp rebuilt/arrival_grid.csv research/data/arrival_grid.csv
 ```
 
 Run `python3 -m research.arrivals` without those large files to reproduce the summaries. The same [order minimum and execution caveats](#reconstructing-the-decision) apply.
+
+## Choosing when to buy
+
+[Study](../../docs/timing.md) · [History hours](arrival_hours.csv) · [Test hours](timing_hours.csv) · [Day and feature cells](timing_cells.csv) · [Rebuild](../rebuild_timing.py)
+
+PMXT collected the [Polymarket V2 archive](https://archive.pmxt.dev/Polymarket/v2). The [phobia76 backup](https://huggingface.co/datasets/phobia76/pmxt-l2-dump/tree/8d6dc5dd6c5acec12cd89934fdbbb8b82351293b) and Polyflux Research (2026), [Polymarket on-chain trades, 2022–2026](https://doi.org/10.57967/hf/11293) ([catalogue only](https://huggingface.co/datasets/ieshuaganocry/polymarket-onchain-trades/tree/fe905c1dc9b62a4ac9a7e22929940beb2114a2b1)) identify [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for these data or the compilation. Changes include filtering the calendar, matching tokens, imposing quantity and delay checks, grouping public observations by decision features and summing hypothetical price improvements. Preserve these credits and change notices. No raw messages or question text are included.
+
+History uses the 20 [arrival hours](#us-primary-arrival-clocks), including a date with no usable starts. The separate test schedule adds 12 hours across six locations and five local dates. Each location uses the second and third hours relative to a scheduled reference hour. The timing is scheduled. Final poll closure and news receipt can differ.
+
+| Local date | Reference UTC | Scope |
+|---|---|---|
+| May 16 | May 17, 01 | [Louisiana](https://www.sos.la.gov/elections-voting/voting-on-election-day-faqs), Senate only after the [House primary suspension](https://gov.louisiana.gov/news/5093) |
+| June 16 | June 17, 00 | [Oklahoma](https://oklahoma.gov/elections/newsroom/2026/june/state-election-board-offers-tips-and-reminders-ahead-of-june-16-.html) |
+| August 1 | August 1, 10 | [Guam](https://gec.guam.gov/2024-election-dates/) |
+| August 1 | August 1, 23 | [US Virgin Islands](https://vivote.gov/wp-content/uploads/2026/07/PW071326_ELECTION_SYSTEMS_OF_THE_VI_PRIMARY_ELECTION_2026_1631297_VIDN_P_G052_V1c.pdf) |
+| August 6 | August 7, 00 | [Tennessee](https://www.nashville.gov/sites/default/files/2026-06/Sample_Ballot_August_6_2026_State_Fed_Prim_Cty_Gen_Oak_Hill.pdf?ct=1781625299), page 8, Central time anchor |
+| August 8 | August 9, 05 | [Hawaii](https://elections.hawaii.gov/voter-service-centers-and-%20places-of-deposit/) |
+
+Use the listed primary-winner events and the same date and creation filters as the history sample. The new panel covers 23 events and 416 binary questions, each checked in two hours. Repeated times are dependent. The archive and retrospective catalogue can miss messages and contracts. The code tests book eligibility without minimum dollar checks, price impact or a queue model.
+
+In `timing_cells.csv`, `band` codes the three price bands as 0, 1 and 2. `older` and `slow` are binary. The four disjoint counts are `both`, `now_only`, `wait_only` and `neither`. The cheaper and dearer counts compare Wait with Now within `both`. Savings sum each action's improvements over the initial all-in ask, in units of $0.0000000001 for one share per start. Failed checks add zero. The schedules preserve dates without starts.
+
+For the optional offline rebuild use [the same layout](#verify-or-rebuild), Python 3.12 and PyArrow 21. The test hours add 5,473,433,479 bytes to the 20 history hours and catalogue. The standard-library report needs only the bundled CSVs.
+
+```sh
+python3 -m research.rebuild_timing INPUT timing_cells.csv
+cmp timing_cells.csv research/data/timing_cells.csv
+```
