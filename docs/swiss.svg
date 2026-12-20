@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="492" viewBox="0 0 996 492" role="img" aria-labelledby="title description">
+<title id="title">Ten single-day omissions reverse the result</title>
+<desc id="description">Each point gives the mean Brier loss of the support bands minus advice, times 1,000, after omitting one voting day from scoring. Ten points are above zero. Omitting 13 February 2022 gives the largest change. Training stays fixed.</desc>
+<rect width="996" height="492" rx="14" fill="#f7fafb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="41" font-size="28" text-anchor="start" fill="#172e44" font-weight="700">Ten single-day omissions reverse the result</text>
+<text x="30" y="70" font-size="17" text-anchor="start" fill="#4a6174" font-weight="400">Mean Brier loss after omitting one date from scoring, (band − advice) × 1,000</text>
+<path d="M39 98.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+<text x="54" y="109" font-size="16" text-anchor="start" fill="#b34328" font-weight="700">Advice wins</text>
+<circle cx="205" cy="104.00" r="5" fill="#00756a"/>
+<text x="220" y="109" font-size="16" text-anchor="start" fill="#00756a" font-weight="700">Band wins</text>
+<text x="962" y="109" font-size="16" text-anchor="end" fill="#172e44" font-weight="700">All 42 dates together   −0.071</text>
+<path d="M30 128 L964 128" stroke="#cdd9df" stroke-width="1"/>
+<path d="M87 158 L955 158" stroke="#cdd9df" stroke-width="1"/>
+<text x="70" y="163" font-size="15" text-anchor="end" fill="#4a6174" font-weight="400">+1.0</text>
+<path d="M87 226.5 L955 226.5" stroke="#cdd9df" stroke-width="1"/>
+<text x="70" y="231.5" font-size="15" text-anchor="end" fill="#4a6174" font-weight="400">+0.5</text>
+<path d="M87 295 L955 295" stroke="#4a6174" stroke-width="1.4"/>
+<text x="70" y="300" font-size="15" text-anchor="end" fill="#4a6174" font-weight="400">0</text>
+<path d="M87 363.5 L955 363.5" stroke="#cdd9df" stroke-width="1"/>
+<text x="70" y="368.5" font-size="15" text-anchor="end" fill="#4a6174" font-weight="400">−0.5</text>
+<g id="day-2010-03-07" transform="translate(100.0 289.077)"><title>Without 2010-03-07   +0.043</title>
+<path d="M0 0 L0 5.923" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<text x="100.0" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2010</text>
+<g id="day-2010-09-26" transform="translate(120.5 357.425)"><title>Without 2010-09-26   -0.456</title>
+<path d="M0 0 L0 -62.425" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2011-02-13" transform="translate(141.0 296.204)"><title>Without 2011-02-13   -0.009</title>
+<path d="M0 0 L0 -1.204" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2012-06-17" transform="translate(161.5 290.925)"><title>Without 2012-06-17   +0.030</title>
+<path d="M0 0 L0 4.075" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<g id="day-2012-11-25" transform="translate(182.0 315.450)"><title>Without 2012-11-25   -0.149</title>
+<path d="M0 0 L0 -20.45" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2013-03-03" transform="translate(202.5 341.716)"><title>Without 2013-03-03   -0.341</title>
+<path d="M0 0 L0 -46.716" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<text x="202.5" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2013</text>
+<g id="day-2013-06-09" transform="translate(223.0 304.826)"><title>Without 2013-06-09   -0.072</title>
+<path d="M0 0 L0 -9.826" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2013-09-22" transform="translate(243.5 307.625)"><title>Without 2013-09-22   -0.092</title>
+<path d="M0 0 L0 -12.625" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2013-11-24" transform="translate(264.0 305.504)"><title>Without 2013-11-24   -0.077</title>
+<path d="M0 0 L0 -10.504" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2014-09-28" transform="translate(284.5 316.545)"><title>Without 2014-09-28   -0.157</title>
+<path d="M0 0 L0 -21.545" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2014-11-30" transform="translate(305.0 296.935)"><title>Without 2014-11-30   -0.014</title>
+<path d="M0 0 L0 -1.935" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2015-03-08" transform="translate(325.5 297.228)"><title>Without 2015-03-08   -0.016</title>
+<path d="M0 0 L0 -2.228" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2015-06-14" transform="translate(346.0 298.362)"><title>Without 2015-06-14   -0.025</title>
+<path d="M0 0 L0 -3.362" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2016-02-28" transform="translate(366.5 306.042)"><title>Without 2016-02-28   -0.081</title>
+<path d="M0 0 L0 -11.042" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<text x="366.5" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2016</text>
+<g id="day-2016-06-05" transform="translate(387.0 308.689)"><title>Without 2016-06-05   -0.100</title>
+<path d="M0 0 L0 -13.689" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2016-09-25" transform="translate(407.5 306.685)"><title>Without 2016-09-25   -0.085</title>
+<path d="M0 0 L0 -11.685" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2016-11-27" transform="translate(428.0 298.486)"><title>Without 2016-11-27   -0.025</title>
+<path d="M0 0 L0 -3.486" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2017-02-12" transform="translate(448.5 326.257)"><title>Without 2017-02-12   -0.228</title>
+<path d="M0 0 L0 -31.257" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2017-05-21" transform="translate(469.0 325.145)"><title>Without 2017-05-21   -0.220</title>
+<path d="M0 0 L0 -30.145" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2018-03-04" transform="translate(489.5 288.514)"><title>Without 2018-03-04   +0.047</title>
+<path d="M0 0 L0 6.486" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<text x="489.5" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2018</text>
+<g id="day-2018-06-10" transform="translate(510.0 311.469)"><title>Without 2018-06-10   -0.120</title>
+<path d="M0 0 L0 -16.469" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2018-11-25" transform="translate(530.5 307.068)"><title>Without 2018-11-25   -0.088</title>
+<path d="M0 0 L0 -12.068" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2019-02-10" transform="translate(551.0 299.291)"><title>Without 2019-02-10   -0.031</title>
+<path d="M0 0 L0 -4.291" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2019-05-19" transform="translate(571.5 322.033)"><title>Without 2019-05-19   -0.197</title>
+<path d="M0 0 L0 -27.033" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2020-02-09" transform="translate(592.0 310.304)"><title>Without 2020-02-09   -0.112</title>
+<path d="M0 0 L0 -15.304" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<text x="592.0" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2020</text>
+<g id="day-2020-09-27" transform="translate(612.5 336.301)"><title>Without 2020-09-27   -0.301</title>
+<path d="M0 0 L0 -41.301" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2020-11-29" transform="translate(633.0 312.314)"><title>Without 2020-11-29   -0.126</title>
+<path d="M0 0 L0 -17.314" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2021-03-07" transform="translate(653.5 325.430)"><title>Without 2021-03-07   -0.222</title>
+<path d="M0 0 L0 -30.43" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2021-06-13" transform="translate(674.0 310.880)"><title>Without 2021-06-13   -0.116</title>
+<path d="M0 0 L0 -15.88" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2021-09-26" transform="translate(694.5 306.852)"><title>Without 2021-09-26   -0.087</title>
+<path d="M0 0 L0 -11.852" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2021-11-28" transform="translate(715.0 259.954)"><title>Without 2021-11-28   +0.256</title>
+<path d="M0 0 L0 35.046" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<g id="day-2022-02-13" transform="translate(735.5 155.852)"><title>Without 2022-02-13   +1.016</title>
+<path d="M0 0 L0 139.148" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<text x="735.5" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2022</text>
+<g id="day-2022-05-15" transform="translate(756.0 346.223)"><title>Without 2022-05-15   -0.374</title>
+<path d="M0 0 L0 -51.223" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2022-09-25" transform="translate(776.5 289.356)"><title>Without 2022-09-25   +0.041</title>
+<path d="M0 0 L0 5.644" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<g id="day-2023-06-18" transform="translate(797.0 303.160)"><title>Without 2023-06-18   -0.060</title>
+<path d="M0 0 L0 -8.16" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2024-03-03" transform="translate(817.5 369.193)"><title>Without 2024-03-03   -0.542</title>
+<path d="M0 0 L0 -74.193" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<text x="817.5" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2024</text>
+<g id="day-2024-06-09" transform="translate(838.0 297.909)"><title>Without 2024-06-09   -0.021</title>
+<path d="M0 0 L0 -2.909" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2024-09-22" transform="translate(858.5 282.890)"><title>Without 2024-09-22   +0.088</title>
+<path d="M0 0 L0 12.11" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<g id="day-2024-11-24" transform="translate(879.0 233.273)"><title>Without 2024-11-24   +0.451</title>
+<path d="M0 0 L0 61.727" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<g id="day-2025-02-09" transform="translate(899.5 293.153)"><title>Without 2025-02-09   +0.013</title>
+<path d="M0 0 L0 1.847" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<text x="899.5" y="412" font-size="15" text-anchor="middle" fill="#4a6174" font-weight="400">2025</text>
+<g id="day-2025-09-28" transform="translate(920.0 355.917)"><title>Without 2025-09-28   -0.445</title>
+<path d="M0 0 L0 -60.917" stroke="#00756a" stroke-width="1.7"/>
+<circle cx="0" cy="0.00" r="5" fill="#00756a"/>
+</g>
+<g id="day-2025-11-30" transform="translate(940.5 293.451)"><title>Without 2025-11-30   +0.011</title>
+<path d="M0 0 L0 1.549" stroke="#b34328" stroke-width="1.7"/>
+<path d="M0 -6.00 l6 6 -6 6 -6 -6Z" fill="#b34328"/>
+</g>
+<path d="M668 156 L723 156" stroke="#b34328" stroke-width="1.4"/>
+<text x="657" y="161" font-size="16" text-anchor="end" fill="#b34328" font-weight="700">13 Feb 2022    +1.016</text>
+<path d="M745 370 L805 370" stroke="#00756a" stroke-width="1.4"/>
+<text x="734" y="375" font-size="16" text-anchor="end" fill="#00756a" font-weight="700">3 Mar 2024    −0.542</text>
+<path d="M30 431 L964 431" stroke="#cdd9df" stroke-width="1"/>
+<text x="30" y="463" font-size="16" text-anchor="start" fill="#172e44" font-weight="700">Swiss federal votes  ·  2010–2025</text>
+<text x="962" y="463" font-size="15" text-anchor="end" fill="#4a6174" font-weight="400">Omitted dates in order, equally spaced  ·  Swissvotes, CC BY 4.0</text>
+</g>
+</svg>

@@ -738,3 +738,24 @@ cmp timing_offsets.csv research/data/timing_offsets.csv
 python3 -m research.cutoff --rebuild INPUT timing_cutoff.csv
 cmp timing_cutoff.csv research/data/timing_cutoff.csv
 ```
+
+## Swiss federal votes
+
+[Forecast comparison](../../docs/swiss.md) · [Daily counts](swiss.csv) · [Rebuild](../rebuild_swiss.py)
+
+Swissvotes (2026), *Swissvotes – die Datenbank der eidgenössischen Volksabstimmungen*, Année Politique Suisse, Universität Bern. [Dataset and licence](https://swissvotes.ch/page/dataset) · [CSV](https://swissvotes.ch/page/dataset/swissvotes_dataset.csv) · Swissvotes (2025), [codebook](https://swissvotes.ch/page/dataset/codebook-de.pdf), pp. 3–4, 13–14 and 34–35. The files retrieved on 18 and 20 December 2026 had the same digest. The codebook and licence were checked on 20 December. The source, adapted counts and [chart](../../docs/swiss.svg) are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Swissvotes did not endorse the analysis.
+
+The study groups federal propositions by date, legal form, parliamentary advice and strength of support. The file has 213 groups on 115 dates. Each row counts proposals, legal adoptions and cases with a popular majority that failed the cantonal requirement. A group can contain just one proposal. Historical inputs and results come from a later compilation. Some aggregate initiative results were already known when this comparison was designed.
+
+- From 391 propositions on 136 dates in 1980–2025, exclude 21 whole dates with direct counterproposals or tie-break questions. This removes 26 such entries and 46 other items. Keep mandatory and optional referendums and popular initiatives in the form of a drafted constitutional amendment.
+- Use advice only when the date of final parliamentary action precedes the voting date by more than seven days. Require consistent recommendations from parliament and both chambers, a strict majority in that direction in each chamber and complete counts. Otherwise mark advice as `none` and support as `-`. Calculate the three support bands from the unrounded chamber shares.
+- Check the legal outcome against popular and cantonal majorities. Optional referendums require the popular majority alone. The study stops if a retained outcome is missing or contradictory. There are no such cases in the selected release.
+- The compiled CSV is UTF-8, dates are ISO calendar dates, and the file uses LF endings. SHA-256 is `0f11f59245e9c18a889553dddf32aba13845f134eb7d08267a9c1fe62e77f734`. The count table supports the published forecasts and scoring comparisons. Rechecking vote counts or using different band cutoffs requires the source.
+
+To check the transformation with a compatible copy of the original CSV, run from the repository root.
+
+```sh
+python3 -m research.rebuild_swiss /path/to/swissvotes_dataset.csv | cmp - research/data/swiss.csv
+```
+
+The original file had SHA-256 `81b6291dadc75a27cb3186c14469709d7644869e5dc2b14cb9f990311786ea77`. The rebuild checks a narrower digest so that changes outside the study years and columns can be harmless. It uses the 15 columns in `FIELDS`, in original record order, tab-separated after CSV parsing, with LF after every row and no header. A change to the selected projection stops the rebuild. A matching projection does not date the release of an earlier version.
