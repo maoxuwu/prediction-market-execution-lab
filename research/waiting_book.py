@@ -64,7 +64,8 @@ def confirmed(changes):
 
 
 class Book:
-    def __init__(self, events):
+    def __init__(self, events, combine=paired):
+        self.combine = combine
         self.events = defaultdict(list)
         for event in events:
             if event.time >= 0:
@@ -83,7 +84,7 @@ class Book:
             visible = [r for r in self.events[t] if r.receipt < cut]
             if not visible:
                 continue
-            pair = paired(visible)
+            pair = self.combine(visible)
             if pair is None:
                 break
             prices, levels = pair

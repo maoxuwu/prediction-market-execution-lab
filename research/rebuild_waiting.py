@@ -89,7 +89,7 @@ def scale(value, multiplier):
     return int(v)
 
 
-def updates(table, base, contracts):
+def updates(table, base, contracts, snapshot=None):
     import pyarrow as pa
 
     for name in ("timestamp", "timestamp_received"):
@@ -102,6 +102,9 @@ def updates(table, base, contracts):
         market, yes, no = contracts[r["market"]]
         if r["asset_id"] not in (yes, no):
             raise ValueError("unknown asset")
+        if snapshot and r["event_type"] == "book":
+            yield market, snapshot(r, base, r["asset_id"] == yes)
+            continue
         yield market, Update(
             r["timestamp"] - base, r["timestamp_received"] - base,
             r["asset_id"] == yes, r["event_type"] == "price_change",
@@ -139,14 +142,17 @@ def survey(events, hour):
     return {key: total(rows) for key, rows in cells.items()}
 
 
-def read_hour(path, events, hour):
+def read_hour(path, events, hour, snapshot=None):
     if digest(path).hex() != hour["sha256"]:
         raise ValueError(f"wrong input for {hour['clock']}")
     contracts = roster(events, hour)
     base = int(utc(hour["utc"] + "Z").timestamp()) * 1000
     selected_rows = defaultdict(list)
-    for table in selected(path, contracts, "market", ["market", *FIELDS]):
-        for market, update in updates(table, base, contracts):
+    columns = ["market", *FIELDS]
+    if snapshot:
+        columns.extend(["bids", "asks"])
+    for table in selected(path, contracts, "market", columns):
+        for market, update in updates(table, base, contracts, snapshot):
             selected_rows[market].append(update)
     print(hour["clock"], len(selected_rows), "of", len(contracts), "with messages", file=sys.stderr)
     return selected_rows
