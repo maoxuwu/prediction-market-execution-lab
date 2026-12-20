@@ -105,6 +105,32 @@ def evaluate(history, test, days, edge):
     return totals
 
 
+def history_sensitivity(history, test, edge):
+    """Drop one earlier date from both the group and the pool. Count each start once."""
+    counts = {"Now": Counter(), "Wait": Counter()}
+    switches = {name: Counter() for name in counts}
+    for row in test:
+        prior = [r for r in history if r.day < row.day]
+        dates = {r.day for r in prior}
+
+        def wait(rows):
+            return choose(rows, row.day, row.features, edge)[1]
+
+        original = wait(prior)
+        name = "Wait" if original else "Now"
+        result = counts[name]
+        result.update(starts=row.n, groups=1)
+        if len(dates) < 2:
+            result.update(thin=row.n, thin_groups=1)
+            continue
+        changed = [d for d in dates if wait([r for r in prior if r.day != d]) != original]
+        if changed:
+            result.update(flips=row.n, flip_groups=1)
+            for d in changed:
+                switches[name][d] += row.n
+    return counts, switches
+
+
 def crossover(rows, equal_dates=False):
     """Edge per share, in cents, where always waiting ties always buying now."""
     sizes = Counter()
@@ -119,6 +145,8 @@ def crossover(rows, equal_dates=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edge-bp", type=int, default=100, help="assumed edge in bp of $1 (0 to 500)")
+    parser.add_argument("--history-check", action="store_true",
+                        help="check if omitting one earlier date changes the group decision")
     args = parser.parse_args()
     history, test, days = load()
     if not 0 <= args.edge_bp <= 500:
@@ -136,6 +164,17 @@ def main():
         print(f"{name:<10} {r['wait']:>6} {r['cheaper']:>7} {r['passed']:>8}"
               f" {float(r['usd']):>14.4f} {float(r['cents']):>21.4f}")
     print("Saved counts cheaper common buys. Display checks only. No fills or payouts assumed.")
+    if args.history_check:
+        counts, switches = history_sensitivity(history, test, args.edge_bp)
+        print("\nGroup rule: decisions sensitive to omitting one earlier date")
+        for name, r in counts.items():
+            checked = r["starts"] - r["thin"]
+            groups = r["groups"] - r["thin_groups"]
+            print(f"{name}: {checked} starts checked, {r['flips']} changed. "
+                  f"{groups} date/group pairs checked, {r['flip_groups']} changed. "
+                  f"Excluded {r['thin']} starts with fewer than two prior active dates.")
+            for day, n in sorted(switches[name].items()):
+                print(f"  Without {day}: {n} changed starts")
     for equal in (False, True):
         edge = crossover(test, equal)
         if edge is not None:

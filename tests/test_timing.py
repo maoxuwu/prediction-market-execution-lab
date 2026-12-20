@@ -93,6 +93,35 @@ class Forecast(unittest.TestCase):
         with self.assertRaises(ValueError):
             timing.evaluate([later], [later], ["b"], 100)
 
+    def test_history_check_keeps_empty_history_separate(self):
+        early = summary("a", 5000, 4900)
+        later = summary("b", 5000, 0)
+        rows = [early, later, replace(later, day="c")]
+        counts, switches = timing.history_sensitivity(rows, [later], 100)
+        self.assertEqual((counts["Wait"]["thin"], counts["Wait"]["flips"]), (1, 0))
+        self.assertFalse(switches["Wait"])
+        self.assertEqual(timing.history_sensitivity([], [later], 100)[0]["Now"]["thin"], 1)
+
+    def test_history_check_removes_the_date_from_the_pool_too(self):
+        # The test group has no history. Its only signal comes from other groups.
+        gain = summary("a", 5000, 4800)
+        loss = summary("b", 5000, 0)
+        test = summary("c", 0, 0, key=(1, 0, 0))
+        rows = [gain, replace(gain, features=(2, 0, 0)), loss, replace(loss, day="d")]
+        expected = timing.history_sensitivity(rows, [test], 100)
+        self.assertEqual(expected[1]["Wait"], {"a": 1})
+        # Change the test outcome and include its own day in the input.
+        different = replace(test, neither=0, now_only=1)
+        self.assertEqual(timing.history_sensitivity(rows + [test], [different], 100), expected)
+
+    def test_history_check_counts_starts_and_groups_once(self):
+        history, test, _ = timing.load()
+        counts, switches = timing.history_sensitivity(history, test, 100)
+        self.assertEqual(counts["Wait"], dict(starts=42, groups=7, thin=18, thin_groups=3,
+                                              flips=24, flip_groups=4))
+        self.assertEqual(switches["Wait"], {"2026-05-19": 23, "2026-06-09": 2, "2026-08-04": 1})
+        self.assertEqual(counts["Now"], dict(starts=102, groups=15, flips=38, flip_groups=4))
+
     def test_separate_calendar(self):
         history, test, days = timing.load()
         self.assertEqual(len(days), 5)
