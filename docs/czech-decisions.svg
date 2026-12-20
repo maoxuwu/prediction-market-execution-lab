@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="570" viewBox="0 0 1050 570" role="img" aria-labelledby="title desc">
+<title id="title">Cost of the lead model minus the comparison cost</title>
+<desc id="desc">Eleven Czech Senate elections. Bars to the left show savings. At three to one the lead model saves cost in every election against the historical rate, and in seven against the better constant call.</desc>
+<rect width="1050" height="570" fill="#fcfcfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="26" y="38" fill="#142f43" font-size="27" text-anchor="start" font-weight="700">When did the lead model save cost?</text>
+<text x="26" y="66" fill="#415b6c" font-size="17" text-anchor="start" font-weight="400">Czech Senate runoffs   /   Change in cost per race   /   Negative values favour the lead model</text>
+<line x1="26" x2="1024" y1="84" y2="84" stroke="#d5e1e4" stroke-width="1"/>
+<text x="26" y="142" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">Year</text>
+<text x="238" y="113" fill="#142f43" font-size="19" text-anchor="middle" font-weight="700">Equal costs</text>
+<text x="238" y="140" fill="#415b6c" font-size="16" text-anchor="middle" font-weight="400">Historical rate</text>
+<line x1="138" x2="138" y1="176" y2="514" stroke="#d5e1e4" stroke-width="1"/>
+<text x="138" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">−0.10</text>
+<line x1="238" x2="238" y1="176" y2="514" stroke="#415b6c" stroke-width="1"/>
+<text x="238" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<line x1="338" x2="338" y1="176" y2="514" stroke="#d5e1e4" stroke-width="1"/>
+<text x="338" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">+0.10</text>
+<text x="552" y="113" fill="#142f43" font-size="19" text-anchor="middle" font-weight="700">3 to 1</text>
+<text x="552" y="140" fill="#415b6c" font-size="16" text-anchor="middle" font-weight="400">Historical rate</text>
+<line x1="452" x2="452" y1="176" y2="514" stroke="#d5e1e4" stroke-width="1"/>
+<text x="452" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">−0.10</text>
+<line x1="552" x2="552" y1="176" y2="514" stroke="#415b6c" stroke-width="1"/>
+<text x="552" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<line x1="652" x2="652" y1="176" y2="514" stroke="#d5e1e4" stroke-width="1"/>
+<text x="652" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">+0.10</text>
+<text x="866" y="113" fill="#142f43" font-size="19" text-anchor="middle" font-weight="700">3 to 1</text>
+<text x="866" y="140" fill="#415b6c" font-size="16" text-anchor="middle" font-weight="400">Best constant in hindsight</text>
+<line x1="766" x2="766" y1="176" y2="514" stroke="#d5e1e4" stroke-width="1"/>
+<text x="766" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">−0.10</text>
+<line x1="866" x2="866" y1="176" y2="514" stroke="#415b6c" stroke-width="1"/>
+<text x="866" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<line x1="966" x2="966" y1="176" y2="514" stroke="#d5e1e4" stroke-width="1"/>
+<text x="966" y="167" fill="#415b6c" font-size="15" text-anchor="middle" font-weight="400">+0.10</text>
+<text x="26" y="196" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2004</text>
+<line x1="238" x2="295.69" y1="190" y2="190" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="484.69" y1="190" y2="190" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="817.92" y1="190" y2="190" stroke="#006f68" stroke-width="14"/>
+<text x="26" y="227" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2006</text>
+<circle cx="238" cy="221" r="4" fill="#415b6c"/>
+<line x1="552" x2="431.63" y1="221" y2="221" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="745.63" y1="221" y2="221" stroke="#006f68" stroke-width="14"/>
+<text x="26" y="258" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2008</text>
+<line x1="238" x2="257.23" y1="252" y2="252" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="503.92" y1="252" y2="252" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="952.54" y1="252" y2="252" stroke="#a83f22" stroke-width="14"/>
+<text x="26" y="289" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2010</text>
+<circle cx="238" cy="283" r="4" fill="#415b6c"/>
+<line x1="552" x2="487.19" y1="283" y2="283" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="828.96" y1="283" y2="283" stroke="#006f68" stroke-width="14"/>
+<text x="26" y="320" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2012</text>
+<line x1="238" x2="275.04" y1="314" y2="314" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="505.7" y1="314" y2="314" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="884.52" y1="314" y2="314" stroke="#a83f22" stroke-width="14"/>
+<text x="26" y="351" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2014</text>
+<circle cx="238" cy="345" r="4" fill="#415b6c"/>
+<line x1="552" x2="468.67" y1="345" y2="345" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="847.48" y1="345" y2="345" stroke="#006f68" stroke-width="14"/>
+<text x="26" y="382" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2016</text>
+<line x1="238" x2="295.69" y1="376" y2="376" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="475.08" y1="376" y2="376" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="885.23" y1="376" y2="376" stroke="#a83f22" stroke-width="14"/>
+<text x="26" y="413" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2018</text>
+<line x1="238" x2="258.0" y1="407" y2="407" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="462.0" y1="407" y2="407" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="946.0" y1="407" y2="407" stroke="#a83f22" stroke-width="14"/>
+<text x="26" y="444" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2020</text>
+<line x1="238" x2="161.08" y1="438" y2="438" stroke="#006f68" stroke-width="14"/>
+<line x1="552" x2="475.08" y1="438" y2="438" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="789.08" y1="438" y2="438" stroke="#006f68" stroke-width="14"/>
+<text x="26" y="475" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2022</text>
+<line x1="238" x2="279.67" y1="469" y2="469" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="510.33" y1="469" y2="469" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="824.33" y1="469" y2="469" stroke="#006f68" stroke-width="14"/>
+<text x="26" y="506" fill="#142f43" font-size="17" text-anchor="start" font-weight="700">2024</text>
+<line x1="238" x2="260.73" y1="500" y2="500" stroke="#a83f22" stroke-width="14"/>
+<line x1="552" x2="483.82" y1="500" y2="500" stroke="#006f68" stroke-width="14"/>
+<line x1="866" x2="820.55" y1="500" y2="500" stroke="#006f68" stroke-width="14"/>
+<line x1="26" x2="1024" y1="525" y2="525" stroke="#d5e1e4" stroke-width="1"/>
+<text x="26" y="551" fill="#415b6c" font-size="15" text-anchor="start" font-weight="400">Source © Český statistický úřad 2026   ·   Adapted under CC BY 4.0</text>
+<text x="1024" y="551" fill="#142f43" font-size="15" text-anchor="end" font-weight="700">Left saves cost   /   Dot ties   /   Right adds cost</text>
+</g>
+</svg>
