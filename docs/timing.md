@@ -1,0 +1,49 @@
+# Can a buyer tell when to wait?
+
+A buyer willing to pay the current ask has two reasons to act now. The offer could vanish, and the shares that disappear could be the most valuable ones. In this replay, an attempt to predict the right time **missed nine of the eleven cheaper purchases**.
+
+[Run the comparison](../research/timing.py) · [Inspect the 91 cells](../research/data/timing_cells.csv) · [Inputs and rebuild](../research/data/README.md#choosing-when-to-buy) · [Tests](../tests/test_timing.py)
+
+```sh
+python3 -m research.timing
+python3 -m research.timing --edge-bp 50
+```
+
+The default assumes that the buyer values one share 1¢ above the initial ask including fees. Try 50 basis points for half a cent. The experiment takes the desire to buy as given. It cannot tell whether the buyer was right about the election.
+
+## Make the choice before the next update
+
+The [first-drop study](arrival-clocks.md) starts with a price move. Here the clock sets the starting points every five minutes. Use two scheduled hours per region, minutes 5 through 55 inclusive. Check both sides of every question. Require five shares offered at 5–90¢ and price and quantity evidence at most 30 seconds old. Source and receipt times must both precede each check.
+
+**Now** sends at that ask. **Wait** checks again in five seconds and sends at the refreshed ask only if it still qualifies and has not risen. One second after each submission, check for five shares at the limit or better. Charge that displayed ask plus `0.04 × p × (1 − p)` per share. An unsuccessful attempt contributes zero. A successful display check cannot establish a fill.
+
+Let `e` be the buyer's edge over the initial all-in ask. In one attempt the value per share is `e + saving` if the offer passes, where the saving is measured from the initial all-in ask. A better price on arrival can help either buyer.
+
+**Example.** Before May 16, the history panel had just 37 eligible starts. Summing one share per start, Wait saved 11.92¢ more than Now. Five starts passed only for Now and none passed only for Wait. With a 1¢ edge, the pooled forecast for Wait is `(11.92 − 5 × 1) / 37 = +0.187¢` per share. That rule chose to wait in all 18 May 16 starts. It lost access six times and obtained a lower price once.
+
+## Does the current book help?
+
+For each test date use only **strictly earlier dates** from a separate ten-date history panel. The five test dates never enter training. Keep a second forecast grouped by three things observable at the decision.
+
+- Initial ask below 20¢, from 20¢ to below 70¢, or at least 70¢.
+- Whether the last usable size observation is more than ten seconds old.
+- Whether at least five distinct source timestamps are represented in the last minute of received price changes and at least 20% have a delay over one second. Use the largest observed delay per timestamp.
+
+The forecast averages the historical difference in value per share in that group, adding the weight of 25 observations at the pooled mean. Wait only if the forecast is positive. Missing history and ties choose Now. These inputs, the five-second wait, the shrinkage weight and the 1¢ scenario were fixed before scoring the new windows. Related archives had already been studied.
+
+| Rule | Chose Wait | Caught a cheaper purchase | Passed | Scenario value, cents per five-share intent |
+|---|---:|---:|---:|---:|
+| Now | 0 | 0 | 141 | 3.783 |
+| Wait | 144 | 11 | 115 | 3.305 |
+| Pooled history | 18 | 1 | 135 | 3.455 |
+| History by group | 42 | 2 | 133 | 3.433 |
+
+Average within date first, then across five dates. August 8 contributes zero. Removing any one date still leaves the grouped rule behind Now. With half a cent of assumed edge, it pulls ahead, but removing June 16 reverses that comparison.
+
+## Why the average can mislead
+
+Of 144 starts, **115** passed both checks, **26** passed only for Now, none passed only for Wait and **3** passed neither. Of the 115 shared purchases, 104 had the same price. The remaining eleven saved $1.3211242 across five shares each. At 1¢ per share the other 26 cost Wait $1.30 in missed value. The pooled advantage of waiting was just over **two cents in total**.
+
+Ten price improvements came on June 16, which supplied 74 starts. Give each start the same weight and the two fixed rules tie at **1.016¢** of assumed edge. Give each date the same weight and they tie at **0.431¢**. Both are retrospective sensitivity checks. Neither was available to the buyer.
+
+The strongest assumption is that the valuation stays fixed even conditional on losing the offer. News can change both the probability of winning and the likelihood of finding the shares. These are separate hypothetical purchases, sometimes on opposite sides of one question. They need not share a coherent valuation or a bankroll. No election outcomes enter the forecast or the score. A useful next test would record, before each attempt, an independent valuation and which news version the buyer had actually received.

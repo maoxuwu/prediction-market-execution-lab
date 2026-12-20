@@ -68,3 +68,5 @@ Which data arrived late? Of 14,638 snapshot records, 2,382 have a receipt gap ab
 Resetting evidence at every snapshot instead also changes the level of reported earnings. Now goes from −$0.265 to +$1.592 as three shared losing purchases disappear. Neither archive convention tells us what an actual order would have received. The collector's clock measures its view. It cannot certify the matching engine's state.
 
 The same dates have been used to develop execution checks. The catalogue is retrospective, observations cluster within races and the largest effects come from a few events. This is a sensitivity analysis. It offers no reliable rule to always act, always wait or even enter.
+
+[Could earlier elections tell this buyer when to wait?](timing.md)
