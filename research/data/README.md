@@ -703,3 +703,14 @@ For the optional offline rebuild use [the same layout](#verify-or-rebuild), Pyth
 python3 -m research.rebuild_timing INPUT timing_cells.csv
 cmp timing_cells.csv research/data/timing_cells.csv
 ```
+
+### Why waiting failed
+
+[Misses](timing_misses.csv) uses only the twelve test hours and the same catalogue, credits and licence as [the timing comparison](#choosing-when-to-buy). Each row counts starts and the subset where only Now passed. The five remaining columns partition that subset. A high ask exceeds the original limit before sending or the refreshed one at arrival. Expiry means the first failed check lacked usable evidence and the entire delayed path passes if the earliest acceptable observation stays fixed at start minus 30 seconds. This permits evidence up to 35 seconds old at send and 36 at arrival. Other failures remain unresolved. No check may use a message received at or after that check.
+
+`shift_seconds=150` moves all eleven decisions in each hour by half a grid interval. These dates overlap the first grid. The diagnostic was designed after examining the original comparison and does not change the rule or scores.
+
+```sh
+python3 -m research.rebuild_misses INPUT timing_misses.csv
+cmp timing_misses.csv research/data/timing_misses.csv
+```

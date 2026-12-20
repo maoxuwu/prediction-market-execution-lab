@@ -19,7 +19,7 @@ The [first-drop study](arrival-clocks.md) starts with a price move. Here the clo
 
 Let `e` be the buyer's edge over the initial all-in ask. In one attempt the value per share is `e + saving` if the offer passes, where the saving is measured from the initial all-in ask. A better price on arrival can help either buyer.
 
-**Example.** Before May 16, the history panel had just 37 eligible starts. Summing one share per start, Wait saved 11.92¢ more than Now. Five starts passed only for Now and none passed only for Wait. With a 1¢ edge, the pooled forecast for Wait is `(11.92 − 5 × 1) / 37 = +0.187¢` per share. That rule chose to wait in all 18 May 16 starts. It lost access six times and obtained a lower price once.
+**Example.** Before May 16, the history panel had just 37 eligible starts. Summing one share per start, Wait saved 11.92¢ more than Now. Five starts passed only for Now and none passed only for Wait. With a 1¢ edge, the pooled forecast for Wait is `(11.92 − 5 × 1) / 37 = +0.187¢` per share. That rule chose to wait in all 18 May 16 starts. Only Now passed six times. Wait saw a lower price once.
 
 ## Does the current book help?
 
@@ -45,5 +45,20 @@ Average within date first, then across five dates. August 8 contributes zero. Re
 Of 144 starts, **115** passed both checks, **26** passed only for Now, none passed only for Wait and **3** passed neither. Of the 115 shared purchases, 104 had the same price. The remaining eleven saved $1.3211242 across five shares each. At 1¢ per share the other 26 cost Wait $1.30 in missed value. The pooled advantage of waiting was just over **two cents in total**.
 
 Ten price improvements came on June 16, which supplied 74 starts. Give each start the same weight and the two fixed rules tie at **1.016¢** of assumed edge. Give each date the same weight and they tie at **0.431¢**. Both are retrospective sensitivity checks. Neither was available to the buyer.
+
+## Did the offer disappear, or did the evidence expire?
+
+Suppose the latest size update was 27 seconds old at the start. With no more messages, Now can still verify it on arrival at age 28. Wait sees a 32-second-old observation when it is time to send. The researcher's 30-second cutoff alone can produce a miss.
+
+For each Now-only start, the audit checks for an ask above the applicable limit, either at the five-second check or on arrival one second later. It then keeps the earliest acceptable source time fixed at 30 seconds before the start. Each check still uses only messages already received. An expiry counts only if this change lets Wait pass **both** checks.
+
+| Decision grid | Starts | Only Now passed | Ask above limit | Explained by expiry | Other |
+|---|---:|---:|---:|---:|---:|
+| Original | 144 | 26 | 12 | 12 | 2 |
+| Same hours, 150 seconds later at each start | 139 | 34 | 12 | 20 | 2 |
+
+On the original grid, seven price failures occurred before sending and five on arrival, where the refreshed limit can be lower. Ten expiries occurred before sending and two on arrival. An older observation cannot establish that the shares were still there. The original scores stand. The second grid checks sensitivity to the clock on the same election dates.
+
+[Daily counts](../research/data/timing_misses.csv) · [Rebuild the diagnostic](../research/rebuild_misses.py)
 
 The strongest assumption is that the valuation stays fixed even conditional on losing the offer. News can change both the probability of winning and the likelihood of finding the shares. These are separate hypothetical purchases, sometimes on opposite sides of one question. They need not share a coherent valuation or a bankroll. No election outcomes enter the forecast or the score. A useful next test would record, before each attempt, an independent valuation and which news version the buyer had actually received.
