@@ -91,6 +91,22 @@ A few large savings pull the first mean above zero. The second rule uses informa
 
 Run `python3 -m research.offsets` or change the assumed edge with `--edge-bp 200`. [Counts and assumptions](../research/data/README.md#shifting-the-clock) · [Code](../research/offsets.py) · [Tests](../tests/test_offsets.py)
 
+## Does the cutoff move with the replay?
+
+A buyer waits five seconds and delivery takes one more. If the replay accepts size observations for 30 seconds, a quote already 24 seconds old can just make it to delivery. Start one second later and the same evidence expires. This can happen even on a book with no new messages.
+
+Match adjacent starts with the same side, bid, ask, displayed ask size, size timestamp and five-share bid availability. At each start score Wait minus Now for five shares with a 1¢ edge per share. The table shows the **earlier score minus the later score**, averaged across pairs. A positive value means waiting looks worse one second later.
+
+| Age crossed | Pairs | 30s window, 1s delay | Change one setting | Same pairs after change |
+|---|---:|---:|---|---:|
+| 10s | 1,230 | −0.110¢ | Shorten window to 16s | +3.813¢ |
+| 20s | 836 | −0.054¢ | Increase delay to 5s | +3.499¢ |
+| 24s | 750 | +4.056¢ | Increase delay to 5s | −0.015¢ |
+
+**Among the ages tested, the largest drop follows the evidence rule.** Increasing the delay moves it from 24 to 20 seconds. A large drop can even be created at ten seconds by changing the window alone. This retrospective check uses overlapping observations. It cannot tell us when orders left the book or when a trader should act.
+
+Run `python3 -m research.cutoff`. [Matched counts](../research/data/README.md#changing-the-size-window) · [Code](../research/cutoff.py) · [Tests](../tests/test_cutoff.py)
+
 ## What if the buyer's valuation is wrong?
 
 The strongest assumption is that the valuation stays fixed even conditional on losing the offer. Consider a hypothetical group where 20% of starts pass only for Now and 3% only for Wait. Suppose the chance of a $1 payout is one percentage point above the original estimate for the first set and one point below it for the second. Even if the other states offset this change to preserve the overall estimate, Wait loses another `(0.20 + 0.03) × 1¢ = 0.23¢` per share relative to Now. News can change both the probability of winning and the likelihood of finding the shares.
