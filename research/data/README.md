@@ -759,3 +759,21 @@ python3 -m research.rebuild_swiss /path/to/swissvotes_dataset.csv | cmp - resear
 ```
 
 The original file had SHA-256 `81b6291dadc75a27cb3186c14469709d7644869e5dc2b14cb9f990311786ea77`. The rebuild checks a narrower digest so that changes outside the study years and columns can be harmless. It uses the 15 columns in `FIELDS`, in original record order, tab-separated after CSV parsing, with LF after every row and no header. A change to the selected projection stops the rebuild. A matching projection does not date the release of an earlier version.
+
+## UK by-elections
+
+[retention.csv](retention.csv) supports the [fixed-weight comparison](../../docs/retention.md). Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). This is an independent analysis. No endorsement is implied.
+
+The UK Parliament results pages for Parliaments [55](https://electionresults.parliament.uk/parliament-periods/55), [56](https://electionresults.parliament.uk/parliament-periods/56), [57](https://electionresults.parliament.uk/parliament-periods/57) and [58](https://electionresults.parliament.uk/parliament-periods/58) were checked on 20 December 2026. They list 21, 10, 5 and 23 Commons by-elections on 46 dates. Each election links to its predecessor in the same constituency. Every predecessor here is the opening general election of that Parliament. The [2010–15 calendar](https://www.parliament.uk/about/how/elections-and-voting/by-elections/by-elections-2010/) records that the earlier Oldham East and Saddleworth election was void. Exclude its by-election from training. This leaves 58 observations on 45 dates.
+
+Each row gives the Parliament number, ISO by-election date, the opening margin as a fraction of valid votes rounded to 15 decimal places and a flag for a hold. Compare the winners’ parliamentary party identifiers, treating an independent as a different label. A missing link alone does not establish that a party was absent. For the one unresolved roster, check [Richmond Park’s declaration](https://www.kingston.gov.uk/ward-elections/2016-december-richmond-park-election-results). The council page was used to check the fact of non-entry. The file contains no council table or personal fields.
+
+Two by-election tables needed further checks against [Commons Library briefing 7417](https://commonslibrary.parliament.uk/research-briefings/CBP-7417/). At [Sheffield, Brightside and Hillsborough](https://electionresults.parliament.uk/elections/3932), the leading row exceeded the total implied by the summary by 900 votes. At [Sleaford and North Hykeham](https://electionresults.parliament.uk/elections/3937), the rows fell short by 3,363 votes. Both winning parties were confirmed. The forecast uses the margin at the earlier general election. By-election vote counts do not enter the estimates.
+
+The derived CSV is UTF-8 with LF endings. Its SHA-256 is `3df9dfbf2ebf52414d5b779c82a919eec54a2b1bb0f4d48853d44f2346cc8baa`. The replay verifies this digest. To check the transformation separately with compatible local English-language pages, name the index pages `term-55.html` through `term-58.html` and each result page after its numeric election ID, for example `3936.html`. The [optional reader](../rebuild_retention.py) checks the calendar, party comparisons, totals and the two specific row discrepancies. It makes no network requests.
+
+```sh
+LC_ALL=C python3 -m research.rebuild_retention INPUT_FOLDER | cmp - research/data/retention.csv
+```
+
+The source may change. Matching a derived file cannot date the original publication of an individual result.
