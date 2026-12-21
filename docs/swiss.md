@@ -11,6 +11,8 @@ python3 -m research.swiss --daily
 
 These commands work offline. [Data and rebuild](../research/data/README.md#swiss-federal-votes) · [Scoring code](../research/swiss.py) · [Tests](../tests/test_swiss.py)
 
+[How many proposals passed, and which ones?](winners.md)
+
 ## How much did one Sunday matter?
 
 ![Ten of 42 leave-one-date-out estimates favour advice alone. Dropping February 2022 makes the biggest difference.](swiss.svg)

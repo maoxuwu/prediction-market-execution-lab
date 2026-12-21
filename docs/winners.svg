@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="514" viewBox="0 0 1000 514" role="img" aria-labelledby="title description">
+<title id="title">How much did the count and the identities contribute?</title>
+<desc id="description">Change from independent forecasts in log loss per item. The count improves and the identities worsen in the Czech replay. The signs reverse for Swiss ballots.</desc>
+<rect width="1000" height="514" rx="14" fill="#faf9f5"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#142d3e">
+<text x="32" y="45" font-size="29" font-weight="700" text-anchor="start" fill="#142d3e">Two ways to change the score</text>
+<text x="32" y="77" font-size="19" font-weight="400" text-anchor="start" fill="#142d3e">Change in log loss per item from independence, averaged over voting dates</text>
+<text x="285" y="116" font-size="16" font-weight="700" text-anchor="start" fill="#086753">Lower loss</text>
+<text x="858" y="116" font-size="16" font-weight="700" text-anchor="end" fill="#a23b22">Higher loss</text>
+<path d="M263 134 V445" stroke="#d7dcd9" stroke-width="1.5"/>
+<text x="263" y="469" font-size="15" font-weight="400" text-anchor="middle" fill="#142d3e">-0.03</text>
+<path d="M382 134 V445" stroke="#d7dcd9" stroke-width="1.5"/>
+<text x="382" y="469" font-size="15" font-weight="400" text-anchor="middle" fill="#142d3e">-0.02</text>
+<path d="M501 134 V445" stroke="#d7dcd9" stroke-width="1.5"/>
+<text x="501" y="469" font-size="15" font-weight="400" text-anchor="middle" fill="#142d3e">-0.01</text>
+<path d="M620 134 V445" stroke="#263f4a" stroke-width="1.5"/>
+<text x="620" y="469" font-size="15" font-weight="400" text-anchor="middle" fill="#142d3e">0</text>
+<path d="M739 134 V445" stroke="#d7dcd9" stroke-width="1.5"/>
+<text x="739" y="469" font-size="15" font-weight="400" text-anchor="middle" fill="#142d3e">+0.01</text>
+<path d="M858 134 V445" stroke="#d7dcd9" stroke-width="1.5"/>
+<text x="858" y="469" font-size="15" font-weight="400" text-anchor="middle" fill="#142d3e">+0.02</text>
+<text x="32" y="148" font-size="18" font-weight="700" text-anchor="start" fill="#142d3e">Czech runoffs · 11 dates</text>
+<text x="48" y="190" font-size="17" font-weight="400" text-anchor="start" fill="#142d3e">How many</text>
+<rect x="284.60" y="174" width="335.40" height="20" rx="2" fill="#086753"/>
+<text x="968" y="190" font-size="18" font-weight="400" text-anchor="end" fill="#086753">-0.028185</text>
+<text x="48" y="226" font-size="17" font-weight="400" text-anchor="start" fill="#142d3e">Which ones</text>
+<rect x="620.00" y="210" width="57.07" height="20" rx="2" fill="#a23b22"/>
+<text x="968" y="226" font-size="18" font-weight="400" text-anchor="end" fill="#a23b22">+0.004796</text>
+<text x="48" y="262" font-size="17" font-weight="700" text-anchor="start" fill="#142d3e">Combined</text>
+<rect x="341.68" y="246" width="278.32" height="20" rx="2" fill="#086753"/>
+<text x="968" y="262" font-size="18" font-weight="700" text-anchor="end" fill="#086753">-0.023389</text>
+<text x="32" y="307" font-size="18" font-weight="700" text-anchor="start" fill="#142d3e">Swiss votes · 42 dates</text>
+<text x="48" y="349" font-size="17" font-weight="400" text-anchor="start" fill="#142d3e">How many</text>
+<rect x="620.00" y="333" width="168.22" height="20" rx="2" fill="#a23b22"/>
+<text x="968" y="349" font-size="18" font-weight="400" text-anchor="end" fill="#a23b22">+0.014136</text>
+<text x="48" y="385" font-size="17" font-weight="400" text-anchor="start" fill="#142d3e">Which ones</text>
+<rect x="586.09" y="369" width="33.91" height="20" rx="2" fill="#086753"/>
+<text x="968" y="385" font-size="18" font-weight="400" text-anchor="end" fill="#086753">-0.002850</text>
+<text x="48" y="421" font-size="17" font-weight="700" text-anchor="start" fill="#142d3e">Combined</text>
+<rect x="620.00" y="405" width="134.30" height="20" rx="2" fill="#a23b22"/>
+<text x="968" y="421" font-size="18" font-weight="700" text-anchor="end" fill="#a23b22">+0.011286</text>
+<path d="M32 278 H968" stroke="#afbbb9" stroke-width="1"/>
+<text x="32" y="498" font-size="14" font-weight="400" text-anchor="start" fill="#142d3e">Adapted from ČSÚ © 2026 and Swissvotes, Année Politique Suisse, Universität Bern · CC BY 4.0</text>
+</g></svg>

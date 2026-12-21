@@ -88,6 +88,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | Can rounding change which forecast wins? | `python3 -m research.precision` | [Two histories with the same whole percentages](docs/precision.md) |
 | Can the order of tied shares settle the score? | `python3 -m research.ranks` | [Eight checks or nine?](docs/ranks.md) |
 | Do the same district odds imply the same chance of a majority? | `python3 -m research.counts` | [How many leaders win together?](docs/counts.md) |
+| Can predicting the total get easier while picking the winners gets harder? | `python3 -m research.winners` | [How many won, and which ones?](docs/winners.md) |
 | Can a win probability tell you the chance of a 20-point margin? | `python3 -m research.share_shape --example` | [Two vote-share distributions](docs/share-shape.md) |
 | Would a smaller weight on the election margin help? | `python3 -m research.retention` | [38 UK by-elections](docs/retention.md) |
 | Did a stronger parliamentary majority help? | `python3 -m research.swiss` | [42 Swiss voting days](docs/swiss.md) |
