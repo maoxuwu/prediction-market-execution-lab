@@ -72,6 +72,8 @@ Those choices can contradict each other. That makes the bound conservative. **Ev
 
 [Can identical district probabilities give different forecasts for the number of winners?](counts.md)
 
+[What can a win probability tell us about the margin?](share-shape.md)
+
 ## What the archive cannot tell us
 
 The XML files were generated in September 2026 and contain both rounds. Forecasts use only the current first-round lead and earlier elections. The archive cannot prove which version was available before each runoff. The decomposition and four-record stress test followed inspection of the historical errors. This is a retrospective scoring comparison with eleven test dates. It includes no market prices or evidence of a tradable return.
