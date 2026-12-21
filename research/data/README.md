@@ -790,6 +790,8 @@ The source may change. Matching a derived file cannot date the original publicat
 
 [Count distributions](../../docs/counts.md) · [Count chart](../../docs/counts.svg). These adaptations of the same Czech table compare independent races with a shared historical election under the attribution and licence below.
 
+[Equal chances and winner lists](../../docs/exchangeability.md) · [Chart](../../docs/exchangeability.svg). This adaptation retains the 2016 void on the forecast roster and checks both completions under the same attribution and licence.
+
 [Vote-share distributions](../../docs/share-shape.md) · [Prior and score chart](../../docs/share-shape.svg). The replay reconstructs the same leader’s runoff share from the stored threshold and lead, then compares additive and odds changes. The source and licence below apply.
 
 [Rank certificates](rank_weights.csv) · [How to verify the bounds](../../docs/ranks.md). The coefficients were computed from this anonymous table by rounding both shares to whole percentages and retaining selected rank comparisons. The file contains signed integer multipliers for three retrospective bounds. It uses zero-based source and target positions after excluding the partial row. The void row keeps its position.

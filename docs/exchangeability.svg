@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="522" viewBox="0 0 940 522" role="img" aria-labelledby="title desc">
+<title id="title">Change the assumption about who wins together</title>
+<desc id="desc">A conditional score rises above 350 million. With only equal win rates, its rescaled value is bounded above by about ten to the minus 21. A separate contrast between the two ends finishes at 2.43.</desc>
+<rect width="940" height="522" fill="#faf9f5"/>
+<g font-family="Arial, sans-serif" fill="#152d3a">
+<text x="34" y="32" text-anchor="start" fill="#152d3a" font-size="23" font-weight="700">One set of forecasts, two assumptions</text>
+<text x="34" y="55" text-anchor="start" fill="#152d3a" font-size="15" font-weight="400">Czech Senate runoffs   /   Cumulative products   /   Each grid step is a factor of 1,000</text>
+<path d="M93 442H710" stroke="#d1d8d5"/>
+<text x="82" y="447" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻²¹</text>
+<path d="M93 406H710" stroke="#d1d8d5"/>
+<text x="82" y="411" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻¹⁸</text>
+<path d="M93 370H710" stroke="#d1d8d5"/>
+<text x="82" y="375" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻¹⁵</text>
+<path d="M93 334H710" stroke="#d1d8d5"/>
+<text x="82" y="339" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻¹²</text>
+<path d="M93 298H710" stroke="#d1d8d5"/>
+<text x="82" y="303" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻⁹</text>
+<path d="M93 262H710" stroke="#d1d8d5"/>
+<text x="82" y="267" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻⁶</text>
+<path d="M93 226H710" stroke="#d1d8d5"/>
+<text x="82" y="231" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁻³</text>
+<path d="M93 190H710" stroke="#71858d"/>
+<text x="82" y="195" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">1</text>
+<path d="M93 154H710" stroke="#d1d8d5"/>
+<text x="82" y="159" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10³</text>
+<path d="M93 118H710" stroke="#d1d8d5"/>
+<text x="82" y="123" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁶</text>
+<path d="M93 82H710" stroke="#d1d8d5"/>
+<text x="82" y="87" text-anchor="end" fill="#3f5661" font-size="15" font-weight="400">10⁹</text>
+<text x="93.0" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">Start</text>
+<text x="149.09" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2004</text>
+<text x="205.18" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2006</text>
+<text x="261.27" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2008</text>
+<text x="317.36" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2010</text>
+<text x="373.45" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2012</text>
+<text x="429.55" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2014</text>
+<text x="485.64" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2016</text>
+<text x="541.73" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2018</text>
+<text x="597.82" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2020</text>
+<text x="653.91" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2022</text>
+<text x="710.0" y="475" text-anchor="middle" fill="#435d66" font-size="14" font-weight="400">2024</text>
+<polyline points="93.0,190.0 149.09,183.13 205.18,164.82 261.27,157.4 317.36,144.1 373.45,134.95 429.55,123.06 485.64,125.29 541.73,121.31 597.82,98.92 653.91,98.48 710.0,87.43" stroke="#00685e" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="149.09" cy="183.13" r="3.5" fill="#00685e"/>
+<circle cx="205.18" cy="164.82" r="3.5" fill="#00685e"/>
+<circle cx="261.27" cy="157.4" r="3.5" fill="#00685e"/>
+<circle cx="317.36" cy="144.1" r="3.5" fill="#00685e"/>
+<circle cx="373.45" cy="134.95" r="3.5" fill="#00685e"/>
+<circle cx="429.55" cy="123.06" r="3.5" fill="#00685e"/>
+<circle cx="485.64" cy="125.29" r="3.5" fill="#00685e"/>
+<circle cx="541.73" cy="121.31" r="3.5" fill="#00685e"/>
+<circle cx="597.82" cy="98.92" r="3.5" fill="#00685e"/>
+<circle cx="653.91" cy="98.48" r="3.5" fill="#00685e"/>
+<circle cx="710.0" cy="87.43" r="3.5" fill="#00685e"/>
+<text x="731" y="82.43" text-anchor="start" fill="#00685e" font-size="16" font-weight="700">Uniform winner lists</text>
+<text x="731" y="104.43" text-anchor="start" fill="#00685e" font-size="18" font-weight="400">3.53 × 10⁸</text>
+<polyline points="93.0,190.0 149.09,190.0 205.18,190.0 261.27,190.0 317.36,190.0 373.45,190.0 429.55,190.0 485.64,190.0 541.73,188.32 597.82,185.36 653.91,185.36 710.0,185.36" stroke="#234d9c" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="149.09" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="205.18" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="261.27" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="317.36" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="373.45" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="429.55" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="485.64" cy="190.0" r="3.5" fill="#234d9c"/>
+<circle cx="541.73" cy="188.32" r="3.5" fill="#234d9c"/>
+<circle cx="597.82" cy="185.36" r="3.5" fill="#234d9c"/>
+<circle cx="653.91" cy="185.36" r="3.5" fill="#234d9c"/>
+<circle cx="710.0" cy="185.36" r="3.5" fill="#234d9c"/>
+<text x="731" y="180.36" text-anchor="start" fill="#234d9c" font-size="16" font-weight="700">End-group contrast</text>
+<text x="731" y="202.36" text-anchor="start" fill="#234d9c" font-size="18" font-weight="400">2.43</text>
+<polyline points="93.0,190.0 149.09,212.33 205.18,233.53 261.27,254.63 317.36,270.31 373.45,290.96 429.55,315.23 485.64,354.14 541.73,384.65 597.82,391.69 653.91,421.21 710.0,441.02" stroke="#9c3e17" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<circle cx="149.09" cy="212.33" r="3.5" fill="#9c3e17"/>
+<circle cx="205.18" cy="233.53" r="3.5" fill="#9c3e17"/>
+<circle cx="261.27" cy="254.63" r="3.5" fill="#9c3e17"/>
+<circle cx="317.36" cy="270.31" r="3.5" fill="#9c3e17"/>
+<circle cx="373.45" cy="290.96" r="3.5" fill="#9c3e17"/>
+<circle cx="429.55" cy="315.23" r="3.5" fill="#9c3e17"/>
+<circle cx="485.64" cy="354.14" r="3.5" fill="#9c3e17"/>
+<circle cx="541.73" cy="384.65" r="3.5" fill="#9c3e17"/>
+<circle cx="597.82" cy="391.69" r="3.5" fill="#9c3e17"/>
+<circle cx="653.91" cy="421.21" r="3.5" fill="#9c3e17"/>
+<circle cx="710.0" cy="441.02" r="3.5" fill="#9c3e17"/>
+<text x="731" y="436.02" text-anchor="start" fill="#9c3e17" font-size="16" font-weight="700">Rescaling ceiling</text>
+<text x="731" y="458.02" text-anchor="start" fill="#9c3e17" font-size="18" font-weight="400">1.21 × 10⁻²¹</text>
+<text x="34" y="506" text-anchor="start" fill="#152d3a" font-size="14" font-weight="400">2016 uses the less favourable completion. The dashed line is an upper bound on a rescaled score.</text>
+</g>
+</svg>
