@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="548" viewBox="0 0 1100 548" role="img" aria-labelledby="title desc">
+<title id="title">A jump in the cost comparison at 0.59919</title>
+<desc id="desc">Czech Senate runoffs from 2004 through 2012. The loss gap drops inside the second of two adjacent intervals. Moving the same mass into the first interval or the second gives opposite signs for average loss.</desc>
+<rect width="1100" height="548" fill="#fbfaf6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="43" font-size="29" font-weight="700" text-anchor="start" fill="#122f40">A small shift can change which forecast wins</text>
+<text x="36" y="74" font-size="18" font-weight="400" text-anchor="start" fill="#425d6a">Czech Senate runoffs, 2004–2012     /     Five elections with equal weight</text>
+<text x="81" y="119" font-size="19" font-weight="700" text-anchor="start" fill="#122f40">Cost gap across thresholds</text>
+<text x="764" y="119" font-size="19" font-weight="700" text-anchor="start" fill="#122f40">Two places to move 9.9%</text>
+<text x="81.0" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.00</text>
+<text x="190.4" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.20</text>
+<text x="299.8" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.40</text>
+<text x="409.2" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.60</text>
+<text x="518.6" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.80</text>
+<text x="628.0" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">1.00</text>
+<polyline points="81.000,386.000 628.000,386.000" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="70" y="391.0" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">-0.12</text>
+<polyline points="81.000,333.111 628.000,333.111" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="70" y="338.11111111111114" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">-0.08</text>
+<polyline points="81.000,280.222 628.000,280.222" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="70" y="285.22222222222223" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">-0.04</text>
+<polyline points="81.000,227.333 628.000,227.333" fill="none" stroke="#425d6a" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="70" y="232.33333333333334" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">0.00</text>
+<polyline points="81.000,174.444 628.000,174.444" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="70" y="179.44444444444446" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">0.04</text>
+<polyline points="81.000,227.333 283.833,227.333 283.833,220.934 284.642,220.949 284.642,214.801 289.347,214.973 289.347,208.909 290.876,208.992 290.876,212.750 291.625,212.804 291.625,216.721 292.614,216.811 292.614,210.574 292.979,210.614 292.979,204.616 296.885,205.113 296.885,198.956 301.455,199.624 301.455,193.777 303.133,194.052 303.133,188.011 307.466,188.802 307.466,187.118 307.628,187.153 307.628,185.475 310.299,186.153 310.299,190.259 328.827,195.299 328.827,184.585 329.616,184.828 329.616,183.937 332.556,184.947 332.556,178.638 333.553,179.036 333.553,183.732 339.551,186.239 339.551,195.498 342.007,196.613 342.007,205.960 342.477,206.190 342.477,210.872 344.072,211.681 344.072,206.402 344.581,206.670 344.581,201.595 345.562,202.129 345.562,197.071 346.607,197.659 346.607,192.620 347.578,193.184 347.578,187.969 351.085,190.068 351.085,189.941 353.302,191.350 353.302,196.414 354.591,197.257 354.591,202.344 355.932,203.246 355.932,198.187 358.562,200.006 358.562,194.996 360.465,196.347 360.465,191.373 360.589,191.463 360.589,191.681 362.080,192.820 362.080,187.876 362.872,188.496 362.872,193.543 362.968,193.620 362.968,188.692 363.204,188.885 363.204,184.144 365.308,185.906 365.308,181.202 365.597,181.450 365.597,176.571 368.227,178.869 368.227,174.039 368.630,174.398 368.630,179.548 370.985,181.692 370.985,176.913 371.541,177.430 371.541,182.633 374.491,185.426 374.491,180.712 379.149,185.209 379.149,190.548 380.652,192.026 380.652,183.168 381.486,184.019 381.486,179.605 382.276,180.424 382.276,176.024 384.672,178.552 384.672,183.989 386.589,186.046 386.589,181.723 389.403,184.793 389.403,180.521 389.746,180.902 389.746,182.212 396.994,190.518 396.994,186.223 399.173,188.760 399.173,194.676 401.679,197.642 401.679,189.537 405.772,194.525 405.772,190.393 406.000,190.676 406.000,186.701 408.755,190.159 408.755,196.028 411.103,199.018 411.103,242.850 414.860,245.817 414.860,242.001 415.612,242.608 415.612,234.710 417.980,236.711 417.980,242.977 417.986,242.983 417.986,239.222 419.840,240.856 419.840,237.129 423.074,240.038 423.074,246.162 424.056,247.063 424.056,277.099 424.616,277.342 424.616,273.560 431.822,276.821 431.822,341.150 432.442,341.130 432.442,337.494 434.936,337.463 434.936,334.006 437.750,334.022 437.750,330.615 440.201,330.673 440.201,323.947 440.365,323.957 440.365,320.468 441.958,320.592 441.958,317.261 446.607,317.706 446.607,346.634 449.495,345.514 449.495,342.318 450.772,341.846 450.772,338.673 452.087,338.210 452.087,334.939 452.590,334.771 452.590,370.601 452.622,370.575 452.622,367.435 466.703,356.187 466.703,353.187 468.844,351.516 468.844,348.667 471.659,346.521 471.659,343.722 472.884,342.809 472.884,339.925 480.808,334.174 480.808,331.437 481.459,330.976 481.459,328.251 482.838,327.302 482.838,324.703 494.044,317.186 494.044,314.788 499.427,311.273 499.427,308.971 500.442,308.326 500.442,306.042 504.119,303.774 504.119,301.555 508.790,298.757 508.790,296.541 514.572,293.184 514.572,291.153 515.079,290.868 515.079,288.846 515.868,288.416 515.868,286.408 525.162,281.512 525.162,279.670 526.269,279.107 526.269,275.324 528.663,274.195 528.663,272.416 531.609,271.079 531.609,269.286 533.327,268.539 533.327,259.737 534.736,259.255 534.736,257.585 535.276,257.410 535.276,255.749 536.781,255.288 536.781,252.021 541.816,250.659 541.816,247.572 546.852,246.390 546.852,240.578 548.184,240.361 548.184,238.876 549.857,238.634 549.857,237.235 553.477,236.776 553.477,235.391 556.995,235.010 556.995,233.690 557.841,233.614 557.841,232.358 561.758,232.078 561.758,230.892 566.961,230.612 566.961,229.519 567.672,229.494 567.672,228.414 571.196,228.350 571.196,227.333 628.000,227.333" fill="none" stroke="#006b64" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="81.000,227.333 299.800,227.333 327.150,194.278 381.850,194.278 480.310,313.278 551.420,227.333 628.000,227.333" fill="none" stroke="#b64324" stroke-width="2.6" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="764.0" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.598</text>
+<text x="906.0" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.599</text>
+<text x="1048.0" y="412" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">0.600</text>
+<polyline points="764.000,386.000 1048.000,386.000" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="753" y="391.0" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">0.022</text>
+<polyline points="764.000,314.600 1048.000,314.600" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="753" y="319.59999999999997" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">0.025</text>
+<polyline points="764.000,243.200 1048.000,243.200" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="753" y="248.2" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">0.028</text>
+<polyline points="764.000,171.800 1048.000,171.800" fill="none" stroke="#d0dcda" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="753" y="176.8" font-size="15" font-weight="400" text-anchor="end" fill="#425d6a">0.031</text>
+<polyline points="764.000,225.801 932.487,240.468 932.487,346.102 1048.000,356.301" fill="none" stroke="#006b64" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="932.487,240.820 932.487,163.000" fill="none" stroke="#425d6a" stroke-width="1.2" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<text x="932.4869416298026" y="156" font-size="15" font-weight="400" text-anchor="middle" fill="#425d6a">Jump at 0.59919</text>
+<polyline points="767.000,378.000 903.000,378.000" fill="none" stroke="#b64324" stroke-width="6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="835" y="454" font-size="18" font-weight="700" text-anchor="middle" fill="#b64324">+0.000105</text>
+<polyline points="909.000,378.000 1045.000,378.000" fill="none" stroke="#006b64" stroke-width="6" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="977" y="454" font-size="18" font-weight="700" text-anchor="middle" fill="#006b64">-0.000180</text>
+<polyline points="81.000,449.000 119.000,449.000" fill="none" stroke="#006b64" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="131" y="454" font-size="16" font-weight="400" text-anchor="start" fill="#122f40">Lead minus history</text>
+<polyline points="342.000,449.000 380.000,449.000" fill="none" stroke="#b64324" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="393" y="454" font-size="16" font-weight="400" text-anchor="start" fill="#122f40">Guide for the bound</text>
+<text x="81" y="494" font-size="16" font-weight="400" text-anchor="start" fill="#425d6a">Lower values favour the lead forecast.</text>
+<text x="81" y="518" font-size="16" font-weight="400" text-anchor="start" fill="#425d6a">Horizontal axes show the cost of a false win call.</text>
+<text x="906" y="494" font-size="16" font-weight="400" text-anchor="middle" fill="#425d6a">Average gap after each move</text>
+<text x="906" y="518" font-size="16" font-weight="400" text-anchor="middle" fill="#425d6a">Same mean distance of 0.00495</text>
+</g>
+</svg>
