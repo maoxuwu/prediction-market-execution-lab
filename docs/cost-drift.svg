@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="508" viewBox="0 0 1110 508" role="img" aria-labelledby="title desc">
+<title id="title">Changing the cost of a wrong call between elections</title>
+<desc id="desc">Each row adds two contributions to the same eleven-election loss difference. Only the increase from 0.50 to 0.53 favours the original forecast among these four cases.</desc>
+<rect width="1110" height="508" fill="#fdfbf6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="46" font-size="30" font-weight="700" text-anchor="start" fill="#142f40">Why the same forecasts can trade places</text>
+<text x="36" y="77" font-size="18" font-weight="400" text-anchor="start" fill="#415b6b">Loss of the upward shift minus loss of the original lead forecast. Each election has equal weight.</text>
+<line x1="36" y1="101" x2="1074" y2="101" stroke="#142f40" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="36" y="132" font-size="18" font-weight="700" text-anchor="start" fill="#142f40">2004–2012</text>
+<text x="256" y="132" font-size="18" font-weight="700" text-anchor="start" fill="#142f40">2014–2024</text>
+<text x="36" y="158" font-size="15" font-weight="400" text-anchor="start" fill="#415b6b">Cost</text>
+<text x="208" y="158" font-size="15" font-weight="400" text-anchor="end" fill="#415b6b">Contribution</text>
+<text x="256" y="158" font-size="15" font-weight="400" text-anchor="start" fill="#415b6b">Cost</text>
+<text x="428" y="158" font-size="15" font-weight="400" text-anchor="end" fill="#415b6b">Contribution</text>
+<text x="510" y="132" font-size="18" font-weight="700" text-anchor="start" fill="#006a63">Shift wins</text>
+<text x="962" y="132" font-size="18" font-weight="700" text-anchor="end" fill="#b83e22">Original wins</text>
+<text x="1074" y="158" font-size="15" font-weight="400" text-anchor="end" fill="#415b6b">Total</text>
+<line x1="510.0" y1="173" x2="510.0" y2="422" stroke="#ccd8d9" stroke-width="1" stroke-dasharray="none"/>
+<text x="510.0" y="160" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6b">−0.015</text>
+<line x1="623.0" y1="173" x2="623.0" y2="422" stroke="#ccd8d9" stroke-width="1" stroke-dasharray="none"/>
+<text x="623.0" y="160" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6b">−0.010</text>
+<line x1="736.0" y1="173" x2="736.0" y2="422" stroke="#ccd8d9" stroke-width="1" stroke-dasharray="none"/>
+<text x="736.0" y="160" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6b">−0.005</text>
+<line x1="849.0" y1="173" x2="849.0" y2="422" stroke="#415b6b" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="849.0" y="160" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6b">0</text>
+<line x1="962.0" y1="173" x2="962.0" y2="422" stroke="#ccd8d9" stroke-width="1" stroke-dasharray="none"/>
+<text x="962.0" y="160" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6b">+0.005</text>
+<text x="36" y="208" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.50</text>
+<text x="208" y="208" font-size="19" font-weight="400" text-anchor="end" fill="#006a63">−0.000065</text>
+<text x="256" y="208" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.50</text>
+<text x="428" y="208" font-size="19" font-weight="400" text-anchor="end" fill="#006a63">−0.005924</text>
+<line x1="849" y1="202" x2="713.66" y2="202" stroke="#006a63" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="713.66" cy="202" r="7" fill="#006a63" stroke="#006a63"/>
+<text x="1074" y="208" font-size="19" font-weight="700" text-anchor="end" fill="#006a63">−0.005989</text>
+<text x="36" y="272" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.53</text>
+<text x="208" y="272" font-size="19" font-weight="400" text-anchor="end" fill="#006a63">−0.008434</text>
+<text x="256" y="272" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.53</text>
+<text x="428" y="272" font-size="19" font-weight="400" text-anchor="end" fill="#b83e22">+0.002383</text>
+<line x1="849" y1="266" x2="712.23" y2="266" stroke="#006a63" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="712.23" cy="266" r="7" fill="#006a63" stroke="#006a63"/>
+<text x="1074" y="272" font-size="19" font-weight="700" text-anchor="end" fill="#006a63">−0.006052</text>
+<text x="36" y="336" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.50</text>
+<text x="208" y="336" font-size="19" font-weight="400" text-anchor="end" fill="#006a63">−0.000065</text>
+<text x="256" y="336" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.53</text>
+<text x="428" y="336" font-size="19" font-weight="400" text-anchor="end" fill="#b83e22">+0.002383</text>
+<line x1="849" y1="330" x2="901.39" y2="330" stroke="#b83e22" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="901.39" cy="330" r="7" fill="#b83e22" stroke="#b83e22"/>
+<text x="1074" y="336" font-size="19" font-weight="700" text-anchor="end" fill="#b83e22">+0.002318</text>
+<text x="36" y="400" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.53</text>
+<text x="208" y="400" font-size="19" font-weight="400" text-anchor="end" fill="#006a63">−0.008434</text>
+<text x="256" y="400" font-size="20" font-weight="700" text-anchor="start" fill="#142f40">0.50</text>
+<text x="428" y="400" font-size="19" font-weight="400" text-anchor="end" fill="#006a63">−0.005924</text>
+<line x1="849" y1="394" x2="524.5" y2="394" stroke="#006a63" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="524.5" cy="394" r="7" fill="#006a63" stroke="#006a63"/>
+<text x="1074" y="400" font-size="19" font-weight="700" text-anchor="end" fill="#006a63">−0.014358</text>
+<line x1="36" y1="298" x2="1074" y2="298" stroke="#415b6b" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="36" y1="432" x2="1074" y2="432" stroke="#142f40" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="36" y="460" font-size="16" font-weight="400" text-anchor="start" fill="#142f40">Cost is the penalty for a false win call. A missed win costs one minus that amount.</text>
+<text x="36" y="486" font-size="15" font-weight="400" text-anchor="start" fill="#415b6b">Czech Senate runoffs   /   283 scored contests   /   Statistical data © ČSÚ 2026</text>
+</g>
+</svg>
