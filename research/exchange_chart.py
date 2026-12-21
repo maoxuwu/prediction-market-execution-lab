@@ -11,7 +11,7 @@ def chart(series):
         'viewBox="0 0 940 522" role="img" aria-labelledby="title desc">',
         '<title id="title">Change the assumption about who wins together</title>',
         '<desc id="desc">A conditional score rises above 350 million. With only equal '
-        'win rates, its rescaled value is bounded above by about ten to the minus 21. '
+        'win rates, the adjusted score ends at about ten to the minus 21. '
         'A separate contrast between the two ends finishes at 2.43.</desc>',
         '<rect width="940" height="522" fill="#faf9f5"/>',
         '<g font-family="Arial, sans-serif" fill="#152d3a">',
@@ -39,7 +39,7 @@ def chart(series):
         text(pos, 475, row[0], 14, "#435d66", "middle")
     lines = ((1, "#00685e", "", "Uniform winner lists", ".3g"),
              (5, "#234d9c", "", "End-group contrast", ".3g"),
-             (3, "#9c3e17", ' stroke-dasharray="8 5"', "Rescaling ceiling", ".3g"))
+             (3, "#9c3e17", ' stroke-dasharray="8 5"', "Equal chances", ".3g"))
     for index, colour, dash, name, fmt in lines:
         y = [height(log10(r[index])) for r in rows]
         points = " ".join(f"{p},{q}" for p, q in zip(x, y))
@@ -53,6 +53,6 @@ def chart(series):
             number, exponent = value.split("e")
             value = number + " × 10" + str(int(exponent)).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
         text(731, y[-1] + 17, value, 18, colour)
-    text(34, 506, "2016 uses the less favourable completion. The dashed line is an upper bound on a rescaled score.", 14)
+    text(34, 506, "2016 uses the less favourable completion. The dashed line uses the smallest valid divisor for equal chances.", 14)
     out.extend(("</g>", "</svg>"))
     return "\n".join(out)

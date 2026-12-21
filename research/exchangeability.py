@@ -28,7 +28,7 @@ class Reading:
 
 
 def prepare(probabilities):
-    """Precompute every possible winner count and two bounds using forecasts alone."""
+    """Precompute every count and the exact equal-chance divisor using forecasts alone."""
     q = counts.probabilities(probabilities)
     if min(q) == 0 or max(q) == 1:
         raise ValueError("Use probabilities strictly between zero and one")
@@ -39,7 +39,7 @@ def prepare(probabilities):
     mean = tuple(F(v, coefficients[0] * comb(n, k)) for k, v in enumerate(coefficients))
 
     total = mean[n]
-    # Any common divisor has to work for the top k and its complement, each with mass 1/2.
+    # The optimal coin toss uses a prefix and its complement. See docs/complements.md.
     high = required = maximum = F(1)
     size = 0
     for k, p in enumerate(sorted(q, reverse=True), 1):
@@ -56,6 +56,15 @@ def prepare(probabilities):
     left, right = q.count(lo), q.count(hi)
     weights = tuple(c * (F(x == hi, right) - F(x == lo, left)) for x in q)
     return Plan(q, mean, size, required, maximum, weights)
+
+
+def divisor(plan, common=None):
+    """Largest expected score under equal marginal win probabilities."""
+    if common is None:
+        return plan.required
+    if type(common) not in (int, F) or not 0 <= common <= 1:
+        raise ValueError("Use an integer or Fraction from zero to one")
+    return 1 + 2 * min(common, 1 - common) * (plan.required - 1)
 
 
 def factors(plan, results):
@@ -90,15 +99,15 @@ def replay(rows):
 
 
 def paths(readings):
-    """Paths start at one. The third entry is an upper bound, not a valid test."""
-    uniform = best_fill = ceiling = safe = contrast = F(1)
+    """Return the year and five cumulative products, each starting at one."""
+    uniform = best_fill = adjusted = safe = contrast = F(1)
     for day in readings:
         uniform *= day.low
         best_fill *= day.high
-        ceiling *= day.low / day.plan.required
+        adjusted *= day.low / divisor(day.plan)
         safe *= day.low / day.plan.maximum
         contrast *= day.contrast
-        yield day.year, uniform, best_fill, ceiling, safe, contrast
+        yield day.year, uniform, best_fill, adjusted, safe, contrast
 
 
 def main():
@@ -111,13 +120,13 @@ def main():
         from research.exchange_chart import chart
         print(chart(series))
         return
-    print("Year   n   k*   Divisor floor   Score low   Score high   Contrast")
+    print("Year   n   k*   Exact divisor   Score low   Score high   Contrast")
     for day in readings:
         plan = day.plan
         print(f"{day.year}  {len(plan.q):2}  {plan.size:3}  {float(plan.required):14.4f}"
               f"  {float(day.low):10.4f}  {float(day.high):11.4f}  {float(day.contrast):9.4f}")
     print("Cumulative values")
-    labels = ("Uniform lists", "Uniform, other fill", "Rescaled ceiling",
+    labels = ("Uniform lists", "Uniform, other fill", "Equal chances",
               "Rescaled by maximum", "Contrast")
     for name, value in zip(labels, series[-1][1:], strict=True):
         print(f"{name:22} {float(value):.12g}")
