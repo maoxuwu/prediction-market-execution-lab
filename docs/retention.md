@@ -67,6 +67,8 @@ The two probabilities have the same smoothing. Equal weights give identical fore
 
 [What if the results arrived late?](report-dates.md) At a 90-day delay cap, every positive fixed weight still raises loss on the original 30 dates.
 
+[What if matching also changes the amount of smoothing?](shrinkage.md) The score can improve even when matching itself makes it worse.
+
 This is a retrospective comparison. The original forecast rule came first. The blend and roster checks followed inspection of the errors. The [Parliament results service](https://electionresults.parliament.uk/meta/verification) can revise records. The 14-day gap is an assumption. The declarations do not establish when the same information was available before each poll. These scores cannot establish an executable price or a trading return.
 
 Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
