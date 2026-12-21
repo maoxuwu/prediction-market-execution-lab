@@ -86,6 +86,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | --- | --- | --- |
 | Can scores improve despite underestimating every election? | `python3 -m research.czech` | [283 Czech Senate runoffs](docs/czech.md) |
 | Can rounding change which forecast wins? | `python3 -m research.precision` | [Two histories with the same whole percentages](docs/precision.md) |
+| Can the order of tied shares settle the score? | `python3 -m research.ranks` | [Eight checks or nine?](docs/ranks.md) |
 | Would a smaller weight on the election margin help? | `python3 -m research.retention` | [38 UK by-elections](docs/retention.md) |
 | Did a stronger parliamentary majority help? | `python3 -m research.swiss` | [42 Swiss voting days](docs/swiss.md) |
 | Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
