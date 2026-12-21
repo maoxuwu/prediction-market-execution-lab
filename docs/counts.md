@@ -9,6 +9,8 @@ In 2008, 26 Czech Senate races went to a runoff. Two forecasts gave each leader 
 
 In the archive, **23 won**. Sharing helped at 20 and hurt at 14. The example was chosen after scoring. The test below uses every cutoff.
 
+[How much did sharing help identify which leaders won?](winners.md)
+
 ![Shared minus independent squared loss in eleven Czech Senate elections. Sharing improves the count score in every test except 2020 and worsens the strict majority score in all eleven.](counts.svg)
 
 [District probabilities](czech.md) · [Data and licence](../research/data/README.md#czech-senate-runoffs) · [Code](../research/counts.py) · [Checks](../tests/test_counts.py)

@@ -743,6 +743,8 @@ cmp timing_cutoff.csv research/data/timing_cutoff.csv
 
 [Forecast comparison](../../docs/swiss.md) · [Daily counts](swiss.csv) · [Rebuild](../rebuild_swiss.py)
 
+[Which outcomes occurred together?](../../docs/winners.md) · [Chart](../../docs/winners.svg). Both adapt the existing Swiss and [Czech](#czech-senate-runoffs) panels under their respective CC BY 4.0 attributions. The Swiss calculation uses symmetry within groups to score a particular set of successes.
+
 Swissvotes (2026), *Swissvotes – die Datenbank der eidgenössischen Volksabstimmungen*, Année Politique Suisse, Universität Bern. [Dataset and licence](https://swissvotes.ch/page/dataset) · [CSV](https://swissvotes.ch/page/dataset/swissvotes_dataset.csv) · Swissvotes (2025), [codebook](https://swissvotes.ch/page/dataset/codebook-de.pdf), pp. 3–4, 13–14 and 34–35. The files retrieved on 18 and 20 December 2026 had the same digest. The codebook and licence were checked on 20 December. The source, adapted counts and [chart](../../docs/swiss.svg) are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Swissvotes did not endorse the analysis.
 
 The study groups federal propositions by date, legal form, parliamentary advice and strength of support. The file has 213 groups on 115 dates. Each row counts proposals, legal adoptions and cases with a popular majority that failed the cantonal requirement. A group can contain just one proposal. Historical inputs and results come from a later compilation. Some aggregate initiative results were already known when this comparison was designed.
