@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="564" viewBox="0 0 1040 564" role="img" aria-labelledby="title desc">
+<title id="title">Upper bounds on evidence after each Czech Senate election</title>
+<desc id="desc">With three observed misses, even counting the void as a win gives a final ceiling of 17.21. A perfect sequence would reach 23.68. The reference for a five percent test is 20.</desc>
+<rect width="1040" height="564" fill="#fbfaf6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="42" font-size="26" font-weight="700" text-anchor="start" fill="#142f43">Eleven elections with savings. How strong could the evidence be?</text>
+<text x="36" y="75" font-size="17" font-weight="400" text-anchor="start" fill="#415b6c">Largest valid evidence value for this exact sequence, allowing any dependence within a date.</text>
+<text x="57" y="465.0" font-size="15" font-weight="400" text-anchor="end" fill="#415b6c">0</text>
+<line x1="74" y1="460.0" x2="795" y2="460.0" stroke="#cddad9" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="395.0" font-size="15" font-weight="400" text-anchor="end" fill="#415b6c">5</text>
+<line x1="74" y1="390.0" x2="795" y2="390.0" stroke="#cddad9" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="325.0" font-size="15" font-weight="400" text-anchor="end" fill="#415b6c">10</text>
+<line x1="74" y1="320.0" x2="795" y2="320.0" stroke="#cddad9" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="255.0" font-size="15" font-weight="400" text-anchor="end" fill="#415b6c">15</text>
+<line x1="74" y1="250.0" x2="795" y2="250.0" stroke="#cddad9" stroke-width="1" stroke-dasharray="none"/>
+<text x="57" y="185.0" font-size="15" font-weight="400" text-anchor="end" fill="#415b6c">20</text>
+<line x1="74" y1="180.0" x2="795" y2="180.0" stroke="#a83f22" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="814" y="185.0" font-size="16" font-weight="700" text-anchor="start" fill="#a83f22">20   /   5% reference</text>
+<text x="57" y="115.0" font-size="15" font-weight="400" text-anchor="end" fill="#415b6c">25</text>
+<line x1="74" y1="110.0" x2="795" y2="110.0" stroke="#cddad9" stroke-width="1" stroke-dasharray="none"/>
+<text x="74" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2004</text>
+<text x="146" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2006</text>
+<text x="218" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2008</text>
+<text x="290" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2010</text>
+<text x="362" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2012</text>
+<text x="434" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2014</text>
+<text x="506" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2016</text>
+<text x="578" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2018</text>
+<text x="650" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2020</text>
+<text x="722" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2022</text>
+<text x="794" y="489" font-size="14" font-weight="400" text-anchor="middle" fill="#415b6c">2024</text>
+<polyline points="74,441.33 146,435.11 218,426.81 290,415.75 362,401.0 434,381.34 506,355.12 578,320.16 650,273.54 722,211.39 794,128.52" stroke="#415b6c" stroke-width="3" stroke-dasharray="5 6" fill="none"/>
+<circle cx="74" cy="441.33" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="146" cy="435.11" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="218" cy="426.81" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="290" cy="415.75" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="362" cy="401.0" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="434" cy="381.34" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="506" cy="355.12" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="578" cy="320.16" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="650" cy="273.54" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="722" cy="211.39" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<circle cx="794" cy="128.52" r="4" fill="#415b6c" stroke="#fbfaf6"/>
+<text x="814" y="133.52" font-size="16" font-weight="700" text-anchor="start" fill="#415b6c">23.68   All correct</text>
+<polyline points="74,441.33 146,435.11 218,426.81 290,415.75 362,401.0 434,381.34 506,366.77 578,345.26 650,307.01 722,281.51 794,245.81" stroke="#142f43" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="74" cy="441.33" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="146" cy="435.11" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="218" cy="426.81" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="290" cy="415.75" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="362" cy="401.0" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="434" cy="381.34" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="506" cy="366.77" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="578" cy="345.26" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="650" cy="307.01" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="722" cy="281.51" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<circle cx="794" cy="245.81" r="4" fill="#142f43" stroke="#fbfaf6"/>
+<text x="814" y="250.81" font-size="16" font-weight="700" text-anchor="start" fill="#142f43">15.30   Void as loss</text>
+<polyline points="74,441.33 146,435.11 218,426.81 290,415.75 362,401.0 434,381.34 506,355.12 578,330.91 650,287.89 722,259.2 794,219.04" stroke="#006f68" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="74" cy="441.33" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="146" cy="435.11" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="218" cy="426.81" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="290" cy="415.75" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="362" cy="401.0" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="434" cy="381.34" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="506" cy="355.12" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="578" cy="330.91" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="650" cy="287.89" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="722" cy="259.2" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<circle cx="794" cy="219.04" r="4" fill="#006f68" stroke="#fbfaf6"/>
+<text x="814" y="224.04" font-size="16" font-weight="700" text-anchor="start" fill="#006f68">17.21   Void as win</text>
+<line x1="36" y1="513" x2="1000" y2="513" stroke="#cddad9" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="544" font-size="16" font-weight="400" text-anchor="start" fill="#415b6c">The two solid lines keep the same three misses. They differ only on the void race in 2016.</text>
+</g>
+</svg>
