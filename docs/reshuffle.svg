@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
+<title id="title">Move the surprise from day seven to day two</title>
+<desc id="desc">The forecast for A on day three falls from 75% to 50% after B wins on day two. Keeping the original forecasts reverses which sequence scores better. This is a synthetic example.</desc>
+<rect width="1120" height="540" fill="#fcfbf6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="35" y="44" font-size="30" font-weight="700" fill="#122e41" text-anchor="start">Move B’s only win from day seven to day two</text>
+<text x="35" y="76" font-size="19" font-weight="400" fill="#436074" text-anchor="start">Both sequences begin with the same forecasts. After the new result, the two paths diverge.</text>
+<text x="35" y="119" font-size="18" font-weight="700" fill="#122e41" text-anchor="start">Probability of A winning</text>
+<line x1="174" y1="340.0" x2="666" y2="340.0" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<text x="146" y="346.0" font-size="16" font-weight="400" fill="#436074" text-anchor="end">50%</text>
+<line x1="174" y1="291.0" x2="666" y2="291.0" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<text x="146" y="297.0" font-size="16" font-weight="400" fill="#436074" text-anchor="end">60%</text>
+<line x1="174" y1="242.0" x2="666" y2="242.0" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<text x="146" y="248.0" font-size="16" font-weight="400" fill="#436074" text-anchor="end">70%</text>
+<line x1="174" y1="193.0" x2="666" y2="193.0" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<text x="146" y="199.0" font-size="16" font-weight="400" fill="#436074" text-anchor="end">80%</text>
+<line x1="174" y1="144.0" x2="666" y2="144.0" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<text x="146" y="150.0" font-size="16" font-weight="400" fill="#436074" text-anchor="end">90%</text>
+<line x1="256" y1="144.0" x2="256" y2="340.0" stroke="#436074" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="174" y1="340.0" x2="256" y2="258.33" stroke="#006d68" stroke-width="3" stroke-dasharray="none"/>
+<line x1="256" y1="258.33" x2="338" y2="217.5" stroke="#006d68" stroke-width="3" stroke-dasharray="none"/>
+<line x1="338" y1="217.5" x2="420" y2="193.0" stroke="#006d68" stroke-width="3" stroke-dasharray="none"/>
+<line x1="420" y1="193.0" x2="502" y2="176.67" stroke="#006d68" stroke-width="3" stroke-dasharray="none"/>
+<line x1="502" y1="176.67" x2="584" y2="165.0" stroke="#006d68" stroke-width="3" stroke-dasharray="none"/>
+<line x1="584" y1="165.0" x2="666" y2="156.25" stroke="#006d68" stroke-width="3" stroke-dasharray="none"/>
+<circle id="original-1" cx="174" cy="340.0" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<circle id="original-2" cx="256" cy="258.33" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<circle id="original-3" cx="338" cy="217.5" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<circle id="original-4" cx="420" cy="193.0" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<circle id="original-5" cx="502" cy="176.67" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<circle id="original-6" cx="584" cy="165.0" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<circle id="original-7" cx="666" cy="156.25" r="5" stroke="#fcfbf6" fill="#006d68"/>
+<text x="338" y="204.5" font-size="17" font-weight="700" fill="#006d68" text-anchor="middle">75%</text>
+<text x="666" y="143.25" font-size="16" font-weight="700" fill="#006d68" text-anchor="middle">87.5%</text>
+<line x1="256" y1="258.33" x2="338" y2="340.0" stroke="#b24021" stroke-width="3" stroke-dasharray="none"/>
+<line x1="338" y1="340.0" x2="420" y2="291.0" stroke="#b24021" stroke-width="3" stroke-dasharray="none"/>
+<line x1="420" y1="291.0" x2="502" y2="258.33" stroke="#b24021" stroke-width="3" stroke-dasharray="none"/>
+<line x1="502" y1="258.33" x2="584" y2="235.0" stroke="#b24021" stroke-width="3" stroke-dasharray="none"/>
+<line x1="584" y1="235.0" x2="666" y2="217.5" stroke="#b24021" stroke-width="3" stroke-dasharray="none"/>
+<circle id="moved-2" cx="256" cy="258.33" r="5" stroke="#fcfbf6" fill="#b24021"/>
+<circle id="moved-3" cx="338" cy="340.0" r="5" stroke="#fcfbf6" fill="#b24021"/>
+<circle id="moved-4" cx="420" cy="291.0" r="5" stroke="#fcfbf6" fill="#b24021"/>
+<circle id="moved-5" cx="502" cy="258.33" r="5" stroke="#fcfbf6" fill="#b24021"/>
+<circle id="moved-6" cx="584" cy="235.0" r="5" stroke="#fcfbf6" fill="#b24021"/>
+<circle id="moved-7" cx="666" cy="217.5" r="5" stroke="#fcfbf6" fill="#b24021"/>
+<text x="338" y="312.0" font-size="17" font-weight="700" fill="#b24021" text-anchor="middle">50%</text>
+<text x="666" y="204.5" font-size="16" font-weight="700" fill="#b24021" text-anchor="middle">75%</text>
+<text x="174" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">1</text>
+<text x="174" y="420" font-size="21" font-weight="400" fill="#006d68" text-anchor="middle">A</text>
+<text x="174" y="455" font-size="21" font-weight="400" fill="#b24021" text-anchor="middle">A</text>
+<text x="256" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">2</text>
+<text x="256" y="420" font-size="21" font-weight="400" fill="#006d68" text-anchor="middle">A</text>
+<text x="256" y="455" font-size="21" font-weight="700" fill="#b24021" text-anchor="middle">B</text>
+<text x="338" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">3</text>
+<text x="338" y="420" font-size="21" font-weight="400" fill="#006d68" text-anchor="middle">A</text>
+<text x="338" y="455" font-size="21" font-weight="400" fill="#b24021" text-anchor="middle">A</text>
+<text x="420" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">4</text>
+<text x="420" y="420" font-size="21" font-weight="400" fill="#006d68" text-anchor="middle">A</text>
+<text x="420" y="455" font-size="21" font-weight="400" fill="#b24021" text-anchor="middle">A</text>
+<text x="502" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">5</text>
+<text x="502" y="420" font-size="21" font-weight="400" fill="#006d68" text-anchor="middle">A</text>
+<text x="502" y="455" font-size="21" font-weight="400" fill="#b24021" text-anchor="middle">A</text>
+<text x="584" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">6</text>
+<text x="584" y="420" font-size="21" font-weight="400" fill="#006d68" text-anchor="middle">A</text>
+<text x="584" y="455" font-size="21" font-weight="400" fill="#b24021" text-anchor="middle">A</text>
+<text x="666" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="middle">7</text>
+<text x="666" y="420" font-size="21" font-weight="700" fill="#006d68" text-anchor="middle">B</text>
+<text x="666" y="455" font-size="21" font-weight="400" fill="#b24021" text-anchor="middle">A</text>
+<text x="35" y="382" font-size="16" font-weight="400" fill="#436074" text-anchor="start">Day</text>
+<text x="35" y="420" font-size="18" font-weight="700" fill="#006d68" text-anchor="start">Original</text>
+<text x="35" y="455" font-size="18" font-weight="700" fill="#b24021" text-anchor="start">Moved</text>
+<line x1="721" y1="107" x2="721" y2="456" stroke="#cedadb" stroke-width="2" stroke-dasharray="none"/>
+<text x="751" y="119" font-size="18" font-weight="700" fill="#122e41" text-anchor="start">Mean Brier loss</text>
+<text x="751" y="149" font-size="16" font-weight="400" fill="#436074" text-anchor="start">Lower is better</text>
+<text x="751" y="198" font-size="19" font-weight="700" fill="#006d68" text-anchor="start">Original</text>
+<text x="1085" y="198" font-size="20" font-weight="700" fill="#006d68" text-anchor="end">0.182489</text>
+<line x1="751" y1="218" x2="1085" y2="218" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<text x="751" y="262" font-size="19" font-weight="700" fill="#b24021" text-anchor="start">Moved</text>
+<text x="1085" y="262" font-size="20" font-weight="700" fill="#b24021" text-anchor="end">0.122965</text>
+<text x="751" y="294" font-size="17" font-weight="400" fill="#436074" text-anchor="start">Keep the original forecasts</text>
+<text x="751" y="364" font-size="19" font-weight="700" fill="#b24021" text-anchor="start">Moved</text>
+<text x="1085" y="364" font-size="20" font-weight="700" fill="#b24021" text-anchor="end">0.194241</text>
+<text x="751" y="396" font-size="17" font-weight="400" fill="#436074" text-anchor="start">Update after each new result</text>
+<line x1="751" y1="319" x2="1085" y2="319" stroke="#cedadb" stroke-width="1" stroke-dasharray="none"/>
+<line x1="35" y1="480" x2="1085" y2="480" stroke="#122e41" stroke-width="1" stroke-dasharray="none"/>
+<text x="35" y="512" font-size="17" font-weight="400" fill="#436074" text-anchor="start">One winner each day. The forecast for A is (1 + earlier A wins) / (2 + earlier days).</text>
+</g>
+</svg>

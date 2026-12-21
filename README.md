@@ -100,6 +100,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | Can one result change the ranking of two probability caps? | `python3 -m research.caps` | [Rescoring and refitting](docs/caps.md) |
 | What if the cost of a wrong call changes between elections? | `python3 -m research.cost_drift` | [One threshold or two](docs/cost-drift.md) |
 | Did a stronger parliamentary majority help? | `python3 -m research.swiss` | [42 Swiss voting days](docs/swiss.md) |
+| What should change when you shuffle yesterday’s result? | `python3 -m research.reshuffle` | [A seven-day permutation test](docs/reshuffle.md) |
 | Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
 | Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
 | Did an earlier warning change the purchase? | `python3 -m research.withdrawals` | [Withdrawal timing and queue priority](docs/withdrawals.md) |
