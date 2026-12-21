@@ -91,6 +91,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | Can predicting the total get easier while picking the winners gets harder? | `python3 -m research.winners` | [How many won, and which ones?](docs/winners.md) |
 | Can a win probability tell you the chance of a 20-point margin? | `python3 -m research.share_shape --example` | [Two vote-share distributions](docs/share-shape.md) |
 | Would a smaller weight on the election margin help? | `python3 -m research.retention` | [38 UK by-elections](docs/retention.md) |
+| Could late results change which forecast wins? | `python3 -m research.report_dates` | [One release date per report](docs/report-dates.md) |
 | Did a stronger parliamentary majority help? | `python3 -m research.swiss` | [42 Swiss voting days](docs/swiss.md) |
 | Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
 | Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
