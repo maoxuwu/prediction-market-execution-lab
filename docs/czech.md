@@ -72,6 +72,8 @@ Those choices can contradict each other. That makes the bound conservative. **Ev
 
 [Can identical district probabilities give different forecasts for the number of winners?](counts.md)
 
+[If every leader has the same chance, is every winning list equally likely?](exchangeability.md)
+
 [What can a win probability tell us about the margin?](share-shape.md)
 
 ## What the archive cannot tell us
