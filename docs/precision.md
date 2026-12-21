@@ -6,6 +6,8 @@ Suppose an election bulletin reports only whole percentages. Two versions of the
 
 [Original comparison](czech.md) · [Input and licence](../research/data/README.md#czech-senate-runoffs) · [Replay](../research/precision.py) · [Tests](../tests/test_precision.py)
 
+[What if we also know the order of districts that printed the same percentage?](ranks.md)
+
 ## A small example
 
 An earlier leader took 60% of the top two votes in round one and 55% in the runoff. The [lead model](czech.md#the-comparison) applies that five-point fall to the current leader. If the current share is 55%, the result lands exactly at 50%, worth half a win in the calculation.
