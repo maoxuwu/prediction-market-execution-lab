@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="522" viewBox="0 0 940 522" role="img" aria-labelledby="title desc">
 <title id="title">Change the assumption about who wins together</title>
-<desc id="desc">A conditional score rises above 350 million. With only equal win rates, its rescaled value is bounded above by about ten to the minus 21. A separate contrast between the two ends finishes at 2.43.</desc>
+<desc id="desc">A conditional score rises above 350 million. With only equal win rates, the adjusted score ends at about ten to the minus 21. A separate contrast between the two ends finishes at 2.43.</desc>
 <rect width="940" height="522" fill="#faf9f5"/>
 <g font-family="Arial, sans-serif" fill="#152d3a">
 <text x="34" y="32" text-anchor="start" fill="#152d3a" font-size="23" font-weight="700">One set of forecasts, two assumptions</text>
@@ -79,8 +79,8 @@
 <circle cx="597.82" cy="391.69" r="3.5" fill="#9c3e17"/>
 <circle cx="653.91" cy="421.21" r="3.5" fill="#9c3e17"/>
 <circle cx="710.0" cy="441.02" r="3.5" fill="#9c3e17"/>
-<text x="731" y="436.02" text-anchor="start" fill="#9c3e17" font-size="16" font-weight="700">Rescaling ceiling</text>
+<text x="731" y="436.02" text-anchor="start" fill="#9c3e17" font-size="16" font-weight="700">Equal chances</text>
 <text x="731" y="458.02" text-anchor="start" fill="#9c3e17" font-size="18" font-weight="400">1.21 × 10⁻²¹</text>
-<text x="34" y="506" text-anchor="start" fill="#152d3a" font-size="14" font-weight="400">2016 uses the less favourable completion. The dashed line is an upper bound on a rescaled score.</text>
+<text x="34" y="506" text-anchor="start" fill="#152d3a" font-size="14" font-weight="400">2016 uses the less favourable completion. The dashed line uses the smallest valid divisor for equal chances.</text>
 </g>
 </svg>

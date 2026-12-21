@@ -4,9 +4,9 @@ Four districts hold runoffs. In one possible world, a coin toss decides whether 
 
 In a second world, each pair wins with probability 1/6. The number of winners and each leader’s individual chance are unchanged. The two worlds disagree about **which leaders win together**.
 
-That distinction matters in an [eleven-election Czech Senate replay](czech.md). Treating every list of a given size as equally likely gives a cumulative evidence factor of **352,714,764**. If all we know is that each leader has the same chance, even the most favourable valid rescaling of that score is bounded above by **1.21 × 10⁻²¹** here. A different test designed for equal chances finishes at **2.43**.
+That distinction matters in an [eleven-election Czech Senate replay](czech.md). Treating every list of a given size as equally likely gives a cumulative evidence factor of **352,714,764**. If all we know is that each leader has the same chance, the same score with the smallest valid divisor finishes at **1.21 × 10⁻²¹** here. A different test designed for equal chances finishes at **2.43**.
 
-![The cumulative factor against uniform winner lists rises to 353 million. The upper bound for the same score rescaled under equal chances falls to 1.21 times ten to the minus 21. A contrast ends at 2.43.](exchangeability.svg)
+![The cumulative factor against uniform winner lists rises to 353 million. The adjusted score under equal chances falls to 1.21 times ten to the minus 21. A contrast ends at 2.43.](exchangeability.svg)
 
 ## Score a particular list
 
@@ -30,18 +30,20 @@ An evidence factor is nonnegative and has expected value at most 1 under the cla
 
 **Equal chances.** Let every leader share an unknown win probability, with arbitrary dependence within the election. Keep W and divide it by a single positive number R fixed before seeing either the count or the names. Pick any list and its complement with equal probability. Every leader now has a 50% chance. To work for this distribution, R must be at least the average W of the two lists.
 
-For each k, try the k largest odds and their complement. Take the largest average across k. This gives a **lower bound on the required divisor**, hence an **upper bound on the rescaled score**. A simple divisor guaranteed to work is the largest W over all lists. For each size the top k odds give that maximum. This conservative choice makes every adjusted score at most 1.
+For each k, try the k largest odds and their complement. Take the largest average across k. This gives the **smallest valid divisor**. The [proof](complements.md) covers every joint distribution with equal chances, including those supported on many lists. In the four-district example the coin toss between AB and CD is the worst case. Dividing W by 257/107 brings its expected value down to 1.
 
-In 2006, 20 of 27 leaders won. Their list scored 33.52. The test had to cover other possible totals as well. A coin toss between the top 13 and the other 14 requires a divisor of at least **1,956.79**. That one election can contribute at most about **0.0172** after rescaling.
+If the common chance is known to be 75%, use the same coin toss half the time and let all four leaders win the rest of the time. The required divisor drops to **182/107**. You would need evidence for that 75% assumption before using the smaller number.
+
+In 2006, 20 of 27 leaders won. Their list scored 33.52. The test had to cover other possible totals as well. A coin toss between the top 13 and the other 14 gives the exact worst case. Dividing by about **1,956.80** gives that election a factor of about **0.0171**.
 
 | Across 11 elections | Cumulative value |
 | --- | ---: |
 | W under uniform lists | 352,714,764 |
-| Upper bound after rescaling W for equal chances | 1.21 × 10⁻²¹ |
+| W rescaled for equal chances | 1.21 × 10⁻²¹ |
 | W divided by its maximum each time | 5.89 × 10⁻²⁵ |
 | Separate test of equal chances | 2.43 |
 
-The upper bound applies to this specific rescaling. It places no ceiling on what a different test might achieve.
+For comparison, dividing W by its largest possible value keeps every factor at or below one. With the equal-chance divisor, each factor stays below two because even the complementary list has a positive score. These limits apply only to this particular score.
 
 ## Use a different test
 
@@ -63,7 +65,7 @@ python3 -m unittest discover -s tests -p 'test_exchangeability.py'
 
 [Replay](../research/exchangeability.py) · [Chart code](../research/exchange_chart.py) · [Enumeration and timing tests](../tests/test_exchangeability.py) · [Data and exclusions](../research/data/README.md#czech-senate-runoffs)
 
-The first four elections train the model. The replay issues 284 forecasts from 2004 through 2024. A court voided one race in 2016. Keep the original roster and take the smaller score across its two possible completions, each with its own count. W in 2016 ranges from 0.6521 to 3.5834. Using the other completion raises the eleven-election product to about 1.94 billion. The bound assumes a meaningful complete binary outcome could have existed. Later training uses valid outcomes only.
+The first four elections train the model. The replay issues 284 forecasts from 2004 through 2024. A court voided one race in 2016. Keep the original roster and take the smaller score across its two possible completions, each with its own count. W in 2016 ranges from 0.6521 to 3.5834. Using the other completion raises the eleven-election product to about 1.94 billion. The comparison assumes a meaningful complete binary outcome could have existed. Later training uses valid outcomes only.
 
 This question followed inspection of historical results. The source files were generated in 2026 and combine both rounds. They cannot establish what was available before each runoff. A large factor against uniform lists does not tell us whether individual probabilities were calibrated or whether a trade was available. A small value after rescaling leaves the equal-chance question open.
 
