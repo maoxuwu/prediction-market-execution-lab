@@ -784,6 +784,8 @@ The source may change. Matching a derived file cannot date the original publicat
 
 [Count distributions](../../docs/counts.md) · [Count chart](../../docs/counts.svg). These adaptations of the same Czech table compare independent races with a shared historical election under the attribution and licence below.
 
+[Vote-share distributions](../../docs/share-shape.md) · [Prior and score chart](../../docs/share-shape.svg). The replay reconstructs the same leader’s runoff share from the stored threshold and lead, then compares additive and odds changes. The source and licence below apply.
+
 [Rank certificates](rank_weights.csv) · [How to verify the bounds](../../docs/ranks.md). The coefficients were computed from this anonymous table by rounding both shares to whole percentages and retaining selected rank comparisons. The file contains signed integer multipliers for three retrospective bounds. It uses zero-based source and target positions after excluding the partial row. The void row keeps its position.
 
 Statistical data © Český statistický úřad (ČSÚ) 2026. [Official open data](https://volby.gov.cz/opendata/senat_vse/senat_vse_opendata.htm) · [Terms of use](https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The anonymous table and chart are adaptations under CC BY 4.0. Changes include selecting elections, excluding direct wins, deriving two ratios, rounding, flagging exceptions, suppressing a void outcome and aggregating the scores. No endorsement is implied. The adaptations are supplied without warranty.
