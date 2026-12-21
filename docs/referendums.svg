@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="535" viewBox="0 0 1120 535" role="img" aria-labelledby="title desc">
+<title id="title">Four dates can change which type of referendum passes</title>
+<desc id="desc">Each dot covers 144 assignments. The observed gain ties for the lowest value. Two of the 36 dots tie for the highest gain.</desc>
+<rect width="1120" height="535" fill="#fcfbf6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="47" font-size="30" font-weight="700" fill="#142e3f" text-anchor="start">Only four dates let a win move between referendum types</text>
+<text x="40" y="82" font-size="20" font-weight="400" fill="#435e70" text-anchor="start">Swiss federal votes, 2010–2025. Each dot represents 144 assignments with the same gain.</text>
+<text x="40" y="144" font-size="20" font-weight="700" fill="#b33a1b" text-anchor="start">Observed · 2 of 36</text>
+<text x="40" y="170" font-size="19" font-weight="400" fill="#b33a1b" text-anchor="start">−0.000824</text>
+<text x="1075" y="144" font-size="20" font-weight="700" fill="#006d64" text-anchor="end">Highest · 2 of 36</text>
+<text x="1075" y="170" font-size="19" font-weight="400" fill="#006d64" text-anchor="end">+0.001803</text>
+<text x="400" y="144" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">No change</text>
+<line x1="400" y1="155" x2="400" y2="368" stroke="#142e3f" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="80" y1="368" x2="1040" y2="368" stroke="#142e3f" stroke-width="1.5" stroke-dasharray="none"/>
+<line x1="80.0" y1="368" x2="80.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="80.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">−0.0010</text>
+<line x1="240.0" y1="368" x2="240.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="240.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">−0.0005</text>
+<line x1="400.0" y1="368" x2="400.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="400.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">0</text>
+<line x1="560.0" y1="368" x2="560.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="560.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">+0.0005</text>
+<line x1="720.0" y1="368" x2="720.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="720.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">+0.0010</text>
+<line x1="880.0" y1="368" x2="880.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="880.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">+0.0015</text>
+<line x1="1040.0" y1="368" x2="1040.0" y2="375" stroke="#142e3f" stroke-width="1" stroke-dasharray="none"/>
+<text x="1040.0" y="398" font-size="17" font-weight="400" fill="#435e70" text-anchor="middle">+0.0020</text>
+<circle cx="136.311" cy="349" r="9" fill="#b33a1b" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="136.311" cy="327" r="9" fill="#b33a1b" stroke="#fcfbf6" stroke-width="2"/>
+<line x1="136.311" y1="186" x2="136.311" y2="308" stroke="#b33a1b" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="178.249" cy="349" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="178.249" cy="327" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="191.403" cy="305" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="216.248" cy="349" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="219.97" cy="327" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="219.97" cy="305" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="219.97" cy="283" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="219.97" cy="261" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="247.313" cy="349" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="247.313" cy="327" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="258.186" cy="305" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="258.917" cy="283" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="258.917" cy="261" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="281.778" cy="349" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="281.778" cy="327" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="314.864" cy="349" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="314.864" cy="327" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="314.864" cy="305" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="314.864" cy="283" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="356.803" cy="349" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="356.803" cy="327" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="356.803" cy="305" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="356.803" cy="283" r="9" fill="#435e70" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="489.659" cy="349" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="489.659" cy="327" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="497.562" cy="305" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="531.597" cy="349" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="531.597" cy="327" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="666.228" cy="349" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="666.228" cy="327" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="666.228" cy="305" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="666.228" cy="283" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="976.87" cy="349" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<circle cx="976.87" cy="327" r="9" fill="#006d64" stroke="#fcfbf6" stroke-width="2"/>
+<line x1="976.87" y1="186" x2="976.87" y2="308" stroke="#006d64" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560" y="439" font-size="19" font-weight="700" fill="#142e3f" text-anchor="middle">Reduction in mean Brier loss from distinguishing referendum types</text>
+<line x1="40" y1="462" x2="1080" y2="462" stroke="#c6d4d6" stroke-width="1" stroke-dasharray="none"/>
+<text x="40" y="498" font-size="19" font-weight="700" fill="#435e70" text-anchor="start">Negative values favour the daily average.</text>
+<text x="1075" y="498" font-size="19" font-weight="700" fill="#006d64" text-anchor="end">Positive values favour separate forecasts.</text>
+</g>
+</svg>
