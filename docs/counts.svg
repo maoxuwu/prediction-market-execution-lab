@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="654" viewBox="0 0 1060 654" role="img" aria-labelledby="title desc">
+<title id="title">The count score improves more often than the majority score</title>
+<desc id="desc">With one shared earlier election, the count distribution scored better in ten elections. The majority probability scored worse in all eleven.</desc>
+<rect width="1060" height="654" fill="#fcfcfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="43" font-size="26" fill="#142f43" font-weight="700" text-anchor="start">Sharing improves the count score in 10 elections, the majority score in none</text>
+<text x="28" y="75" font-size="17" fill="#415b6c" font-weight="400" text-anchor="start">Czech Senate runoffs   /   Change in squared loss, shared election minus independent races</text>
+<line x1="28" y1="96" x2="1032" y2="96" stroke="#d5e1e4" stroke-width="1"/>
+<text x="28" y="134" font-size="16" fill="#142f43" font-weight="700" text-anchor="start">Year</text>
+<text x="115" y="134" font-size="16" fill="#142f43" font-weight="700" text-anchor="start">Lower loss with sharing</text>
+<text x="737" y="134" font-size="16" fill="#142f43" font-weight="700" text-anchor="end">Higher loss with sharing</text>
+<circle cx="796" cy="128" r="6.5" fill="#006f68"/>
+<text x="810" y="134" font-size="16" fill="#006f68" font-weight="700" text-anchor="start">All cutoffs</text>
+<rect x="930.000" y="122" width="12" height="12" fill="#a83f22"/>
+<text x="950" y="134" font-size="16" fill="#a83f22" font-weight="700" text-anchor="start">Majority</text>
+<line x1="125.0" y1="153" x2="125.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="125.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">−0.04</text>
+<line x1="193.0" y1="153" x2="193.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="193.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">−0.03</text>
+<line x1="261.0" y1="153" x2="261.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="261.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">−0.02</text>
+<line x1="329.0" y1="153" x2="329.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="329.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">−0.01</text>
+<line x1="397.0" y1="153" x2="397.0" y2="516" stroke="#142f43" stroke-width="2"/>
+<text x="397.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">0</text>
+<line x1="465.0" y1="153" x2="465.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="465.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">+0.01</text>
+<line x1="533.0" y1="153" x2="533.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="533.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">+0.02</text>
+<line x1="601.0" y1="153" x2="601.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="601.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">+0.03</text>
+<line x1="669.0" y1="153" x2="669.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="669.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">+0.04</text>
+<line x1="737.0" y1="153" x2="737.0" y2="516" stroke="#d5e1e4" stroke-width="1"/>
+<text x="737.0" y="542" font-size="14" fill="#415b6c" font-weight="400" text-anchor="middle">+0.05</text>
+<text x="28" y="175" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2004</text>
+<line x1="262.032" y1="170" x2="716.645" y2="170" stroke="#aababe" stroke-width="2"/>
+<circle cx="262.032" cy="170" r="6.5" fill="#006f68"/>
+<rect x="710.645" y="164" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="175" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.01985</text>
+<text x="1025" y="175" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.04701</text>
+<text x="28" y="208" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2006</text>
+<line x1="372.211" y1="203" x2="494.133" y2="203" stroke="#aababe" stroke-width="2"/>
+<circle cx="372.211" cy="203" r="6.5" fill="#006f68"/>
+<rect x="488.133" y="197" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="208" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.00365</text>
+<text x="1025" y="208" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.01428</text>
+<text x="28" y="241" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2008</text>
+<line x1="180.965" y1="236" x2="598.936" y2="236" stroke="#aababe" stroke-width="2"/>
+<circle cx="180.965" cy="236" r="6.5" fill="#006f68"/>
+<rect x="592.936" y="230" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="241" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.03177</text>
+<text x="1025" y="241" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.02970</text>
+<text x="28" y="274" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2010</text>
+<line x1="215.973" y1="269" x2="621.596" y2="269" stroke="#aababe" stroke-width="2"/>
+<circle cx="215.973" cy="269" r="6.5" fill="#006f68"/>
+<rect x="615.596" y="263" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="274" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.02662</text>
+<text x="1025" y="274" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.03303</text>
+<text x="28" y="307" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2012</text>
+<line x1="168.623" y1="302" x2="597.523" y2="302" stroke="#aababe" stroke-width="2"/>
+<circle cx="168.623" cy="302" r="6.5" fill="#006f68"/>
+<rect x="591.523" y="296" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="307" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.03358</text>
+<text x="1025" y="307" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.02949</text>
+<text x="28" y="340" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2014</text>
+<line x1="229.868" y1="335" x2="525.492" y2="335" stroke="#aababe" stroke-width="2"/>
+<circle cx="229.868" cy="335" r="6.5" fill="#006f68"/>
+<rect x="519.492" y="329" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="340" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.02458</text>
+<text x="1025" y="340" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.01890</text>
+<text x="28" y="373" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2016</text>
+<line x1="188.77" y1="368" x2="551.652" y2="368" stroke="#aababe" stroke-width="2"/>
+<circle cx="188.77" cy="368" r="6.5" fill="#006f68"/>
+<rect x="545.652" y="362" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="373" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.03062</text>
+<text x="1025" y="373" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.02274</text>
+<text x="28" y="406" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2018</text>
+<line x1="213.029" y1="401" x2="442.925" y2="401" stroke="#aababe" stroke-width="2"/>
+<circle cx="213.029" cy="401" r="6.5" fill="#006f68"/>
+<rect x="436.925" y="395" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="406" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.02705</text>
+<text x="1025" y="406" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.00675</text>
+<text x="28" y="439" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2020</text>
+<line x1="489.585" y1="434" x2="545.382" y2="434" stroke="#aababe" stroke-width="2"/>
+<circle cx="489.585" cy="434" r="6.5" fill="#006f68"/>
+<rect x="539.382" y="428" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="439" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">+0.01362</text>
+<text x="1025" y="439" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.02182</text>
+<text x="28" y="472" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2022</text>
+<line x1="388.934" y1="467" x2="519.57" y2="467" stroke="#aababe" stroke-width="2"/>
+<circle cx="388.934" cy="467" r="6.5" fill="#006f68"/>
+<rect x="513.570" y="461" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="472" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.00119</text>
+<text x="1025" y="472" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.01802</text>
+<text x="28" y="505" font-size="16" fill="#142f43" font-weight="400" text-anchor="start">2024</text>
+<line x1="396.567" y1="500" x2="469.292" y2="500" stroke="#aababe" stroke-width="2"/>
+<circle cx="396.567" cy="500" r="6.5" fill="#006f68"/>
+<rect x="463.292" y="494" width="12" height="12" fill="#a83f22"/>
+<text x="887" y="505" font-size="16" fill="#006f68" font-weight="400" text-anchor="end">−0.00006</text>
+<text x="1025" y="505" font-size="16" fill="#a83f22" font-weight="400" text-anchor="end">+0.01063</text>
+<line x1="28" y1="562" x2="1032" y2="562" stroke="#d5e1e4" stroke-width="1"/>
+<text x="28" y="593" font-size="18" fill="#142f43" font-weight="700" text-anchor="start">Both models give every first-round leader the same probability of winning.</text>
+<text x="28" y="624" font-size="17" fill="#415b6c" font-weight="400" text-anchor="start">The circles average all possible cutoffs. Squares use just one cutoff, a strict majority of the runoffs.</text>
+</g>
+</svg>
