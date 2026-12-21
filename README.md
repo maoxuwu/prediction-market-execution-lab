@@ -97,6 +97,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | How sensitive is the evidence to same-day dependence? | `python3 -m research.pairwise --refit` | [A limit on pairwise correlation](docs/pairwise.md) |
 | Why can eleven straight improvements still fall short? | `python3 -m research.streak` | [An exact limit on evidence](docs/streak.md) |
 | Can a small change in decision costs flip a ranking? | `python3 -m research.cost_shift` | [Two restrictions on costs](docs/cost-shift.md) |
+| Can one result change the ranking of two probability caps? | `python3 -m research.caps` | [Rescoring and refitting](docs/caps.md) |
 | Did a stronger parliamentary majority help? | `python3 -m research.swiss` | [42 Swiss voting days](docs/swiss.md) |
 | Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
 | Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
