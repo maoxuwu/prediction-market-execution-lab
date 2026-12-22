@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc">
+<title id="title">Chance of a first gap by each initiative date</title>
+<desc id="desc">With a 7-day reporting lag, the range reaches 17.12% to 26.50% by voting date 22. The band allows dependence within each date.</desc>
+<rect width="1080" height="600" fill="#f9fbfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="44" y="49" fill="#122d40" font-size="33" font-weight="700" text-anchor="start">Chance of at least one gap by each voting date</text>
+<text x="44" y="86" fill="#406073" font-size="22" font-weight="400" text-anchor="start">Swiss initiatives from 2010 until the first gap in 2020   /   7-day lag</text>
+<line x1="110" y1="458" x2="814" y2="458" stroke="#c3d1d2" stroke-width="1.5"/>
+<text x="89" y="465" fill="#406073" font-size="21" font-weight="400" text-anchor="end">0%</text>
+<line x1="110" y1="350" x2="814" y2="350" stroke="#c3d1d2" stroke-width="1.5"/>
+<text x="89" y="357" fill="#406073" font-size="21" font-weight="400" text-anchor="end">10%</text>
+<line x1="110" y1="242" x2="814" y2="242" stroke="#c3d1d2" stroke-width="1.5"/>
+<text x="89" y="249" fill="#406073" font-size="21" font-weight="400" text-anchor="end">20%</text>
+<line x1="110" y1="134" x2="814" y2="134" stroke="#c3d1d2" stroke-width="1.5"/>
+<text x="89" y="141" fill="#406073" font-size="21" font-weight="400" text-anchor="end">30%</text>
+<polygon points="110,458.000 142,458.000 142,446.980 174,446.980 174,436.290 206,436.290 206,415.539 238,415.539 238,405.563 270,405.563 270,395.869 302,395.869 302,386.444 334,386.444 334,368.109 366,368.109 366,350.428 398,350.428 398,324.838 430,324.838 430,308.513 462,308.513 462,292.742 494,292.742 494,269.873 526,269.873 526,247.942 558,247.942 558,233.911 590,233.911 590,227.118 622,227.118 622,220.484 654,220.484 654,214.003 686,214.003 686,201.337 718,201.337 718,195.192 750,195.192 750,189.183 782,189.183 782,183.305 814,183.305 814,171.801 814,273.057 814,279.496 782,279.496 782,286.077 750,286.077 750,292.803 718,292.803 718,299.681 686,299.681 686,306.717 654,306.717 654,313.917 622,313.917 622,321.286 590,321.286 590,328.832 558,328.832 558,336.563 526,336.563 526,344.485 494,344.485 494,352.606 462,352.606 462,360.936 430,360.936 430,369.484 398,369.484 398,378.258 366,378.258 366,387.269 334,387.269 334,396.528 302,396.528 302,406.047 270,406.047 270,415.838 238,415.838 238,425.914 206,425.914 206,436.290 174,436.290 174,446.980 142,446.980 142,458.000 110,458.000" fill="#c9e6df"/>
+<path d="M110,458.000 142,458.000 142,446.980 174,446.980 174,436.290 206,436.290 206,415.539 238,415.539 238,405.563 270,405.563 270,395.869 302,395.869 302,386.444 334,386.444 334,368.109 366,368.109 366,350.428 398,350.428 398,324.838 430,324.838 430,308.513 462,308.513 462,292.742 494,292.742 494,269.873 526,269.873 526,247.942 558,247.942 558,233.911 590,233.911 590,227.118 622,227.118 622,220.484 654,220.484 654,214.003 686,214.003 686,201.337 718,201.337 718,195.192 750,195.192 750,189.183 782,189.183 782,183.305 814,183.305 814,171.801" fill="none" stroke="#a23d17" stroke-width="3.5"/>
+<rect x="809" y="166.801" width="10" height="10" fill="#a23d17"/>
+<text x="846" y="165" fill="#a23d17" font-size="31" font-weight="700" text-anchor="start">26.50%</text>
+<text x="846" y="194" fill="#406073" font-size="21" font-weight="400" text-anchor="start">Upper bound</text>
+<path d="M110,458.000 142,458.000 142,446.980 174,446.980 174,436.290 206,436.290 206,425.914 238,425.914 238,415.838 270,415.838 270,406.047 302,406.047 302,396.528 334,396.528 334,387.269 366,387.269 366,378.258 398,378.258 398,369.484 430,369.484 430,360.936 462,360.936 462,352.606 494,352.606 494,344.485 526,344.485 526,336.563 558,336.563 558,328.832 590,328.832 590,321.286 622,321.286 622,313.917 654,313.917 654,306.717 686,306.717 686,299.681 718,299.681 718,292.803 750,292.803 750,286.077 782,286.077 782,279.496 814,279.496 814,273.057" fill="none" stroke="#00675f" stroke-width="3.5"/>
+<rect x="809" y="268.057" width="10" height="10" fill="#00675f"/>
+<text x="846" y="266" fill="#00675f" font-size="31" font-weight="700" text-anchor="start">17.12%</text>
+<text x="846" y="295" fill="#406073" font-size="21" font-weight="400" text-anchor="start">Lower bound</text>
+<text x="110" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">0</text>
+<text x="238" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">4</text>
+<text x="366" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">8</text>
+<text x="494" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">12</text>
+<text x="622" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">16</text>
+<text x="750" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">20</text>
+<text x="814" y="492" fill="#406073" font-size="21" font-weight="400" text-anchor="middle">22</text>
+<text x="462" y="531" fill="#122d40" font-size="22" font-weight="600" text-anchor="middle">Voting dates completed</text>
+<text x="44" y="574" fill="#406073" font-size="21" font-weight="400" text-anchor="start">The bounds use the same forecast for each proposal and allow linked outcomes.</text>
+</g>
+</svg>
