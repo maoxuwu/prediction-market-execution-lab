@@ -191,7 +191,7 @@ def arrive(t, intent, ladder, rate):
     return Attempt(t, intent, filled, cost, fee, ladder is None)
 
 
-def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0]):
+def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0], *, lag=30):
     """Fix the book and account state. Only the updated intent advances the path."""
     if not rate.is_finite() or not 0 <= rate <= 1:
         raise ValueError("Invalid fee coefficient")
@@ -200,7 +200,7 @@ def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIME
     for t in TIMES:
         if t < start:
             continue
-        current, previous = visible(news, t), visible(news, t - 60)
+        current, previous = visible(news, t, lag), visible(news, t - 60, lag)
         intent = select(t, decisions[t], forecast(current), last, cash, rate, markets)
         shadow = select(t, decisions[t], forecast(previous), last, cash, rate, markets)
         trade = None
@@ -213,9 +213,9 @@ def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIME
         yield t, current != previous, intent, shadow, trade
 
 
-def replay(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0]):
+def replay(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0], *, lag=30):
     """Pass an empty news stream for the frozen control. Hold unknown debits to the end."""
-    path = compare_minutes(news, decisions, arrivals, rate, markets, start)
+    path = compare_minutes(news, decisions, arrivals, rate, markets, start, lag=lag)
     return [trade for *_, trade in path if trade is not None]
 
 
