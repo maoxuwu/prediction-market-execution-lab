@@ -12,15 +12,15 @@ Why had I bought so few shares in one race on election night? I suspected latenc
 
 **[Read the full study · From information to execution](docs/information-value.md)**
 
-**When does new information change a trade?** In a [replay of Colombia’s presidential runoff](docs/runoff.md), the strategy made **11 purchases** on one winner contract and finished **+\$6.10**. Freezing the forecast before the first vote report reproduced all 11 purchases, including the partial fill, at exactly the same cost.
+**When does new information change a trade?** In a [replay of Colombia’s presidential runoff](docs/runoff.md), the baseline strategy made **11 purchases** on one winner contract and finished **+\$6.10**. Freezing the forecast before the first vote report reproduced all 11 purchases, including the partial fill, at exactly the same cost.
 
-At 21:15 UTC the position could still have lost \$82.41. At 21:28 the lower of the two possible net payoffs had risen to +\$9.52. The first usable tally entered this model at **21:39**, eleven minutes later.
+At 21:15 UTC the position could still have lost \$82.41. Had trading stopped at 21:28, the lower of the two possible net payoffs would have been +\$9.52. The first usable tally entered this model at **21:39**, eleven minutes later.
 
 ![The lower of the two possible net payoffs on one winner contract went from minus 82.41 dollars at 21:15 to plus 9.52 at 21:28, before the first usable count.](docs/runoff.svg)
 
 [Chart sources and licence](research/data/README.md#colombia-runoff) · [Replay code](research/runoff.py) · [Tests](tests/test_runoff.py)
 
-Across **seven contracts on the same election**, vote updates improved on frozen polls but trailed the market midpoint on Brier loss. At the lower fee, frozen polls lost **\$53.67** and the original update rule lost **\$48.86**. Keeping the last valid count through bad edits reduced the loss by another **\$0.96**. Only two losing margin brackets account for the difference in spending. One common order has unknown arrival depth and is excluded from both figures. Cash returned zero.
+Across **seven contracts on the same election**, vote updates improved on frozen polls but trailed the market midpoint on Brier loss. At the lower fee, frozen polls lost **\$53.67** and the original update rule lost **\$48.86**. Keeping the last valid count through bad edits reduced the loss by another **\$0.96**. The savings came from two losing margin brackets. All three net totals exclude a shared order with unknown arrival depth. Cash returned zero.
 
 These are hypothetical orders against archived depth. The figures above use the lower of two [fee scenarios](docs/runoff.md#what-an-order-means-here). A displayed quote cannot establish a fill.
 

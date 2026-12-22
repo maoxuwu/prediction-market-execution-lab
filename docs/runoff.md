@@ -12,6 +12,8 @@ python3 -m research.runoff
 
 [Follow the full paths](information-value.md) · What changes if a bad edit leaves the last valid estimate in place? Compare three news delays, two fee scenarios and all five ordinary margin outcomes.
 
+[Change the error floor](runoff-sensitivity.md) · The 11 purchases match under the original assumptions. A smaller allowance for count error changes the late orders.
+
 This is a retrospective case study. It uses a real archived book and dated public edits. Every order is hypothetical. The estimates use no market prices.
 
 ## A profitable path before the first update

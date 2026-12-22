@@ -51,12 +51,14 @@ def visible(news, t, lag=30):
     return next((r for r in reversed(news) if r.second < t - lag), None)
 
 
-def forecast(report=None):
-    """Recompute from the prior and ONE cumulative report. Progress proxies for coverage."""
+def forecast(report=None, *, margin_floor=0.01):
+    """Use one cumulative report. The floor is in signed two-candidate margin units."""
+    if not 0 <= margin_floor <= 1:
+        raise ValueError("Expected a margin error floor in [0, 1]")
     mu, variance = PRIOR, 0.08 ** 2
     if report and report.votes:
         remaining = 1 - report.progress_bp / 10000
-        noise = (0.20 * remaining) ** 2 + 0.01 ** 2 + 1 / report.votes
+        noise = (0.20 * remaining) ** 2 + margin_floor ** 2 + 1 / report.votes
         weight = variance / (variance + noise)
         mu += weight * (report.lead / report.votes - mu)
         variance *= 1 - weight
@@ -81,6 +83,10 @@ class Quote:
     def __post_init__(self):
         if not (0 < self.bid < self.ask < 10000 and self.snapshot_ms <= self.received_ms):
             raise ValueError("Inconsistent decision quote")
+
+    def usable_at(self, t):
+        cutoff = (t - 1) * 1000
+        return self.snapshot_ms <= self.received_ms < cutoff <= self.received_ms + 60_000
 
     @property
     def mid(self):
@@ -156,8 +162,7 @@ def select(t, quotes, values, last, cash, rate, markets=MARKETS):
         if market not in markets or key not in quotes:
             continue
         q = quotes[key]
-        cutoff = (t - 1) * 1000
-        if not q.snapshot_ms <= q.received_ms < cutoff or cutoff - q.received_ms > 60_000:
+        if not q.usable_at(t):
             continue
         if key in last and (t - last[key] < 600 or q.snapshot_ms <= (last[key] + 1) * 1000):
             continue
@@ -191,7 +196,13 @@ def arrive(t, intent, ladder, rate):
     return Attempt(t, intent, filled, cost, fee, ladder is None)
 
 
-def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0], *, lag=30):
+def independent(t, report, quotes):
+    """Default valuation ignores the market. Arrival depth stays outside this interface."""
+    return forecast(report)
+
+
+def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0], *,
+                    lag=30, valuation=independent):
     """Fix the book and account state. Only the updated intent advances the path."""
     if not rate.is_finite() or not 0 <= rate <= 1:
         raise ValueError("Invalid fee coefficient")
@@ -201,8 +212,9 @@ def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIME
         if t < start:
             continue
         current, previous = visible(news, t, lag), visible(news, t - 60, lag)
-        intent = select(t, decisions[t], forecast(current), last, cash, rate, markets)
-        shadow = select(t, decisions[t], forecast(previous), last, cash, rate, markets)
+        quotes = decisions[t]
+        intent = select(t, quotes, valuation(t, current, quotes), last, cash, rate, markets)
+        shadow = select(t, quotes, valuation(t, previous, quotes), last, cash, rate, markets)
         trade = None
         if intent is not None:
             cash -= intent.reserve
@@ -213,9 +225,11 @@ def compare_minutes(news, decisions, arrivals, rate, markets=MARKETS, start=TIME
         yield t, current != previous, intent, shadow, trade
 
 
-def replay(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0], *, lag=30):
+def replay(news, decisions, arrivals, rate, markets=MARKETS, start=TIMES[0], *,
+           lag=30, valuation=independent):
     """Pass an empty news stream for the frozen control. Hold unknown debits to the end."""
-    path = compare_minutes(news, decisions, arrivals, rate, markets, start, lag=lag)
+    path = compare_minutes(news, decisions, arrivals, rate, markets, start,
+                           lag=lag, valuation=valuation)
     return [trade for *_, trade in path if trade is not None]
 
 
