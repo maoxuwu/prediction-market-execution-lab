@@ -21,15 +21,17 @@ def streams(news):
     return {"F": (), "R": news, "V": tuple(row for row in news if row.votes)}
 
 
-def paired(news, quotes, lag=30):
+def paired(news, quotes, lag=30, *, start=r.TIMES[0], stop=None, margin_floor=0.01):
     """Keep every minute with a usable YES quote, even if no order was possible."""
     winners = r.winners_in(OBSERVED)
     groups = {name: [] for name in r.MARKETS}
     for t in r.TIMES:
-        q = r.forecast(r.visible(news, t, lag))
+        if t < start or (stop is not None and t >= stop):
+            continue
+        q = r.forecast(r.visible(news, t, lag), margin_floor=margin_floor)
         for name, rows in groups.items():
             quote = quotes[t].get((name, "YES"))
-            if quote is not None:
+            if quote is not None and quote.usable_at(t):
                 rows.append((q[name], quote.mid, int(name in winners)))
     return groups
 

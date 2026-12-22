@@ -2,7 +2,7 @@
 
 **Did an independent forecast add value in Colombia’s presidential runoff?** On the winner contract for candidate A, a frozen poll forecast reproduces all 11 purchases and the same **+\$6.10**. Across seven contracts, updating the polls cuts the loss by **\$4.82**. Keeping the last valid count through bad edits saves another **\$0.96**. The strategy still loses **\$47.90** on orders with known arrival depth.
 
-Those figures use the lower fee assumption. This is a retrospective study of one election on 21 June 2026. All orders are hypothetical. The [original replay](runoff.md) had already exposed a bad edit before this comparison was designed.
+Those figures use the lower fee assumption and an observation error floor of one percentage point in the vote margin. This is a retrospective study of one election on 21 June 2026. All orders are hypothetical. The [original replay](runoff.md) had already exposed a bad edit before this comparison was designed.
 
 [Replay rules](runoff.md#what-an-order-means-here) · [Source data and licences](../research/data/README.md#colombia-runoff) · [Code](../research/runoff_attribution.py) · [Tests](../tests/test_runoff_attribution.py) · [Back to the lab](../README.md)
 
@@ -10,6 +10,8 @@ Those figures use the lower fee assumption. This is a retrospective study of one
 python3 -m research.runoff_attribution
 python3 -m unittest discover -s tests -p 'test_runoff*.py' -v
 ```
+
+**[What breaks the result?](runoff-sensitivity.md)** With the last valid count, halving the error floor removes three late purchases on A. Across all seven contracts, giving the forecast half the weight and the midpoint the rest improves the score but deepens the simulated loss. Holding the pre-count orders fixed shows where most of the difference arose.
 
 ## What information could change a decision?
 
@@ -40,7 +42,7 @@ These are overlapping claims on one result. A15 and A10 have only 61 and 42 quot
 
 ## 2. Which orders changed?
 
-On A alone the entire path matches F, including partial size, under every delay below. At the lower fee the worst payoff across the two ordinary outcomes was already positive at 21:28, eleven minutes before the first usable count. The position still risked losing \$82.41 at 21:15. The [first five orders](runoff.md#a-profitable-path-before-the-first-update) show how the risk changed.
+On A alone, at the original error floor, the entire path matches F under every delay below, including the partial fill at the lower fee. Had trading stopped at 21:28, both ordinary outcomes would already have paid more than the position cost, eleven minutes before the first usable count. The position still risked losing \$82.41 at 21:15. The [first five orders](runoff.md#a-profitable-path-before-the-first-update) show how the risk changed.
 
 In the seven-contract replay at 30 seconds, R and V give different valuations in just two minutes. At **22:19** both skip. At **22:23** a bad edit resets R’s probability for A5, a 5–10 point win, from about 0.02% to 25.24%. R requests 50 A5 YES. V requests 50 Bmargin YES.
 
@@ -94,6 +96,6 @@ For an invented example, put 60% on A0 and 20% on B winning. Put the remaining 2
 
 ## How far does this travel?
 
-In [Farrer](farrer.md), better forecasts for individual polling places added no orders in the base replay. In [Seoul](seoul.md), a turnout update brought a purchase forward by 21 seconds, from 32¢ to 34¢. Those studies use different signals, clocks and execution assumptions. Pooling their scores with Colombia’s would give a misleading sample size.
+In [Farrer](farrer.md), better forecasts for individual polling places added no orders in the base replay. In [Seoul](seoul.md), a turnout update brought a purchase forward by 21 seconds, from 32¢ to 34¢. Those studies use different signals, clocks and execution assumptions. Each date needs a common set of quotes for scoring and a separate account of missing prices. Giving every minute equal weight would let the most frequently quoted event dominate. Giving each date equal weight would still mix a single terminal claim with seven overlapping contracts. A weight fitted on one date needs to earn its place on another.
 
-The evidence here supports a narrow claim. The vote updates improved on the polls and reduced a loss under these replay rules. The profit on the winner contract required no update. A fresh test would have to freeze the markets, forecast, fallback, delay and execution rules before an independent election, record receipt times and retain every skip and unresolved attempt. The comparisons would still need both a frozen forecast and cash.
+The evidence here supports a narrow claim. The vote updates improved on the polls and reduced a loss under these replay rules. The original winner-contract profit required no update. A fresh test would have to freeze the markets, forecast, fallback, delay and execution rules before an independent election, record receipt times and retain every skip and unresolved attempt. The comparisons would still need both a frozen forecast and cash.
