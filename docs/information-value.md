@@ -73,13 +73,13 @@ Vary only the news delay and rerun each path from the start. The last two column
 | 300 s | R | 0.077458 | 61 / −50.34223 | 60 / −64.56409 |
 | 300 s | V | 0.075138 | 60 / −49.38291 | 59 / −63.57681 |
 
-Increasing the delay from 30 to 90 seconds raises V’s forecast error. Every order stays identical. At 300 seconds the order path changes. All seven-contract paths lose money in both fee scenarios. The cash limit never binds here. Even after all spending and reserves, more than \$460 remains in each run.
+Increasing the delay from 30 to 90 seconds raises V’s forecast error. V makes exactly the same orders, while R changes its orders. At 300 seconds V’s path changes too. All seven-contract paths lose money in both fee scenarios. The cash limit never binds here. Even after all spending and reserves, more than \$460 remains in each run.
 
 **One missing arrival.** Every seven-contract path attempts the same 50 A10 YES at 21:27 with a 10¢ limit. The arrival book is missing. The table excludes its unknown debit and payout. The reserve is \$5.125 or \$5.50. A10 lost, so subtracting the reserve gives a conservative lower bound for that uncertainty alone. For V at 30 seconds and the lower fee this puts net value between −\$53.02216 and −\$47.89716, rounded to five decimals. Using the same hypothetical fill across policies cancels this uncertainty in differences. Other displayed quantities could also have vanished before execution.
 
 ## What would reverse the result?
 
-At 30 seconds, V holds **189.47 fewer A5 YES and 100 fewer A15 YES** than F. Every other known position matches. Under the observed outcome these two contracts both lose. V saves \$5.78 or \$5.95 for the same realised payout. R holds 50 more A5 YES than V and spends an extra \$0.96 or \$0.99.
+At 30 seconds, V holds **189.47 fewer A5 YES and 100 fewer A15 YES** than F. Both brackets lost. At the lower fee V spends \$4.11 less on A5 and \$1.67 less on A15. The timing, size and prices of purchases can all change. Every other token matches in both known quantity and total outlay. V saves \$5.78 or \$5.95 for the same realised payout. R holds 50 more A5 YES than V and spends an extra \$0.96 or \$0.99.
 
 Keep the order paths fixed and change only the payout. With the lower fee, V minus F goes from **+\$5.78** in A0 to **−\$183.69** in A5. Under the higher fee it goes from **+\$5.95** to **−\$183.52**. These are exposures of the same positions. A different count could also have changed the market and the orders.
 
@@ -90,7 +90,7 @@ E[V − F] = savings − 189.47 × P(A5) − 100 × P(A15)
 savings  = 5.77751525 at c = 0.01 or 5.948561 at c = 0.04
 ```
 
-For an invented example, put 60% on A0 and 20% on B winning. Put the remaining 20% on A10 and V leads at both fees. Move that 20% to A5 and V trails at both fees. A’s win probability stays at 80%. The distribution of the winning margin determines what those avoided shares were worth.
+For an invented example, put 60% on A0 and 20% on B winning. Put the remaining 20% on A10 and V leads at both fees. Move that 20% to A5 and V trails at both fees. A’s win probability stays at 80%. The distribution of the winning margin determines the value of those shares.
 
 ## How far does this travel?
 

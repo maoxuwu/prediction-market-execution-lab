@@ -121,6 +121,18 @@ class CaseStudy(unittest.TestCase):
                     self.assertEqual(pick(token), "Bmargin YES" if gap and snap else "skip")
                     self.assertEqual(pick(None), "A NO" if gap else "skip")
 
+    def test_savings_by_token_include_timing_and_price_changes(self):
+        for rate, five, fifteen in ((D(".01"), D("4.11130375"), D("1.66621150")),
+                                    (D(".04"), D("4.233715"), D("1.714846"))):
+            paths = self.paths(rate)
+            for key in r.TOKENS:
+                outlay = {p: a.spent([x for x in path if x.intent.key == key])
+                          for p, path in paths.items()}
+                savings = {("A5", "YES"): five, ("A15", "YES"): fifteen}
+                self.assertEqual(outlay["F"] - outlay["V"], savings.get(key, 0))
+                if key != ("A5", "YES"):
+                    self.assertEqual(outlay["R"], outlay["V"])
+
     def test_exposure_reconstructs_all_payoffs_and_sign_reversal(self):
         for rate, savings, extra in ((D(".01"), D("5.77751525"), D(".9593195")),
                                      (D(".04"), D("5.948561"), D(".987278"))):
