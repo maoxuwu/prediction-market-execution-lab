@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="548" viewBox="0 0 1080 548" role="img" aria-labelledby="title desc">
+<title id="title">One forecast under four log scores</title>
+<desc id="desc">After two adoptions the forecast assigns 31.0 percent to no popular majority. After one adoption and a gap it assigns 22.0 percent to that same outcome. The four inputs have not changed.</desc>
+<rect width="1080" height="548" fill="#f9fbfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="38" y="46" text-anchor="start" fill="#102c41" font-weight="700" font-size="32">Same four inputs, two different third forecasts</text>
+<text x="38" y="81" text-anchor="start" fill="#405f71" font-weight="400" font-size="20">Each bar uses only the outcomes already known in this synthetic example.</text>
+<rect x="38" y="112" width="19" height="19" fill="#00665e"/>
+<text x="66" y="129" text-anchor="start" fill="#102c41" font-weight="600" font-size="20">Adoption</text>
+<rect x="232" y="112" width="19" height="19" fill="#a13b12"/>
+<text x="260" y="129" text-anchor="start" fill="#102c41" font-weight="600" font-size="20">Popular vote only (gap)</text>
+<rect x="584" y="112" width="19" height="19" fill="#284d75"/>
+<text x="612" y="129" text-anchor="start" fill="#102c41" font-weight="600" font-size="20">No popular majority</text>
+<text x="38" y="185" text-anchor="start" fill="#102c41" font-weight="700" font-size="21">Vote 1</text>
+<text x="38" y="211" text-anchor="start" fill="#405f71" font-weight="400" font-size="19">No result yet</text>
+<rect x="316.000" y="164" width="242.000" height="56" fill="#00665e"/>
+<text x="437" y="200" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">33.3%</text>
+<rect x="558.000" y="164" width="242.000" height="56" fill="#a13b12"/>
+<text x="679" y="200" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">33.3%</text>
+<rect x="800.000" y="164" width="242.000" height="56" fill="#284d75"/>
+<text x="921" y="200" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">33.3%</text>
+<text x="38" y="265" text-anchor="start" fill="#102c41" font-weight="700" font-size="21">Vote 2</text>
+<text x="38" y="291" text-anchor="start" fill="#405f71" font-weight="400" font-size="19">After adoption</text>
+<rect x="316.000" y="244" width="280.704" height="56" fill="#00665e"/>
+<text x="456" y="280" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">38.7%</text>
+<rect x="596.704" y="244" width="222.648" height="56" fill="#a13b12"/>
+<text x="708" y="280" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">30.7%</text>
+<rect x="819.352" y="244" width="222.648" height="56" fill="#284d75"/>
+<text x="931" y="280" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">30.7%</text>
+<line x1="38" x2="1042" y1="312" y2="312" stroke="#b2c9cc" stroke-width="2"/>
+<text x="38" y="345" text-anchor="start" fill="#102c41" font-weight="700" font-size="21">Vote 3</text>
+<text x="38" y="371" text-anchor="start" fill="#405f71" font-weight="400" font-size="19">After two adoptions</text>
+<rect x="316.000" y="324" width="276.559" height="56" fill="#00665e"/>
+<text x="454" y="360" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">38.1%</text>
+<rect x="592.559" y="324" width="224.721" height="56" fill="#a13b12"/>
+<text x="705" y="360" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">31.0%</text>
+<rect x="817.279" y="324" width="224.721" height="56" fill="#284d75"/>
+<text x="930" y="360" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">31.0%</text>
+<text x="38" y="425" text-anchor="start" fill="#102c41" font-weight="700" font-size="21">Vote 3</text>
+<text x="38" y="451" text-anchor="start" fill="#405f71" font-weight="400" font-size="19">After adoption and a gap</text>
+<rect x="316.000" y="404" width="283.317" height="56" fill="#00665e"/>
+<text x="458" y="440" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">39.0%</text>
+<rect x="599.317" y="404" width="283.317" height="56" fill="#a13b12"/>
+<text x="741" y="440" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">39.0%</text>
+<rect x="882.634" y="404" width="159.366" height="56" fill="#284d75"/>
+<text x="962" y="440" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">22.0%</text>
+<text x="38" y="509" text-anchor="start" fill="#405f71" font-weight="400" font-size="19">The last two rows are alternatives. Percentages are rounded independently.</text>
+</g>
+</svg>
