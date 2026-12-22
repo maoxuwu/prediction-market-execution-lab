@@ -10,23 +10,51 @@ Why had I bought so few shares in one race on election night? I suspected latenc
 
 ## Post-competition research
 
-**Would a higher spending cap have helped?** I reconstructed the [budget decision](docs/decision-replay.md) with synthetic inputs. I then used independent order book archives to test which quotes were visible at the decision and how much was still on offer three seconds later.
+**When does new information change a trade?** In a [replay of Colombia’s presidential runoff](docs/runoff.md), the strategy made **11 purchases** on one winner contract and finished **+\$6.10**. Freezing the forecast before the first vote report reproduced all 11 purchases, including the partial fill, at exactly the same cost.
 
-**What if I had bid much lower?** I [reconstructed a sale that reached 1¢](docs/cent-bids.md) on Polymarket and compared a resting 2¢ bid with one placed after the first low trade. A [2¢ order in Missouri](docs/resting-bids.md) traded 35 times. How much risk remained after the first fill?
+At 21:15 UTC the position could still have lost \$82.41. At 21:28 the lower of the two possible net payoffs had risen to +\$9.52. The first usable tally entered this model at **21:39**, eleven minutes later.
 
-**When should I pull that bid?** In [four more election windows](docs/withdrawals.md), a withdrawal rule avoided 14 of 16 losing bids. Two missed winners in the same Colorado primary cost more than all 14 losses combined.
+![The lower of the two possible net payoffs on one winner contract went from minus 82.41 dollars at 21:15 to plus 9.52 at 21:28, before the first usable count.](docs/runoff.svg)
 
-**Did the count change the trade?** In [Colombia’s presidential runoff](docs/runoff.md), I removed every live vote update. The winner-contract replay still made the same 11 purchases. Across seven contracts, I traced one change of order to a faulty report.
+[Chart sources and licence](research/data/README.md#colombia-runoff) · [Replay code](research/runoff.py) · [Tests](tests/test_runoff.py)
 
-**Should I wait for a better price?** Across [30 US primary events](docs/arrival-clocks.md), waiting five seconds saved 3.57¢ in total on the 17 offers that passed both checks. Eight more passed only the immediate check.
+What changes if the strategy can also trade the winning margin? Across **seven contracts on the same election**, the updated forecast beat frozen polls on Brier loss but trailed the market midpoint. When each strategy had one budget to share across those contracts, **both lost money**. Cash returned zero.
 
-Run from the repository root with Python 3.10+ and the standard library. No account or network is needed for the examples below.
+These are hypothetical orders against archived depth. The single-contract figures use the lower of two [fee scenarios](docs/runoff.md#what-an-order-means-here). A displayed quote cannot establish a fill.
+
+Run from the repository root with Python 3.10+ and the standard library. The examples use bundled inputs and need no account or network.
+
+```sh
+python3 -m research.runoff
+python3 -m unittest discover -s tests -v
+```
+
+### Three decisions worth checking
+
+| Decision | What changes the answer? |
+| --- | --- |
+| [Raise the spending cap](docs/identification.md) | Two synthetic markets give identical original fills. A higher cap changes net value by **−0.02** credits in one and **+0.47** in the other. The original log omits prices beyond the last share bought. |
+| [Cancel a 2¢ bid](docs/withdrawals.md) | In four held-back June windows, cancelling avoided 14 of 16 losing bids but missed two winners in one race. Leaving the bids in place earned **\$40.93 more** in the replay, before fees and rebates. |
+| [Wait five seconds](docs/arrival-clocks.md) | With one second for delivery, waiting lost **\$5.94 more** than acting immediately across 30 events. Looking only at the 17 where both buyers qualified shows a saving of **3.57¢ in total**. |
+
+The [budget replay](docs/decision-replay.md) uses invented inputs. A [sale that reached 1¢](docs/cent-bids.md) and a [2¢ order in Missouri](docs/resting-bids.md) show why order size and queue position matter to a passive buyer.
+
+[Timing error](#can-a-timestamp-change-an-order) · [Budget arithmetic](#can-two-arrival-books-reverse-the-result) · [Two-leg example](#run-the-experiment) · [Full experiment index](#questions-you-can-reproduce)
+
+## Where the questions came from
+
+I entered the **2026 Susquehanna Predictions Cup** as an individual. I chose the strategy objectives and risk boundaries and reviewed the outcomes. AI coding agents contributed substantially to implementation, testing, analysis, monitoring and operation of the simulated system. I used them again to build and check this post-competition lab.
+
+The [project retrospective](docs/retrospective.md) explains how passive quoting, paired orders and event-driven entries led to these questions. The external book studies were designed after the competition. They do not measure competition performance. The repository contains no competition records or trading connection. [Official competition](https://predictionscup.com/rules/)
+
+## Can a timestamp change an order?
+
+<details>
+<summary>How a 954-millisecond error changes the request from 46 shares to 51</summary>
 
 ```sh
 python3 -m research.clock
 ```
-
-## Can a timestamp change an order?
 
 ![At a fixed budget of 10 the last available quote gives a request for 46 shares. An observation from 954 milliseconds later gives 51.](docs/clock.svg)
 
@@ -40,7 +68,12 @@ One week later, the same timing error changed sizes in **43 of 77** comparable d
 
 [Check the timestamps and the 3-second depth test](docs/clock.md) · [Derived panel and CC BY 4.0 attribution](research/data/README.md) · [Repeat the depth test on a separate Polymarket archive](docs/archive.md)
 
+</details>
+
 ## Can two arrival books reverse the result?
+
+<details>
+<summary>One spending cap, two books and the same original order log</summary>
 
 Even a perfectly timed log can leave the answer ambiguous. Two fictional markets produce identical original orders, fills and total available sizes, yet give opposite answers to raising the spending cap.
 
@@ -61,7 +94,12 @@ Both rows have the same eligible sizes, **0 / 10 / 5 / 3**, and the same origina
 
 For a different execution problem, run `python3 -m marketlab.paired`. A second order for two shares fills completely. A separate scenario asks for eight and fills only two. Both leave six shares exposed. Follow the [lost reply, ledger rebuild and four possible settlements](docs/experiments.md#when-two-nos-are-a-hedge).
 
+</details>
+
 ## Run the experiment
+
+<details>
+<summary>Vary the quantity available for the second leg of a paired order</summary>
 
 The original example isolates the second leg on **one binary contract**. The wallet starts with 12. Five YES/NO pairs meet the marginal cost limit of 1, for a planned debit of **4.48** including fees of 0.01 per share. The sixth pair would cost 1.04. After buying five YES at 0.36, vary how many NO shares remain at 0.51.
 
@@ -80,7 +118,32 @@ python3 -m unittest discover -s tests -v
 
 At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22. The remaining three YES shares have FIFO cost 1.11. At depth five, all NO shares become available at 0.51, improving on the initial plan.
 
+</details>
+
 ## Questions you can reproduce
+
+<details>
+<summary>Execution, order recovery and decision timing</summary>
+
+| Question | Run from the repository root | Inspect |
+| --- | --- | --- |
+| Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
+| Did an earlier warning change the purchase? | `python3 -m research.withdrawals` | [Withdrawal timing and queue priority](docs/withdrawals.md) |
+| Which ten quiet markets should I watch? | `python3 -m research.watchlist` | [What a same-race alert displaces](docs/watchlist.md) |
+| Did the replay see a future quote? | `python3 -m research.clock --json` | [Both token labels and five delays](docs/clock.md) |
+| Which spending limit constrained each request? | `python3 -m marketlab.replay` | [Cash, reservation and arrival](docs/decision-replay.md) |
+| Could the same log support opposite rankings? | `python3 -m marketlab.bounds` | [Worked examples](docs/identification.md) |
+| Which extra observations resolve the ambiguity? | `python3 -m marketlab.recording` | [Full enumeration, slower](docs/identification.md#what-to-record) |
+| Which report version was visible? | `python3 -m unittest discover -s tests -p test_evidence.py` | [Point-in-time query](marketlab/evidence.py) |
+| How much acquisition cost stayed tied up? | `python3 -m marketlab.cohorts` | [FIFO and the denominator](docs/experiments.md#the-denominator-in-an-exit-rate) |
+| Can a missing reply be resolved without a retry? | `python3 -m marketlab.recovery_demo` | [SQLite journal](docs/experiments.md#when-the-reply-goes-missing) |
+| What if the two NO contracts settle differently? | `python3 -m marketlab.paired` | [Rebuild and repair](marketlab/paired.py) |
+| Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
+
+</details>
+
+<details>
+<summary>Election forecasting, scoring and dependence</summary>
 
 | Question | Run from the repository root | Inspect |
 | --- | --- | --- |
@@ -106,23 +169,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | Can two smoothed forecasts leave zero for a possible outcome? | `python3 -m research.nested` | [A missing half-count](docs/nested.md) |
 | Can one forecast protect four log scores? | `python3 -m research.one_forecast` | [Three votes, four ways to score them](docs/one-forecast.md) |
 | How surprising was the first gap? | `python3 -m research.first_gap` | [One proposal or 22 voting dates?](docs/first-gap.md) |
-| Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
-| Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
-| Did an earlier warning change the purchase? | `python3 -m research.withdrawals` | [Withdrawal timing and queue priority](docs/withdrawals.md) |
-| Which ten quiet markets should I watch? | `python3 -m research.watchlist` | [What a same-race alert displaces](docs/watchlist.md) |
-| Did the replay see a future quote? | `python3 -m research.clock --json` | [Both token labels and five delays](docs/clock.md) |
-| Which spending limit constrained each request? | `python3 -m marketlab.replay` | [Cash, reservation and arrival](docs/decision-replay.md) |
-| Could the same log support opposite rankings? | `python3 -m marketlab.bounds` | [Worked examples](docs/identification.md) |
-| Which extra observations resolve the ambiguity? | `python3 -m marketlab.recording` | [Full enumeration, slower](docs/identification.md#what-to-record) |
-| Which report version was visible? | `python3 -m unittest discover -s tests -p test_evidence.py` | [Point-in-time query](marketlab/evidence.py) |
-| How much acquisition cost stayed tied up? | `python3 -m marketlab.cohorts` | [FIFO and the denominator](docs/experiments.md#the-denominator-in-an-exit-rate) |
-| Can a missing reply be resolved without a retry? | `python3 -m marketlab.recovery_demo` | [SQLite journal](docs/experiments.md#when-the-reply-goes-missing) |
-| What if the two NO contracts settle differently? | `python3 -m marketlab.paired` | [Rebuild and repair](marketlab/paired.py) |
+
+</details>
 
 All commands run offline. Journal examples use temporary databases. The [longer check](tests/audit_recording.py) compares both policies against independent integer-cent arithmetic and checks the published study tables. Run it separately with `python3 -m unittest discover -s tests -p audit_recording.py -v`.
-
-## Where the questions came from
-
-I entered the **2026 Susquehanna Predictions Cup** as an individual. I chose the strategy objectives and risk boundaries and reviewed the outcomes. AI coding agents contributed substantially to implementation, testing, analysis, monitoring and operation of the simulated system. I used them again to build and check this post-competition lab.
-
-The [project retrospective](docs/retrospective.md) explains how passive quoting, paired orders and event-driven entries led to these questions. The external book studies were designed after the competition. They do not measure competition performance. The repository contains no competition records or trading connection. [Official competition](https://predictionscup.com/rules/)
