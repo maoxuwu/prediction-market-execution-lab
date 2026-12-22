@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title desc">
+<title id="title">Popular majority without legal adoption</title>
+<desc id="desc">On 33 Swiss initiative dates the difference of two smoothed forecasts was zero through the 22nd date, when the event occurred. A three-state estimate assigned 0.714 percent on that date. Both estimates rose on the following date.</desc>
+<rect width="1080" height="540" fill="#f9fbfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="48" text-anchor="start" fill="#102c41" font-weight="700" font-size="31">Subtraction gave zero until after the first miss</text>
+<text x="40" y="82" text-anchor="start" fill="#405f71" font-weight="400" font-size="19">Estimated chance of a popular majority without legal adoption, per drafted initiative</text>
+<line x1="42" y1="119" x2="77" y2="119" stroke="#ac3f14" stroke-width="4"/>
+<text x="90" y="125" text-anchor="start" fill="#ac3f14" font-weight="700" font-size="18">Subtract two estimates</text>
+<line x1="335" y1="119" x2="370" y2="119" stroke="#006d65" stroke-width="4"/>
+<text x="383" y="125" text-anchor="start" fill="#006d65" font-weight="700" font-size="18">Reserve half a count</text>
+<rect x="485" y="157" width="20" height="279" fill="#f7e3b1"/>
+<line x1="87" y1="425" x2="715" y2="425" stroke="#cdd9d9" stroke-width="1"/>
+<text x="72" y="431" text-anchor="end" fill="#405f71" font-weight="400" font-size="17">0.0%</text>
+<line x1="87" y1="340" x2="715" y2="340" stroke="#cdd9d9" stroke-width="1"/>
+<text x="72" y="346" text-anchor="end" fill="#405f71" font-weight="400" font-size="17">0.5%</text>
+<line x1="87" y1="255" x2="715" y2="255" stroke="#cdd9d9" stroke-width="1"/>
+<text x="72" y="261" text-anchor="end" fill="#405f71" font-weight="400" font-size="17">1.0%</text>
+<line x1="87" y1="170" x2="715" y2="170" stroke="#cdd9d9" stroke-width="1"/>
+<text x="72" y="176" text-anchor="end" fill="#405f71" font-weight="400" font-size="17">1.5%</text>
+<text x="96" y="462" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">1</text>
+<text x="191" y="462" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">6</text>
+<text x="286" y="462" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">11</text>
+<text x="381" y="462" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">16</text>
+<text x="495" y="462" text-anchor="middle" fill="#102c41" font-weight="700" font-size="17">22</text>
+<text x="590" y="462" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">27</text>
+<text x="704" y="462" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">33</text>
+<text x="400" y="505" text-anchor="middle" fill="#405f71" font-weight="400" font-size="17">Voting date in order  ·  March 2010 to November 2025</text>
+<path d="M96 425.000 L115 425.000 L134 425.000 L153 425.000 L172 425.000 L191 425.000 L210 425.000 L229 425.000 L248 425.000 L267 425.000 L286 425.000 L305 425.000 L324 425.000 L343 425.000 L362 425.000 L381 425.000 L400 425.000 L419 425.000 L438 425.000 L457 425.000 L476 425.000 L495 425.000 L514 305.282 L533 306.944 L552 308.562 L571 310.135 L590 311.667 L609 313.158 L628 314.610 L647 316.026 L666 317.405 L685 318.750 L704 320.062" fill="none" stroke="#ac3f14" stroke-width="3"/>
+<circle cx="96" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="115" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="134" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="153" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="172" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="191" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="210" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="229" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="248" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="267" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="286" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="305" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="324" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="343" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="362" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="381" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="400" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="419" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="438" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="457" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="476" cy="425.000" r="3" fill="#ac3f14"/>
+<circle cx="495" cy="425.000" r="7" fill="#ac3f14"/>
+<circle cx="514" cy="305.282" r="3" fill="#ac3f14"/>
+<circle cx="533" cy="306.944" r="3" fill="#ac3f14"/>
+<circle cx="552" cy="308.562" r="3" fill="#ac3f14"/>
+<circle cx="571" cy="310.135" r="3" fill="#ac3f14"/>
+<circle cx="590" cy="311.667" r="3" fill="#ac3f14"/>
+<circle cx="609" cy="313.158" r="3" fill="#ac3f14"/>
+<circle cx="628" cy="314.610" r="3" fill="#ac3f14"/>
+<circle cx="647" cy="316.026" r="3" fill="#ac3f14"/>
+<circle cx="666" cy="317.405" r="3" fill="#ac3f14"/>
+<circle cx="685" cy="318.750" r="3" fill="#ac3f14"/>
+<circle cx="704" cy="320.062" r="3" fill="#ac3f14"/>
+<path d="M96 251.531 L115 255.000 L134 258.333 L153 261.538 L172 264.623 L191 267.593 L210 270.455 L229 273.214 L248 275.877 L267 278.448 L286 280.932 L305 283.333 L324 285.656 L343 287.903 L362 290.079 L381 292.188 L400 294.231 L419 296.212 L438 298.134 L457 300.000 L476 301.812 L495 303.571 L514 185.563 L533 188.889 L552 192.123 L571 195.270 L590 198.333 L609 201.316 L628 204.221 L647 207.051 L666 209.810 L685 212.500 L704 215.123" fill="none" stroke="#006d65" stroke-width="3"/>
+<circle cx="96" cy="251.531" r="3" fill="#006d65"/>
+<circle cx="115" cy="255.000" r="3" fill="#006d65"/>
+<circle cx="134" cy="258.333" r="3" fill="#006d65"/>
+<circle cx="153" cy="261.538" r="3" fill="#006d65"/>
+<circle cx="172" cy="264.623" r="3" fill="#006d65"/>
+<circle cx="191" cy="267.593" r="3" fill="#006d65"/>
+<circle cx="210" cy="270.455" r="3" fill="#006d65"/>
+<circle cx="229" cy="273.214" r="3" fill="#006d65"/>
+<circle cx="248" cy="275.877" r="3" fill="#006d65"/>
+<circle cx="267" cy="278.448" r="3" fill="#006d65"/>
+<circle cx="286" cy="280.932" r="3" fill="#006d65"/>
+<circle cx="305" cy="283.333" r="3" fill="#006d65"/>
+<circle cx="324" cy="285.656" r="3" fill="#006d65"/>
+<circle cx="343" cy="287.903" r="3" fill="#006d65"/>
+<circle cx="362" cy="290.079" r="3" fill="#006d65"/>
+<circle cx="381" cy="292.188" r="3" fill="#006d65"/>
+<circle cx="400" cy="294.231" r="3" fill="#006d65"/>
+<circle cx="419" cy="296.212" r="3" fill="#006d65"/>
+<circle cx="438" cy="298.134" r="3" fill="#006d65"/>
+<circle cx="457" cy="300.000" r="3" fill="#006d65"/>
+<circle cx="476" cy="301.812" r="3" fill="#006d65"/>
+<circle cx="495" cy="303.571" r="7" fill="#006d65"/>
+<circle cx="514" cy="185.563" r="3" fill="#006d65"/>
+<circle cx="533" cy="188.889" r="3" fill="#006d65"/>
+<circle cx="552" cy="192.123" r="3" fill="#006d65"/>
+<circle cx="571" cy="195.270" r="3" fill="#006d65"/>
+<circle cx="590" cy="198.333" r="3" fill="#006d65"/>
+<circle cx="609" cy="201.316" r="3" fill="#006d65"/>
+<circle cx="628" cy="204.221" r="3" fill="#006d65"/>
+<circle cx="647" cy="207.051" r="3" fill="#006d65"/>
+<circle cx="666" cy="209.810" r="3" fill="#006d65"/>
+<circle cx="685" cy="212.500" r="3" fill="#006d65"/>
+<circle cx="704" cy="215.123" r="3" fill="#006d65"/>
+<line x1="752" y1="150" x2="752" y2="474" stroke="#cdd9d9" stroke-width="1"/>
+<text x="790" y="179" text-anchor="start" fill="#405f71" font-weight="700" font-size="16">DATE 22</text>
+<text x="790" y="214" text-anchor="start" fill="#102c41" font-weight="700" font-size="25">29 November 2020</text>
+<text x="790" y="254" text-anchor="start" fill="#102c41" font-weight="400" font-size="19">One of two initiatives won</text>
+<text x="790" y="280" text-anchor="start" fill="#102c41" font-weight="400" font-size="19">a popular majority but</text>
+<text x="790" y="306" text-anchor="start" fill="#102c41" font-weight="400" font-size="19">failed the cantonal test.</text>
+<text x="790" y="370" text-anchor="start" fill="#ac3f14" font-weight="700" font-size="19">Subtract</text>
+<text x="1038" y="370" text-anchor="end" fill="#ac3f14" font-weight="700" font-size="24">0.000%</text>
+<text x="790" y="422" text-anchor="start" fill="#006d65" font-weight="700" font-size="19">Reserve</text>
+<text x="1038" y="422" text-anchor="end" fill="#006d65" font-weight="700" font-size="24">0.714%</text>
+<text x="790" y="505" text-anchor="start" fill="#405f71" font-weight="400" font-size="16">Source  ·  Swissvotes</text>
+</g>
+</svg>
