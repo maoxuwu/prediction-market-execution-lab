@@ -104,6 +104,7 @@ At depth two, two pairs redeem for 2. They cost 1.78, so realised profit is 0.22
 | Do separate forecasts help distinguish two types of referendum? | `python3 -m research.referendums` | [Four dates out of 42](docs/referendums.md) |
 | Can a set of plausible probabilities imply a negative chance? | `python3 -m research.joint` | [One outcome with a negative probability](docs/joint.md) |
 | Can two smoothed forecasts leave zero for a possible outcome? | `python3 -m research.nested` | [A missing half-count](docs/nested.md) |
+| Can one forecast protect four log scores? | `python3 -m research.one_forecast` | [Three votes, four ways to score them](docs/one-forecast.md) |
 | Can earlier elections tell me when to wait? | `python3 -m research.timing` | [A test on five more dates](docs/timing.md) |
 | Did a new vote report change the order? | `python3 -m research.runoff` | [A minute-by-minute comparison](docs/runoff.md) |
 | Did an earlier warning change the purchase? | `python3 -m research.withdrawals` | [Withdrawal timing and queue priority](docs/withdrawals.md) |
